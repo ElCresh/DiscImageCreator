@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
+<datafile>
+	<header>
+		<name>a &amp; b &lt;c&gt; &quot;q&quot; &apos;s&apos; &#233;&#x65E5; è</name>
+<!--	<comment>x</comment> -->
+		<multi>line one
+line two
+line threeend</multi>
+		<cdata><![CDATA[raw <b> & stuff]]></cdata>
+		<mixed>  lead and trail  </mixed>
+		<clrmamepro/>
+		<emptypair></emptypair>
+	</header>
+	<game name="x &amp; y&#9;tab
+nl" other='single "q"'>
+		<description>foo</description>
+	</game>
+</datafile>

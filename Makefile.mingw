@@ -3,12 +3,14 @@
 #
 #   make -f Makefile.mingw          -> build/DiscImageCreator.exe
 #   make -f Makefile.mingw check    -> imports checked against Windows 2000 SP4
+#   make -f Makefile.mingw test     -> w2k/xmllite_shim.cpp against the real
+#                                      XmlLite (runs .exe files: Windows or WSL)
 #   make -f Makefile.mingw clean
 #
 # The source list is the one of the Windows build in
 # DiscImageCreator/DiscImageCreator.vcxproj (not DiscImageCreator/makefile,
-# which is the Linux build), plus _external/tinyxml2.cpp (XML without
-# XmlLite) and zlib from third_party/zlib.
+# which is the Linux build), plus w2k/ (XmlLite and GetThreadId built in)
+# and zlib from third_party/zlib.
 
 CROSS   ?= i686-w64-mingw32-
 CC      := $(CROSS)gcc
@@ -21,21 +23,23 @@ OBJ   := $(BUILD)/obj
 GEN   := $(BUILD)/gen
 EXE   := $(BUILD)/DiscImageCreator.exe
 
-# No UNICODE/_UNICODE: the ANSI (MultiByte) build,
-# like the official Release_ANSI one.
+# No UNICODE/_UNICODE: the ANSI build, like the official Release_ANSI one
+# (without _MBCS: see README.w2k.md). __USE_MINGW_ANSI_STDIO: printf and
+# friends from MinGW (C99: %zu, %lld), not from the msvcrt.dll of Windows 2000.
 DEFS   := -DDIC_W2K -DWIN32 -DNDEBUG -D_CONSOLE -D_CRT_SECURE_NO_WARNINGS \
-          -D_WIN32_WINNT=0x0500 -DWINVER=0x0500
+          -D_WIN32_WINNT=0x0500 -DWINVER=0x0500 -D__USE_MINGW_ANSI_STDIO=1
 OPT    := -O2
 STATIC := -static -s -static-libgcc -static-libstdc++
 # mingw/include: header shims, see README.w2k.md
-INC    := -I$(SRC) -I$(SRC)/_external -I$(GEN) -Imingw/include -Ithird_party/zlib
+INC    := -I$(SRC) -I$(SRC)/_external -I$(GEN) -Iw2k -Imingw/include \
+          -Ithird_party/zlib
 WARN   := -Wno-unknown-pragmas
 # header dependencies, so a changed header rebuilds what uses it
 DEPS   := -MMD -MP
 
 CFLAGS   := $(DEFS) $(OPT) $(INC) $(WARN) $(DEPS)
 # The .cpp files of the vcxproj force-include stdafx.h (ForcedIncludeFiles);
-# the .c files and tinyxml2.cpp do not.
+# the .c files and w2k/ do not.
 CXXFLAGS := $(DEFS) $(OPT) $(INC) $(WARN) $(DEPS)
 PCHFLAGS := -include stdafx.h
 LDFLAGS  := $(STATIC)
@@ -53,8 +57,9 @@ CXX_PCH := \
   _external/ps3auth/drive_transport_execscsi.cpp \
   _external/reedSolomonGF64.cpp
 
-# Not in the vcxproj: replaces XmlLite (see xml.cpp)
-CXX_PLAIN := _external/tinyxml2.cpp
+# Ours, not in the vcxproj (see README.w2k.md)
+W2K_CXX := w2k/xmllite_shim.cpp
+W2K_C   := w2k/getthreadid.c
 
 C_SRCS := \
   _external/abgx360.c _external/aes.c _external/crc16ccitt.c _external/crc32.c \
@@ -75,11 +80,11 @@ ZLIB_SRCS := adler32.c compress.c crc32.c deflate.c gzclose.c gzlib.c \
   uncompr.c zutil.c
 
 OBJS := $(CXX_PCH:%.cpp=$(OBJ)/dic/%.o) \
-        $(CXX_PLAIN:%.cpp=$(OBJ)/dic/%.o) \
+        $(W2K_CXX:%.cpp=$(OBJ)/%.o) $(W2K_C:%.c=$(OBJ)/%.o) \
         $(C_SRCS:%.c=$(OBJ)/dic/%.o) \
         $(ZLIB_SRCS:%.c=$(OBJ)/zlib/%.o)
 
-.PHONY: all check clean
+.PHONY: all check test clean
 all: $(EXE)
 
 $(EXE): $(OBJS)
@@ -89,11 +94,15 @@ $(CXX_PCH:%.cpp=$(OBJ)/dic/%.o): $(OBJ)/dic/%.o: $(SRC)/%.cpp $(GEN)/buildDateTi
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $(PCHFLAGS) -c -o $@ $<
 
-$(CXX_PLAIN:%.cpp=$(OBJ)/dic/%.o): $(OBJ)/dic/%.o: $(SRC)/%.cpp
+$(OBJ)/w2k/%.o: w2k/%.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
 $(OBJ)/dic/%.o: $(SRC)/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJ)/w2k/%.o: w2k/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
@@ -110,7 +119,39 @@ $(GEN)/buildDateTime.h:
 check: $(EXE)
 	sh tools/check_imports.sh $(EXE)
 
--include $(OBJS:.o=.d)
+# The same calls through the real XmlLite and through the shim must give the
+# same .dat and the same nodes (w2k/test/xmllite_test.cpp).
+XT := $(BUILD)/xmltest
+$(XT)/xmllite_test_real.exe: w2k/test/xmllite_test.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) -municode -O2 -static -s -o $@ $< -lxmllite -lshlwapi -lole32
+
+$(XT)/xmllite_test_shim.exe: w2k/test/xmllite_test.cpp w2k/xmllite_shim.cpp w2k/getthreadid.c
+	@mkdir -p $(dir $@)
+	$(CXX) -municode -O2 -static -s -o $@ $^ -lshlwapi -lole32 -luuid
+
+# xml.cpp itself (ReadWriteDat, as after `fd`) linked with the shim and with
+# the real xmllite.dll: the .dat files must be identical (w2k/test/dat_test.cpp).
+SHIM_OBJ := $(OBJ)/w2k/xmllite_shim.o
+LIB_OBJS := $(filter-out $(OBJ)/dic/DiscImageCreator.o $(SHIM_OBJ),$(OBJS))
+$(OBJ)/test/dat_test.o: w2k/test/dat_test.cpp $(GEN)/buildDateTime.h
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $(PCHFLAGS) -c -o $@ $<
+
+$(XT)/dat_test_shim.exe: $(OBJ)/test/dat_test.o $(LIB_OBJS) $(SHIM_OBJ)
+	@mkdir -p $(dir $@)
+	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+$(XT)/dat_test_real.exe: $(OBJ)/test/dat_test.o $(LIB_OBJS)
+	@mkdir -p $(dir $@)
+	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS) -lxmllite
+
+test: $(XT)/xmllite_test_real.exe $(XT)/xmllite_test_shim.exe \
+      $(XT)/dat_test_real.exe $(XT)/dat_test_shim.exe
+	sh w2k/test/xmllite_compare.sh $(XT)
+	sh w2k/test/dat_compare.sh $(XT)
+
+-include $(OBJS:.o=.d) $(OBJ)/test/dat_test.d
 
 clean:
 	rm -rf $(BUILD)

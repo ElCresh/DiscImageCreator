@@ -39,13 +39,15 @@
 #include <setupapi.h>
 #pragma comment (lib, "setupapi.lib")
 
-#ifndef DIC_W2K // XmlLite is not in Windows 2000: xml.cpp uses tinyxml2
+#ifndef DIC_W2K // no xmllite.dll on Windows 2000, no ATL in MinGW
 // XML
 #define _ATL_CSTRING_EXPLICIT_CONSTRUCTORS
 #include <atlbase.h>
 #include <atlstr.h>
 #include <xmllite.h>
 #pragma comment(lib, "xmllite.lib")
+#else
+#include "xmllite_shim.h" // w2k/: XmlLite and CComPtr built in
 #endif
 
 // SPTI(needs Windows Driver Kit(wdk))
@@ -68,5 +70,10 @@
 #define _declspec(x) DIC_W2K_DECLSPEC_##x
 #define DIC_W2K_DECLSPEC_align(n) __attribute__((aligned(n)))
 #define __wchar_t wchar_t
+// __USE_MINGW_ANSI_STDIO (Makefile.mingw) gives printf, fprintf and sprintf
+// the C99 formats (%zu, %llu) that the msvcrt.dll of Windows 2000 lacks, but
+// not these two: the same for them. Their return values are not used.
+#define _snprintf __mingw_snprintf
+#define _snwprintf __mingw_snwprintf
 #endif
 #pragma warning(pop)

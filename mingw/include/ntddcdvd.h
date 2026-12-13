@@ -2,15 +2,56 @@
    that the official build uses. They are added here, copied unchanged from
    the copy of that header that DiscImageCreator carries for its Linux build
    (DiscImageCreator/_linux/defineForLinux.h, tag 20260101: lines 1736-1739
-   and 1767-2087). */
+   and 1767-2087).
+
+   DVD_LAYER_DESCRIPTOR is replaced too: MinGW's ends with an extra
+   "UCHAR Reserved6" (18 bytes), the WDK's is 17 bytes under pshpack1, so
+   that DVD_FULL_LAYER_DESCRIPTOR is the 2048 bytes of the descriptor. The
+   copy in defineForLinux.h has lost the pshpack1 (it would be 20 bytes):
+   the WDK packing is restored here. The other copied structures have only
+   UCHAR members, where packing changes nothing. */
 #ifndef DIC_W2K_NTDDCDVD_H
 #define DIC_W2K_NTDDCDVD_H
+#define _DVD_LAYER_DESCRIPTOR MINGW__DVD_LAYER_DESCRIPTOR
+#define DVD_LAYER_DESCRIPTOR MINGW_DVD_LAYER_DESCRIPTOR
+#define PDVD_LAYER_DESCRIPTOR MINGW_PDVD_LAYER_DESCRIPTOR
 #include_next <ntddcdvd.h>
+#undef _DVD_LAYER_DESCRIPTOR
+#undef DVD_LAYER_DESCRIPTOR
+#undef PDVD_LAYER_DESCRIPTOR
+
+#include <pshpack1.h>
+// format 0x00 - DvdPhysicalDescriptor
+typedef struct _DVD_LAYER_DESCRIPTOR {
+	UCHAR BookVersion : 4;      // in MMC 5 :   Part Version
+	UCHAR BookType : 4;         //              Disk Category
+	UCHAR MinimumRate : 4;      //              Maximum Rate
+	UCHAR DiskSize : 4;
+	UCHAR LayerType : 4;
+	UCHAR TrackPath : 1;
+	UCHAR NumberOfLayers : 2;
+	UCHAR Reserved1 : 1;
+	UCHAR TrackDensity : 4;
+	UCHAR LinearDensity : 4;
+	UINT StartingDataSector;   //              3bytes + 1 zeroed byte
+	UINT EndDataSector;        //              3bytes + 1 zeroed byte
+	UINT EndLayerZeroSector;   //              3bytes + 1 zeroed byte
+	UCHAR Reserved5 : 7;
+	UCHAR BCAFlag : 1;
+	// The large Media Specific field is not declared here to enable stack allocation
+} DVD_LAYER_DESCRIPTOR, *PDVD_LAYER_DESCRIPTOR;
 
 typedef struct _DVD_FULL_LAYER_DESCRIPTOR {
 	DVD_LAYER_DESCRIPTOR commonHeader;
 	UCHAR MediaSpecific[2031];
 } DVD_FULL_LAYER_DESCRIPTOR, *PDVD_FULL_LAYER_DESCRIPTOR;
+#include <poppack.h>
+
+#ifdef __cplusplus
+static_assert(sizeof(DVD_LAYER_DESCRIPTOR) == 17, "WDK DVD_LAYER_DESCRIPTOR is 17 bytes");
+static_assert(sizeof(DVD_FULL_LAYER_DESCRIPTOR) == 2048, "DVD_FULL_LAYER_DESCRIPTOR is 2048 bytes");
+static_assert(__builtin_offsetof(DVD_FULL_LAYER_DESCRIPTOR, MediaSpecific) == 17, "MediaSpecific at 17");
+#endif
 
 // format 0x05 - not defined in enum
 typedef struct _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR {

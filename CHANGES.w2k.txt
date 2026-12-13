@@ -4,18 +4,12 @@ is inside #ifdef DIC_W2K / #ifndef DIC_W2K: without DIC_W2K the sources
 compile as upstream.
 
 DiscImageCreator/stdafx.h
-    XmlLite and ATL are left out (no XmlLite on Windows 2000, no ATL in
-    MinGW); _declspec(align(n)) becomes __attribute__((aligned(n))) and
-    __wchar_t becomes wchar_t (MSVC spellings that GCC ignores or lacks).
-
-DiscImageCreator/xml.h
-    Includes tinyxml2, as the Linux build does.
-
-DiscImageCreator/xml.cpp
-    Takes the tinyxml2 code of the Linux build instead of XmlLite (#undef
-    _WIN32 after the includes: every _WIN32 in the file is about XmlLite);
-    XMLDocument is tinyxml2's (msxml.h has one too); default.dat is read
-    next to the .exe only, without the /usr/share paths of Linux.
+    ATL and xmllite.h are replaced by w2k/xmllite_shim.h (no XmlLite on
+    Windows 2000, no ATL in MinGW); _declspec(align(n)) becomes
+    __attribute__((aligned(n))) and __wchar_t becomes wchar_t (MSVC
+    spellings that GCC ignores or lacks); _snprintf and _snwprintf go to
+    MinGW's printf, like the rest with __USE_MINGW_ANSI_STDIO (C99 formats
+    that the msvcrt.dll of Windows 2000 lacks).
 
 DiscImageCreator/outputIoctlLog.cpp
     The bus types after BusTypeRAID, which MinGW's winioctl.h shows only
@@ -31,5 +25,12 @@ DiscImageCreator/_external/mbedtls/config.h
 
 Files added on the w2k branch (not part of DiscImageCreator):
     Makefile.mingw, README.w2k.md, CHANGES.w2k.txt, .gitattributes,
-    mingw/include/ (header shims for MinGW), third_party/zlib/ (zlib 1.3.1),
-    tools/check_imports.sh, tools/w2k-sp4-exports.txt
+    mingw/include/ (header shims for MinGW; ntddcdvd.h also replaces
+    MinGW's 18-byte DVD_LAYER_DESCRIPTOR with the WDK's 17-byte one),
+    third_party/zlib/ (zlib 1.3.1), tools/check_imports.sh,
+    tools/w2k-sp4-exports.txt,
+    w2k/xmllite_shim.h, w2k/xmllite_shim.cpp (the part of XmlLite and
+    CComPtr that xml.cpp uses; xml.cpp and xml.h are not changed),
+    w2k/getthreadid.c (GetThreadId, imported by libgcc's gthr-win32.o,
+    which libstdc++'s eh_alloc.o pulls in: Vista and later only),
+    w2k/test/ (the XmlLite and .dat comparisons of `make test`)

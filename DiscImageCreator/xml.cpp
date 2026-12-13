@@ -26,13 +26,6 @@
 #include "xml.h"
 #include "_external/prngcd.h"
 #include "_external/xxhash.h"
-#ifdef DIC_W2K
-// XmlLite is not in Windows 2000: from here on take the tinyxml2 code,
-// the one of the Linux build (every _WIN32 below is about XmlLite).
-#undef _WIN32
-// msxml.h (from windows.h) has an XMLDocument too
-#define XMLDocument tinyxml2::XMLDocument
-#endif
 
 #define ZERO_BYTE_CHUNK 2352
 
@@ -1166,7 +1159,6 @@ BOOL ReadWriteDat(
 #else
 	UNREFERENCED_PARAMETER(szDir);
 	CHAR szDefaultDat[_MAX_PATH] = {};
-#ifndef DIC_W2K
 	if (PathFileExists("/usr/local/share/DiscImageCreator/default.dat")) {
 		PathSet(szDefaultDat, "/usr/local/share/DiscImageCreator/default.dat");
 	}
@@ -1174,9 +1166,6 @@ BOOL ReadWriteDat(
 		PathSet(szDefaultDat, "/usr/share/DiscImageCreator/default.dat");
 	}
 	else {
-#else
-	{ // default.dat next to the .exe, as in the Windows build
-#endif
 		if (!GetModuleFileName(NULL, szDefaultDat, SIZE_OF_ARRAY(szDefaultDat))) {
 			OutputLastErrorNumAndString(_T(__FUNCTION__), __LINE__);
 			return FALSE;
