@@ -18,6 +18,10 @@
 #include "_external/tinyxml2.h"
 using namespace tinyxml2;
 #endif
+#ifdef DIC_W2K // XmlLite is not in Windows 2000: tinyxml2, as on Linux
+#include "_external/tinyxml2.h"
+using namespace tinyxml2;
+#endif
 
 BOOL ReadWriteDat(
 	PEXEC_TYPE pExecType,

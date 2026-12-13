@@ -1,0 +1,41 @@
+#!/bin/sh
+# Check that the .exe files import only functions present in Windows 2000
+# SP4. A function missing there would make startup fail with "entry point
+# not found": better to find out here.
+# Adapted from RetroArchiver's tests/check_imports.sh (2000 list only);
+# tools/w2k-sp4-exports.txt comes from RetroArchiver's tests/w2k/ (exports by
+# name of the DLLs of a plain Windows 2000 Professional SP4 install).
+export LC_ALL=C
+OBJDUMP=${OBJDUMP:-i686-w64-mingw32-objdump}
+LIST2K=${LIST2K:-$(dirname "$0")/w2k-sp4-exports.txt}
+[ -f "$LIST2K" ] || { echo "  $LIST2K is missing"; exit 2; }
+[ $# -gt 0 ] || { echo "  usage: check_imports.sh EXE..."; exit 2; }
+fail=0
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+for exe in "$@"; do
+    [ -f "$exe" ] || { echo "  $exe is missing"; fail=1; continue; }
+    # binutils up to 2.41 prints "vma hint name", 2.45 "vma ordinal hint name"
+    # (with <none> for the ordinal): take the first field that is a name
+    "$OBJDUMP" -p "$exe" | awk '
+        /DLL Name:/ { dll = tolower($3); next }
+        /^[[:space:]]*$/ { dll = "" }           # the imports of a DLL end here
+        dll && $1 ~ /^[0-9a-f]+$/ {
+            for (i = 2; i <= NF; i++)
+                if ($i ~ /^[A-Za-z_?@][A-Za-z0-9_?@$.]*$/) { print dll " " $i; break }
+        }
+    ' | sort -u > "$tmp"
+    if [ ! -s "$tmp" ]; then
+        echo "  $exe: no imported functions read (objdump missing or format changed?)"
+        exit 2
+    fi
+    missing=$(comm -23 "$tmp" "$LIST2K")
+    if [ -n "$missing" ]; then
+        echo "  $exe uses functions that Windows 2000 SP4 lacks:"
+        echo "$missing" | sed 's/^/    /'
+        fail=1
+    else
+        echo "  $exe: $(wc -l < "$tmp") imported functions, all present in Windows 2000 SP4"
+    fi
+done
+exit $fail

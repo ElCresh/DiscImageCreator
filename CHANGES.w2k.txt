@@ -1,0 +1,35 @@
+Files of DiscImageCreator (tag 20260101, commit 4de6850) changed on the
+w2k branch, as asked by section 4(b) of the Apache License 2.0. Every change
+is inside #ifdef DIC_W2K / #ifndef DIC_W2K: without DIC_W2K the sources
+compile as upstream.
+
+DiscImageCreator/stdafx.h
+    XmlLite and ATL are left out (no XmlLite on Windows 2000, no ATL in
+    MinGW); _declspec(align(n)) becomes __attribute__((aligned(n))) and
+    __wchar_t becomes wchar_t (MSVC spellings that GCC ignores or lacks).
+
+DiscImageCreator/xml.h
+    Includes tinyxml2, as the Linux build does.
+
+DiscImageCreator/xml.cpp
+    Takes the tinyxml2 code of the Linux build instead of XmlLite (#undef
+    _WIN32 after the includes: every _WIN32 in the file is about XmlLite);
+    XMLDocument is tinyxml2's (msxml.h has one too); default.dat is read
+    next to the .exe only, without the /usr/share paths of Linux.
+
+DiscImageCreator/outputIoctlLog.cpp
+    The bus types after BusTypeRAID, which MinGW's winioctl.h shows only
+    from _WIN32_WINNT 0x0600, with the values of the official build's SDK.
+
+DiscImageCreator/_external/ps3auth/crypto_backend_wincrypto.c
+    CALG_AES_128, PROV_RSA_AES and MS_ENH_RSA_AES_PROV_A, which MinGW's
+    wincrypt.h shows only from Windows XP, with the values of that header.
+
+DiscImageCreator/_external/mbedtls/config.h
+    MBEDTLS_PADLOCK_C off: padlock.c is not in DiscImageCreator, and GCC on
+    i386 would compile the calls to it (MSVC leaves them out).
+
+Files added on the w2k branch (not part of DiscImageCreator):
+    Makefile.mingw, README.w2k.md, CHANGES.w2k.txt, .gitattributes,
+    mingw/include/ (header shims for MinGW), third_party/zlib/ (zlib 1.3.1),
+    tools/check_imports.sh, tools/w2k-sp4-exports.txt

@@ -39,12 +39,14 @@
 #include <setupapi.h>
 #pragma comment (lib, "setupapi.lib")
 
+#ifndef DIC_W2K // XmlLite is not in Windows 2000: xml.cpp uses tinyxml2
 // XML
 #define _ATL_CSTRING_EXPLICIT_CONSTRUCTORS
 #include <atlbase.h>
 #include <atlstr.h>
 #include <xmllite.h>
 #pragma comment(lib, "xmllite.lib")
+#endif
 
 // SPTI(needs Windows Driver Kit(wdk))
 #include <ntddcdrm.h> // inc\api
@@ -59,5 +61,12 @@
 #define _CRTDBG_MAP_ALLOC
 #include <crtdbg.h>
 #define new new(_NORMAL_BLOCK,__FILE__,__LINE__)
+#endif
+#ifdef DIC_W2K
+// MSVC spellings that MinGW g++ does not know. DIC writes only
+// _declspec(align(4)), and GCC ignores align() in __declspec.
+#define _declspec(x) DIC_W2K_DECLSPEC_##x
+#define DIC_W2K_DECLSPEC_align(n) __attribute__((aligned(n)))
+#define __wchar_t wchar_t
 #endif
 #pragma warning(pop)

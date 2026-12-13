@@ -1,0 +1,116 @@
+# Build the Windows code of DiscImageCreator with MinGW-w64, 32-bit and
+# fully static, for Windows 2000 SP4 (see README.w2k.md).
+#
+#   make -f Makefile.mingw          -> build/DiscImageCreator.exe
+#   make -f Makefile.mingw check    -> imports checked against Windows 2000 SP4
+#   make -f Makefile.mingw clean
+#
+# The source list is the one of the Windows build in
+# DiscImageCreator/DiscImageCreator.vcxproj (not DiscImageCreator/makefile,
+# which is the Linux build), plus _external/tinyxml2.cpp (XML without
+# XmlLite) and zlib from third_party/zlib.
+
+CROSS   ?= i686-w64-mingw32-
+CC      := $(CROSS)gcc
+CXX     := $(CROSS)g++
+OBJDUMP := $(CROSS)objdump
+
+SRC   := DiscImageCreator
+BUILD := build
+OBJ   := $(BUILD)/obj
+GEN   := $(BUILD)/gen
+EXE   := $(BUILD)/DiscImageCreator.exe
+
+# No UNICODE/_UNICODE: the ANSI (MultiByte) build,
+# like the official Release_ANSI one.
+DEFS   := -DDIC_W2K -DWIN32 -DNDEBUG -D_CONSOLE -D_CRT_SECURE_NO_WARNINGS \
+          -D_WIN32_WINNT=0x0500 -DWINVER=0x0500
+OPT    := -O2
+STATIC := -static -s -static-libgcc -static-libstdc++
+# mingw/include: header shims, see README.w2k.md
+INC    := -I$(SRC) -I$(SRC)/_external -I$(GEN) -Imingw/include -Ithird_party/zlib
+WARN   := -Wno-unknown-pragmas
+# header dependencies, so a changed header rebuilds what uses it
+DEPS   := -MMD -MP
+
+CFLAGS   := $(DEFS) $(OPT) $(INC) $(WARN) $(DEPS)
+# The .cpp files of the vcxproj force-include stdafx.h (ForcedIncludeFiles);
+# the .c files and tinyxml2.cpp do not.
+CXXFLAGS := $(DEFS) $(OPT) $(INC) $(WARN) $(DEPS)
+PCHFLAGS := -include stdafx.h
+LDFLAGS  := $(STATIC)
+LDLIBS   := -lsetupapi -lshlwapi -limagehlp -lole32
+
+# C++ sources of the vcxproj that force-include stdafx.h
+CXX_PCH := \
+  calcHash.cpp check.cpp convert.cpp DiscImageCreator.cpp execIoctl.cpp \
+  execScsiCmd.cpp execScsiCmdforCD.cpp execScsiCmdforCDCheck.cpp \
+  execScsiCmdforDVD.cpp execScsiCmdforFileSystem.cpp execTapeCmd.cpp fix.cpp \
+  get.cpp init.cpp output.cpp outputFileSystem.cpp outputIoctlLog.cpp \
+  outputScsiCmdLog.cpp outputScsiCmdLogforCD.cpp outputScsiCmdLogforDVD.cpp \
+  set.cpp stdafx.cpp xml.cpp \
+  _external/ECCEDC.cpp _external/NonStandardFunction.cpp _external/prngcd.cpp \
+  _external/ps3auth/drive_transport_execscsi.cpp \
+  _external/reedSolomonGF64.cpp
+
+# Not in the vcxproj: replaces XmlLite (see xml.cpp)
+CXX_PLAIN := _external/tinyxml2.cpp
+
+C_SRCS := \
+  _external/abgx360.c _external/aes.c _external/crc16ccitt.c _external/crc32.c \
+  _external/libunshield/component.c _external/libunshield/converter.c \
+  _external/libunshield/directory.c _external/libunshield/file.c \
+  _external/libunshield/file_group.c _external/libunshield/helper.c \
+  _external/libunshield/libunshield.c _external/libunshield/log.c \
+  _external/md5c.c _external/platform_util.c \
+  _external/ps3auth/auth_service.c _external/ps3auth/crypto_backend_wincrypto.c \
+  _external/ps3auth/data_unwrap.c _external/ps3auth/drive_proto.c \
+  _external/ps3auth/odd_ctx.c _external/ps3auth/odd_tables.c \
+  _external/ps3auth/session_keys.c _external/rijndael-alg-fst.c \
+  _external/sha1.c _external/sha224-256.c _external/sha384-512.c \
+  _external/xxhash.c
+
+ZLIB_SRCS := adler32.c compress.c crc32.c deflate.c gzclose.c gzlib.c \
+  gzread.c gzwrite.c infback.c inffast.c inflate.c inftrees.c trees.c \
+  uncompr.c zutil.c
+
+OBJS := $(CXX_PCH:%.cpp=$(OBJ)/dic/%.o) \
+        $(CXX_PLAIN:%.cpp=$(OBJ)/dic/%.o) \
+        $(C_SRCS:%.c=$(OBJ)/dic/%.o) \
+        $(ZLIB_SRCS:%.c=$(OBJ)/zlib/%.o)
+
+.PHONY: all check clean
+all: $(EXE)
+
+$(EXE): $(OBJS)
+	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+$(CXX_PCH:%.cpp=$(OBJ)/dic/%.o): $(OBJ)/dic/%.o: $(SRC)/%.cpp $(GEN)/buildDateTime.h
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $(PCHFLAGS) -c -o $@ $<
+
+$(CXX_PLAIN:%.cpp=$(OBJ)/dic/%.o): $(OBJ)/dic/%.o: $(SRC)/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
+
+$(OBJ)/dic/%.o: $(SRC)/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJ)/zlib/%.o: third_party/zlib/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(DEFS) $(OPT) -Ithird_party/zlib $(DEPS) -c -o $@ $<
+
+# What CreateBuildDateTime.bat writes in the Visual Studio build
+$(GEN)/buildDateTime.h:
+	@mkdir -p $(dir $@)
+	printf '#pragma once\n\n#define BUILD_DATE "%s"\n#define BUILD_TIME "%s"\n' \
+	  "$$(date +%Y%m%d)" "$$(date +%H%M%S)" > $@
+
+check: $(EXE)
+	sh tools/check_imports.sh $(EXE)
+
+-include $(OBJS:.o=.d)
+
+clean:
+	rm -rf $(BUILD)

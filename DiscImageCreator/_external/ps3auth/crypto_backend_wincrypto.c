@@ -16,6 +16,22 @@
 #include "crypto_backend.h"
 #include <Windows.h>
 #include <WinCrypt.h>
+#ifdef DIC_W2K
+// MinGW's wincrypt.h has these only from Windows XP (NTDDI_WINXP); values
+// from it. Windows 2000 has no AES provider: CryptAcquireContext fails there.
+#ifndef ALG_SID_AES_128
+#define ALG_SID_AES_128 14
+#endif
+#ifndef CALG_AES_128
+#define CALG_AES_128 (ALG_CLASS_DATA_ENCRYPT|ALG_TYPE_BLOCK|ALG_SID_AES_128)
+#endif
+#ifndef PROV_RSA_AES
+#define PROV_RSA_AES 24
+#endif
+#ifndef MS_ENH_RSA_AES_PROV_A
+#define MS_ENH_RSA_AES_PROV_A "Microsoft Enhanced RSA and AES Cryptographic Provider"
+#endif
+#endif
 
 static int ImportPlaintextKey(
 	HCRYPTPROV* phProv,

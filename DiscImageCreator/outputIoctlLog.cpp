@@ -17,6 +17,23 @@
 #include "get.h"
 #include "output.h"
 #include "outputIoctlLog.h"
+#ifdef DIC_W2K
+// MinGW's winioctl.h has the bus types after BusTypeRAID only from
+// _WIN32_WINNT 0x0600, and the switch in OutputStorageAdaptorDescriptor names
+// them all. Same values as the SDK of the official build (Windows 7 SDK,
+// BusTypeMax 0x10).
+struct DIC_W2K_STORAGE_BUS_TYPE {
+	enum {
+		BusTypeUnknown = 0x00, BusTypeScsi = 0x1, BusTypeAtapi = 0x2,
+		BusTypeAta = 0x3, BusType1394 = 0x4, BusTypeSsa = 0x5,
+		BusTypeFibre = 0x6, BusTypeUsb = 0x7, BusTypeRAID = 0x8,
+		BusTypeiScsi = 0x9, BusTypeSas = 0xA, BusTypeSata = 0xB,
+		BusTypeSd = 0xC, BusTypeMmc = 0xD, BusTypeVirtual = 0xE,
+		BusTypeFileBackedVirtual = 0xF, BusTypeMax, BusTypeMaxReserved = 0x7F
+	};
+};
+#define STORAGE_BUS_TYPE DIC_W2K_STORAGE_BUS_TYPE
+#endif
 
 VOID OutputAdditionalSenseCodeQualifierOther(
 	BYTE byCode

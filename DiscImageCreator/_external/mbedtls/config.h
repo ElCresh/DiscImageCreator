@@ -2613,7 +2613,9 @@
  *
  * This modules adds support for the VIA PadLock on x86.
  */
+#ifndef DIC_W2K // padlock.c is not in DIC; with MSVC this code is left out anyway
 #define MBEDTLS_PADLOCK_C
+#endif
 
 /**
  * \def MBEDTLS_PEM_PARSE_C
