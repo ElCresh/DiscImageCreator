@@ -113,6 +113,19 @@ class CompareReads(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("sub/a.bin", out)
 
+    def test_two_stamped_logs_in_one_folder_differ(self):
+        put(self.w2k, "CD01_20260101T000002.txt", LOG_W2K)
+        rc, out = self.run_cmp()
+        self.assertEqual(rc, 1)
+        self.assertIn("differs", out)
+        self.assertIn("same stamped name", out)
+
+    def test_differing_log_shows_first_differing_line(self):
+        put(self.w2k, "CD01_drive.txt", b"VendorId: PLEXTOR\r\n")
+        rc, out = self.run_cmp()
+        self.assertIn("official: VendorId: ASUS", out)
+        self.assertIn("w2k: VendorId: PLEXTOR", out)
+
     def test_missing_or_empty_folder_is_an_error(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):

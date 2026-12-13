@@ -43,12 +43,16 @@ def normalise_log(data):
 
 
 def listing(root):
-    files = {}
+    """{key: path}, and the keys that more than one file maps to."""
+    files, dups = {}, set()
     for here, _, names in os.walk(root):
         for name in names:
             rel = os.path.relpath(os.path.join(here, name), root).replace(os.sep, "/")
-            files[STAMPED_NAME.sub(r"_<stamp>\1", rel)] = os.path.join(here, name)
-    return files
+            key = STAMPED_NAME.sub(r"_<stamp>\1", rel)
+            if key in files:
+                dups.add(key)       # two stamped logs: which one pairs?
+            files[key] = os.path.join(here, name)
+    return files, dups
 
 
 def read(path):
@@ -69,6 +73,16 @@ def same_bytes(a, b):
                 return True
 
 
+def first_difference(a, b):
+    """First pair of normalised lines that differ (None if one is a prefix)."""
+    la, lb = normalise_log(read(a)), normalise_log(read(b))
+    for x, y in zip(la, lb):
+        if x != y:
+            return x, y
+    return (la[len(lb)] if len(la) > len(lb) else b"",
+            lb[len(la)] if len(lb) > len(la) else b"")
+
+
 def same_file(key, a, b):
     if key.lower().endswith(".txt"):
         return normalise_log(read(a)) == normalise_log(read(b))
@@ -83,13 +97,16 @@ def main(argv):
         if not os.path.isdir(d):
             print("not a folder: " + d, file=sys.stderr)
             return 2
-    off, w2k = listing(argv[0]), listing(argv[1])
+    (off, dup_off), (w2k, dup_w2k) = listing(argv[0]), listing(argv[1])
     if not off and not w2k:
         print("both folders are empty: nothing compared", file=sys.stderr)
         return 2
     bad = 0
     for key in sorted(set(off) | set(w2k)):
-        if key not in w2k:
+        if key in dup_off or key in dup_w2k:
+            print("differs: %s (two files with the same stamped name)" % key)
+            bad += 1
+        elif key not in w2k:
             print("only in official: " + key)
             bad += 1
         elif key not in off:
@@ -100,6 +117,10 @@ def main(argv):
         else:
             print("differs: " + key)
             bad += 1
+            if key.lower().endswith(".txt"):
+                x, y = first_difference(off[key], w2k[key])
+                print("  official: " + x.decode("latin-1").rstrip("\r"))
+                print("  w2k: " + y.decode("latin-1").rstrip("\r"))
     print("%d file(s) differ or are missing" % bad if bad else "all files the same")
     return 1 if bad else 0
 

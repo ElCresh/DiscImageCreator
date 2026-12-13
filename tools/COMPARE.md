@@ -25,6 +25,13 @@ first: it must not use the drive.
 2. An audio CD or a mixed-mode CD (audio and data tracks).
 3. A DVD with more than 2 GB of data.
 
+## Disk space
+
+Each command reads the disc twice. Keep free on `C:` about two times the
+disc (a DVD over 2 GB: 5 GB or more for one name; a CD about 1.5 GB). `C:`
+must be NTFS: FAT32 cannot hold a file over 4 GB. Delete `C:\dic-compare\NAME`
+folders you have brought back before the next disc.
+
 ## Reads
 
 Open a command prompt in the kit folder. `D` is the drive letter; the second
@@ -73,7 +80,8 @@ last argument only if DIC asks for it.
 
 ## Bring the folders back
 
-Copy `C:\dic-compare` (every `NAME` folder) to a USB stick or a network
+Copy `C:\dic-compare` (every `NAME` folder; `_w2k-tools` is only a working
+copy of the official folder, do not bring it back) to a USB stick or a network
 share. Nothing in it is private; the images are big (a DVD is 2 GB or more),
 so copy only what is needed.
 
@@ -93,6 +101,15 @@ paths (`C:\dic-compare\...\`). `CD01_<stamp>.txt` is paired with its twin
 whatever the stamp. `read_both-exit.txt` holds each run's exit code, so a
 different exit code counts. The rules are a list at the top of
 `compare_reads.py`.
+
+If a read differs, repeat it before concluding anything: two reads of a
+marginal disc can differ by themselves. Run `read_both` again with a new NAME,
+and compare the two official folders with each other as well
+(`python compare_reads.py first\official second\official`): if the official
+build differs from itself, the disc or the drive is the cause, not our build.
+Also try the opposite order (ours first): edit nothing, just swap the two
+`call :one` blocks in a copy of `read_both.cmd`. A `.txt` that differs prints
+the first differing line of each side.
 
 Expected: 0 for every disc, and for the ASUS failures too (both builds fail
 the same way). If anything differs, stop: find out why before the build is

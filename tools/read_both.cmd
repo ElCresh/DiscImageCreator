@@ -60,6 +60,7 @@ rem Ours runs from a copy of the official folder with only the exe replaced:
 rem the same driveOffset.txt and data files for both.
 if exist "%TOOLS%" rmdir /s /q "%TOOLS%"
 xcopy /e /i /y /q "%DIC_OFFICIAL_DIR%" "%TOOLS%" >nul
+if errorlevel 1 goto copyfail
 copy /y "%DIC_W2K_EXE%" "%TOOLS%\DiscImageCreator.exe" >nul
 if errorlevel 1 goto copyfail
 
@@ -128,7 +129,7 @@ echo %ROOT% already has a read. Delete it or choose another NAME.
 exit /b 2
 
 :copyfail
-echo Cannot copy our exe into %TOOLS%.
+echo Cannot copy the official folder and our exe into %TOOLS%.
 exit /b 2
 
 :end
