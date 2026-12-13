@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Compare two DiscImageCreator read folders: the official build against ours.
+
+    python compare_reads.py OFFICIAL_DIR W2K_DIR
+
+Prints one line per file: "same", "differs", "only in official" or
+"only in w2k" (then the path). Exit code: 0 all the same, 1 any difference,
+2 bad arguments or a folder missing or empty (nothing proven).
+
+Every file is compared byte for byte (.bin .iso .img .sub .c2 .scm .dat .cue
+.ccd and everything else), except the .txt logs: these are compared after
+the NORMALISATION rules below. Anything a rule does not cover is a
+difference. Standard library only.
+"""
+import os
+import re
+import sys
+
+# .txt normalisation, one rule per line. ("drop", regex): the whole line is
+# removed; ("sub", regex, text): the match is replaced. Applied to each line
+# (bytes, line ending kept).
+NORMALISATION = [
+    ("drop", rb"^StartTime: "),                                          # date and time of the run
+    ("drop", rb"^EndTime: "),
+    ("drop", rb"^\s*\d+ bit, \w+, \d{8}T\d{6}\s*$"),                     # AppVersion stamp line
+    ("drop", rb"^\s*RetroArchiver build for Windows 2000, w2k\d+\s*$"),  # our extra version line
+    ("sub", rb"[A-Za-z]:\\(?:[^\s\"\\]*\\)*", rb"<dir>\\"),             # folder part of a path, file name kept
+]
+# DIC's main log is named after the build stamp: CD01_20260101T233129.txt
+STAMPED_NAME = re.compile(r"_\d{8}T\d{6}(\.txt)$")
+
+
+def normalise_log(data):
+    out = []
+    for line in data.split(b"\n"):
+        if any(r[0] == "drop" and re.search(r[1], line) for r in NORMALISATION):
+            continue
+        for r in NORMALISATION:
+            if r[0] == "sub":
+                line = re.sub(r[1], r[2], line)
+        out.append(line)
+    return out
+
+
+def listing(root):
+    files = {}
+    for here, _, names in os.walk(root):
+        for name in names:
+            rel = os.path.relpath(os.path.join(here, name), root).replace(os.sep, "/")
+            files[STAMPED_NAME.sub(r"_<stamp>\1", rel)] = os.path.join(here, name)
+    return files
+
+
+def read(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def same_bytes(a, b):
+    # chunked: a DVD image is bigger than memory on the old PC
+    if os.path.getsize(a) != os.path.getsize(b):
+        return False
+    with open(a, "rb") as fa, open(b, "rb") as fb:
+        while True:
+            ca, cb = fa.read(1 << 20), fb.read(1 << 20)
+            if ca != cb:
+                return False
+            if not ca:
+                return True
+
+
+def same_file(key, a, b):
+    if key.lower().endswith(".txt"):
+        return normalise_log(read(a)) == normalise_log(read(b))
+    return same_bytes(a, b)
+
+
+def main(argv):
+    if len(argv) != 2:
+        print("usage: compare_reads.py OFFICIAL_DIR W2K_DIR", file=sys.stderr)
+        return 2
+    for d in argv:
+        if not os.path.isdir(d):
+            print("not a folder: " + d, file=sys.stderr)
+            return 2
+    off, w2k = listing(argv[0]), listing(argv[1])
+    if not off and not w2k:
+        print("both folders are empty: nothing compared", file=sys.stderr)
+        return 2
+    bad = 0
+    for key in sorted(set(off) | set(w2k)):
+        if key not in w2k:
+            print("only in official: " + key)
+            bad += 1
+        elif key not in off:
+            print("only in w2k: " + key)
+            bad += 1
+        elif same_file(key, off[key], w2k[key]):
+            print("same: " + key)
+        else:
+            print("differs: " + key)
+            bad += 1
+    print("%d file(s) differ or are missing" % bad if bad else "all files the same")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
