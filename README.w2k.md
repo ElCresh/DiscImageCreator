@@ -148,7 +148,8 @@ Details checked:
 - Accented path: `cd D: "C:\Prova è (1999)\CD01.bin" 16` creates the
   folder with the right ANSI character (U+00E8) and the same nine files as
   the official build on XP (same names apart from the build stamp in
-  `CD01_<build>.txt`, same sizes, same contents).
+  `CD01_<build>.txt`, same sizes, same contents). Both Windows 2000
+  machines have ANSI code page 1252 and OEM code page 850.
 - `StartTime` / `EndTime` come out as `2026-12-13T18:47:03+0100`: ISO date
   and time, `%z` as `+hhmm`, as with the UCRT.
 - Not tried yet: a real disc. Reading needs a physical drive; the virtual
