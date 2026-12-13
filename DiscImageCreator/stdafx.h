@@ -75,5 +75,10 @@
 // not these two: the same for them. Their return values are not used.
 #define _snprintf __mingw_snprintf
 #define _snwprintf __mingw_snwprintf
+// strftime with UCRT's %F, %T and %z, which the msvcrt.dll of Windows 2000
+// lacks or does otherwise (w2k/w2k_compat.c)
+#include "w2k_compat.h"
+#undef _tcsftime
+#define _tcsftime w2k_strftime
 #endif
 #pragma warning(pop)

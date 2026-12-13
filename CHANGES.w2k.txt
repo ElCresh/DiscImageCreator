@@ -10,6 +10,8 @@ DiscImageCreator/stdafx.h
     spellings that GCC ignores or lacks); _snprintf and _snwprintf go to
     MinGW's printf, like the rest with __USE_MINGW_ANSI_STDIO (C99 formats
     that the msvcrt.dll of Windows 2000 lacks).
+    _tcsftime goes to w2k_strftime (w2k/w2k_compat.c): UCRT's %F, %T and
+    %z, which the msvcrt.dll of Windows 2000 lacks or writes otherwise.
 
 DiscImageCreator/outputIoctlLog.cpp
     The bus types after BusTypeRAID, which MinGW's winioctl.h shows only
@@ -33,4 +35,15 @@ Files added on the w2k branch (not part of DiscImageCreator):
     CComPtr that xml.cpp uses; xml.cpp and xml.h are not changed),
     w2k/getthreadid.c (GetThreadId, imported by libgcc's gthr-win32.o,
     which libstdc++'s eh_alloc.o pulls in: Vista and later only),
-    w2k/test/ (the XmlLite and .dat comparisons of `make test`)
+    w2k/w2k_compat.h, w2k/w2k_compat.c (strtoll and strtoull without
+    msvcrt's _strtoi64/_strtoui64, IsWow64Process looked up at run time,
+    w2k_strftime),
+    w2k/layout_check.cpp, w2k/layout_check.inc, w2k/layout_check_rt.inc,
+    w2k/layout_rt.cpp, w2k/layout/ (structure layout checked against MSVC's;
+    w2k/layout/local_types.h copies verbatim the types that
+    execScsiCmdforFileSystem.cpp declares inside functions),
+    w2k/test/ (the XmlLite, .dat and strftime comparisons of `make test`)
+
+Build settings that change the code generated (Makefile.mingw):
+    __USE_MINGW_ANSI_STDIO=1 (C99 printf), __MINGW_USE_VC2005_COMPAT
+    (64-bit time_t, as the official build).

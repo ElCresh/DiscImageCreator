@@ -1,0 +1,81 @@
+# Printed by build/layout/nested_probe.exe (cl.exe, 32-bit): offsets and
+# bit-fields (byte, bit, bits) of the members of unnamed types; written by
+# gen_layout.py from msvc_layout.cmd.
+OFF _CDB::_SPACE_TAPE_MARKS Byte6.value 5
+OFF _CDB::_SPACE_TAPE_MARKS Byte6.Fields 5
+BITS _CDB::_SPACE_TAPE_MARKS Byte6.Fields.Link 5 0 1
+BITS _CDB::_SPACE_TAPE_MARKS Byte6.Fields.Flag 5 1 1
+BITS _CDB::_SPACE_TAPE_MARKS Byte6.Fields.Reserved 5 2 4
+BITS _CDB::_SPACE_TAPE_MARKS Byte6.Fields.VendorUnique 5 6 2
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.DiskInfo 0
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.DiskInfo.Cylinders 0
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.DiskInfo.MediaType 8
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.DiskInfo.TracksPerCylinder 12
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.DiskInfo.SectorsPerTrack 16
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.DiskInfo.BytesPerSector 20
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.DiskInfo.NumberMediaSides 24
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.DiskInfo.MediaCharacteristics 28
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.RemovableDiskInfo 0
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.RemovableDiskInfo.Cylinders 0
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.RemovableDiskInfo.MediaType 8
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.RemovableDiskInfo.TracksPerCylinder 12
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.RemovableDiskInfo.SectorsPerTrack 16
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.RemovableDiskInfo.BytesPerSector 20
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.RemovableDiskInfo.NumberMediaSides 24
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.RemovableDiskInfo.MediaCharacteristics 28
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo 0
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo.MediaType 0
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo.MediaCharacteristics 4
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo.CurrentBlockSize 8
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo.BusType 12
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo.BusSpecificData 16
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo.BusSpecificData.ScsiInformation 16
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo.BusSpecificData.ScsiInformation.MediumType 16
+OFF _DEVICE_MEDIA_INFO DeviceSpecific.TapeInfo.BusSpecificData.ScsiInformation.DensityCode 17
+OFF _DISK_PARTITION_INFO Mbr 8
+OFF _DISK_PARTITION_INFO Mbr.Signature 8
+OFF _DISK_PARTITION_INFO Mbr.CheckSum 12
+OFF _DISK_PARTITION_INFO Gpt 8
+OFF _DISK_PARTITION_INFO Gpt.DiskId 8
+OFF _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR Dvdrom 0
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR Dvdrom.CopyProtectionMode 0 0 4
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR Dvdrom.ContentGenerationManagementSystem 0 4 2
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR Dvdrom.CopyProtectedSector 0 6 1
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR Dvdrom.CopyProtectedMaterial 0 7 1
+OFF _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable_Version1 0
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable_Version1.Reserved0001 0 0 4
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable_Version1.ContentGenerationManagementSystem 0 4 2
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable_Version1.Reserved0002 0 6 1
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable_Version1.CopyProtectedMaterial 0 7 1
+OFF _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR Dvdram 0
+OFF _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR Dvdram.Reserved0003 0
+OFF _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable 0
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable.Reserved0004 0 0 2
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable.ADP_TY 0 2 2
+BITS _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR DvdRecordable.Reserved0005 0 4 4
+OFF _DVD_DISC_CONTROL_BLOCK_HEADER ProhibitedActions.ReservedDoNotUse_UseAsByteInstead_0 4
+BITS _DVD_DISC_CONTROL_BLOCK_HEADER ProhibitedActions.RecordingWithinTheUserDataArea 7 0 1
+BITS _DVD_DISC_CONTROL_BLOCK_HEADER ProhibitedActions.ReadingDiscControlBlocks 7 1 1
+BITS _DVD_DISC_CONTROL_BLOCK_HEADER ProhibitedActions.FormattingTheMedium 7 2 1
+BITS _DVD_DISC_CONTROL_BLOCK_HEADER ProhibitedActions.ModificationOfThisDiscControlBlock 7 3 1
+BITS _DVD_DISC_CONTROL_BLOCK_HEADER ProhibitedActions.ReservedDoNotUse_UseAsByteInstead_1 7 4 4
+OFF _DVD_DISC_CONTROL_BLOCK_HEADER ProhibitedActions.AsByte 4
+OFF _DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT WriteProtectActions.ReservedDoNotUse_UseAsByteInstead_0 44
+BITS _DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT WriteProtectActions.WriteProtectStatus 47 0 2
+BITS _DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT WriteProtectActions.ReservedDoNotUse_UseAsByteInstead_1 47 2 5
+BITS _DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT WriteProtectActions.UpdateRequiresPassword 47 7 1
+OFF _DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT WriteProtectActions.AsByte 44
+BITS _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT CDRWMediaSubtypeSupport.Subtype0 5 0 1
+BITS _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT CDRWMediaSubtypeSupport.Subtype1 5 1 1
+BITS _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT CDRWMediaSubtypeSupport.Subtype2 5 2 1
+BITS _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT CDRWMediaSubtypeSupport.Subtype3 5 3 1
+BITS _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT CDRWMediaSubtypeSupport.Subtype4 5 4 1
+BITS _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT CDRWMediaSubtypeSupport.Subtype5 5 5 1
+BITS _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT CDRWMediaSubtypeSupport.Subtype6 5 6 1
+BITS _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT CDRWMediaSubtypeSupport.Subtype7 5 7 1
+OFF _IMAGE_SECTION_HEADER Misc.PhysicalAddress 8
+OFF _IMAGE_SECTION_HEADER Misc.VirtualSize 8
+OFF _LARGE_INTEGER u.LowPart 0
+OFF _LARGE_INTEGER u.HighPart 4
+OFF _ULARGE_INTEGER u.LowPart 0
+OFF _ULARGE_INTEGER u.HighPart 4

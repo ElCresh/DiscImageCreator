@@ -14,8 +14,8 @@ In a Linux shell (WSL works) with `i686-w64-mingw32-g++`:
 
 ```
 make -f Makefile.mingw          # build/DiscImageCreator.exe
-make -f Makefile.mingw check    # imported functions vs Windows 2000 SP4
-make -f Makefile.mingw test     # the XmlLite replacement vs the real one
+make -f Makefile.mingw check    # imported functions vs Windows 2000 SP4, layout
+make -f Makefile.mingw test     # the XmlLite replacement vs the real one, strftime
 make -f Makefile.mingw clean
 ```
 
@@ -35,8 +35,26 @@ right in file names and paths: 1252 and 850 (Western Europe) are fine,
 `__USE_MINGW_ANSI_STDIO=1` is defined, and `stdafx.h` sends `_snprintf` and
 `_snwprintf` to MinGW's implementations too: the `msvcrt.dll` of Windows
 2000 does not know the C99 formats (`%zu`, `%lld` and the like) that
-DiscImageCreator writes for the UCRT of the official build. `strftime`
-(`%FT%T` in the log names) and `fwprintf` still come from `msvcrt.dll`.
+DiscImageCreator writes for the UCRT of the official build. `fwprintf`
+still comes from `msvcrt.dll`.
+
+`strftime` feeds the `StartTime:` and `EndTime:` lines (`%FT%T%z`) and the
+time stamps of executables and file systems inside the logs (`%FT%T`, from
+`gmtime`); the log names use the build stamp, not `strftime`. `%F`, `%T`
+and `%z` are C99: the `msvcrt.dll` of Windows 2000 does not know the first
+two, and its `%z` writes the name of the time zone, where the UCRT writes
+the offset (`+0100`). `stdafx.h` sends `_tcsftime` to `w2k_strftime`
+(`w2k/w2k_compat.c`), which writes `%F` and `%T` as `%Y-%m-%d` and
+`%H:%M:%S`, `%z` as the UCRT does (`_timezone`, plus `_dstbias` when
+`tm_isdst` is not 0, as `+hhmm` or `-hhmm`), and leaves the rest to
+`msvcrt.dll`. `make -f Makefile.mingw test` compares it with the UCRT
+(`w2k/test/strftime_test.c`).
+
+`__MINGW_USE_VC2005_COMPAT` makes `time_t` 64 bits, as in the official build:
+MinGW makes it 32 bits for `msvcrt.dll`, and DiscImageCreator prints
+`time_t` values with `%llu` (the HFS dates in the logs) and keeps 32-bit
+times past 2038 in it (`GetTimeStamp`). `time`, `gmtime` and `localtime`
+become `_time64`, `_gmtime64` and `_localtime64`, which Windows 2000 has.
 
 `build/gen/buildDateTime.h` is written by the makefile, as
 `CreateBuildDateTime.bat` does in the Visual Studio build.
@@ -72,6 +90,22 @@ DiscImageCreator writes for the UCRT of the official build. `strftime`
   not even XP has it). `w2k/getthreadid.c` defines the import pointer
   `__imp__GetThreadId@4` itself, so the linker does not take it from
   `kernel32.dll`; the replacement uses `NtQueryInformationThread`.
+- **Windows 2000 imports**: `make -f Makefile.mingw check` must say "all
+  present in Windows 2000 SP4". Besides `GetThreadId`, three functions were
+  missing, all replaced in `w2k/w2k_compat.c`: `_strtoi64` and `_strtoui64`
+  of `msvcrt.dll` (MinGW's `strtoll`/`strtoull`, called by its `sscanf` for
+  the `%hhx` of `fix.cpp`; defined there, as RetroArchiver's
+  `src/core/crt64.c` does), and `IsWow64Process` (XP SP2 and later), used
+  only by `OutputWindowsVersion`, which nothing calls (its call is under
+  `#if 0`): its import pointer is defined there, looked up at run time and,
+  where missing, "not WOW64", what it says on any 32-bit Windows.
+- **Structure layout**: `w2k/layout_check.cpp` checks at compile time that
+  every structure DiscImageCreator sends to the drive or gets back (CDBs,
+  sense data, inquiry, TOC, feature pages, DVD structures, IOCTL buffers)
+  and the ones of `struct.h` have the size, member offsets and bit-field
+  positions MSVC gives them in the official build; the numbers come from
+  MSVC itself (`w2k/layout/README.txt`). A few bit-fields are checked at
+  run time by `make -f Makefile.mingw check`.
 - **zlib 1.3.1** compiled in from `third_party/zlib/` (source, version and
   SHA-256 of the tarball in `third_party/zlib/VERSION`), instead of
   `zlib1.dll`.

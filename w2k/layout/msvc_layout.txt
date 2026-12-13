@@ -1,0 +1,3980 @@
+# cl.exe /d1reportAllClassLayout (32-bit), only the classes checked by
+# w2k/layout_check.cpp; written by gen_layout.py from msvc_layout.cmd.
+
+class _LARGE_INTEGER::<unnamed-tag>	size(8):
+	+---
+ 0	| LowPart
+ 4	| HighPart
+	+---
+
+class _LARGE_INTEGER::<unnamed-tag>	size(8):
+	+---
+ 0	| LowPart
+ 4	| HighPart
+	+---
+
+class _LARGE_INTEGER	size(8):
+	+---
+ 0	| LowPart
+ 4	| HighPart
+ 0	| <unnamed-type-u> u
+ 0	| QuadPart
+	+---
+
+class _ULARGE_INTEGER::<unnamed-tag>	size(8):
+	+---
+ 0	| LowPart
+ 4	| HighPart
+	+---
+
+class _ULARGE_INTEGER::<unnamed-tag>	size(8):
+	+---
+ 0	| LowPart
+ 4	| HighPart
+	+---
+
+class _ULARGE_INTEGER	size(8):
+	+---
+ 0	| LowPart
+ 4	| HighPart
+ 0	| <unnamed-type-u> u
+ 0	| QuadPart
+	+---
+
+class _GUID	size(16):
+	+---
+ 0	| Data1
+ 4	| Data2
+ 6	| Data3
+ 8	| Data4
+	+---
+
+class _IMAGE_DOS_HEADER	size(64):
+	+---
+ 0	| e_magic
+ 2	| e_cblp
+ 4	| e_cp
+ 6	| e_crlc
+ 8	| e_cparhdr
+10	| e_minalloc
+12	| e_maxalloc
+14	| e_ss
+16	| e_sp
+18	| e_csum
+20	| e_ip
+22	| e_cs
+24	| e_lfarlc
+26	| e_ovno
+28	| e_res
+36	| e_oemid
+38	| e_oeminfo
+40	| e_res2
+60	| e_lfanew
+	+---
+
+class _IMAGE_OS2_HEADER	size(64):
+	+---
+ 0	| ne_magic
+ 2	| ne_ver
+ 3	| ne_rev
+ 4	| ne_enttab
+ 6	| ne_cbenttab
+ 8	| ne_crc
+12	| ne_flags
+14	| ne_autodata
+16	| ne_heap
+18	| ne_stack
+20	| ne_csip
+24	| ne_sssp
+28	| ne_cseg
+30	| ne_cmod
+32	| ne_cbnrestab
+34	| ne_segtab
+36	| ne_rsrctab
+38	| ne_restab
+40	| ne_modtab
+42	| ne_imptab
+44	| ne_nrestab
+48	| ne_cmovent
+50	| ne_align
+52	| ne_cres
+54	| ne_exetyp
+55	| ne_flagsothers
+56	| ne_pretthunks
+58	| ne_psegrefbytes
+60	| ne_swaparea
+62	| ne_expver
+	+---
+
+class _IMAGE_FILE_HEADER	size(20):
+	+---
+ 0	| Machine
+ 2	| NumberOfSections
+ 4	| TimeDateStamp
+ 8	| PointerToSymbolTable
+12	| NumberOfSymbols
+16	| SizeOfOptionalHeader
+18	| Characteristics
+	+---
+
+class _IMAGE_OPTIONAL_HEADER	size(224):
+	+---
+ 0	| Magic
+ 2	| MajorLinkerVersion
+ 3	| MinorLinkerVersion
+ 4	| SizeOfCode
+ 8	| SizeOfInitializedData
+12	| SizeOfUninitializedData
+16	| AddressOfEntryPoint
+20	| BaseOfCode
+24	| BaseOfData
+28	| ImageBase
+32	| SectionAlignment
+36	| FileAlignment
+40	| MajorOperatingSystemVersion
+42	| MinorOperatingSystemVersion
+44	| MajorImageVersion
+46	| MinorImageVersion
+48	| MajorSubsystemVersion
+50	| MinorSubsystemVersion
+52	| Win32VersionValue
+56	| SizeOfImage
+60	| SizeOfHeaders
+64	| CheckSum
+68	| Subsystem
+70	| DllCharacteristics
+72	| SizeOfStackReserve
+76	| SizeOfStackCommit
+80	| SizeOfHeapReserve
+84	| SizeOfHeapCommit
+88	| LoaderFlags
+92	| NumberOfRvaAndSizes
+96	| DataDirectory
+	+---
+
+class _IMAGE_NT_HEADERS	size(248):
+	+---
+ 0	| Signature
+ 4	| _IMAGE_FILE_HEADER FileHeader
+24	| _IMAGE_OPTIONAL_HEADER OptionalHeader
+	+---
+
+class _IMAGE_SECTION_HEADER::<unnamed-tag>	size(4):
+	+---
+ 0	| PhysicalAddress
+ 0	| VirtualSize
+	+---
+
+class _IMAGE_SECTION_HEADER	size(40):
+	+---
+ 0	| Name
+ 8	| <unnamed-type-Misc> Misc
+12	| VirtualAddress
+16	| SizeOfRawData
+20	| PointerToRawData
+24	| PointerToRelocations
+28	| PointerToLinenumbers
+32	| NumberOfRelocations
+34	| NumberOfLinenumbers
+36	| Characteristics
+	+---
+
+class _IMAGE_EXPORT_DIRECTORY	size(40):
+	+---
+ 0	| Characteristics
+ 4	| TimeDateStamp
+ 8	| MajorVersion
+10	| MinorVersion
+12	| Name
+16	| Base
+20	| NumberOfFunctions
+24	| NumberOfNames
+28	| AddressOfFunctions
+32	| AddressOfNames
+36	| AddressOfNameOrdinals
+	+---
+
+class _IMAGE_IMPORT_BY_NAME	size(4):
+	+---
+ 0	| Hint
+ 2	| Name
+  	| <alignment member> (size=1)
+	+---
+
+class _IMAGE_IMPORT_DESCRIPTOR::<unnamed-tag>	size(4):
+	+---
+ 0	| Characteristics
+ 0	| OriginalFirstThunk
+	+---
+
+class _IMAGE_IMPORT_DESCRIPTOR	size(20):
+	+---
+ 0	| Characteristics
+ 0	| OriginalFirstThunk
+ 4	| TimeDateStamp
+ 8	| ForwarderChain
+12	| Name
+16	| FirstThunk
+	+---
+
+class _IMAGE_RESOURCE_DIRECTORY	size(16):
+	+---
+ 0	| Characteristics
+ 4	| TimeDateStamp
+ 8	| MajorVersion
+10	| MinorVersion
+12	| NumberOfNamedEntries
+14	| NumberOfIdEntries
+	+---
+
+class _IMAGE_RESOURCE_DIRECTORY_ENTRY::<unnamed-tag>::<unnamed-tag>	size(4):
+	+---
+ 0.	| NameOffset (bitstart=0,nbits=31)
+ 0.	| NameIsString (bitstart=31,nbits=1)
+	+---
+
+class _IMAGE_RESOURCE_DIRECTORY_ENTRY::<unnamed-tag>	size(4):
+	+---
+ 0.	| NameOffset (bitstart=0,nbits=31)
+ 0.	| NameIsString (bitstart=31,nbits=1)
+ 0	| Name
+ 0	| Id
+	+---
+
+class _IMAGE_RESOURCE_DIRECTORY_ENTRY::<unnamed-tag>::<unnamed-tag>	size(4):
+	+---
+ 0.	| OffsetToDirectory (bitstart=0,nbits=31)
+ 0.	| DataIsDirectory (bitstart=31,nbits=1)
+	+---
+
+class _IMAGE_RESOURCE_DIRECTORY_ENTRY::<unnamed-tag>	size(4):
+	+---
+ 0	| OffsetToData
+ 0.	| OffsetToDirectory (bitstart=0,nbits=31)
+ 0.	| DataIsDirectory (bitstart=31,nbits=1)
+	+---
+
+class _IMAGE_RESOURCE_DIRECTORY_ENTRY	size(8):
+	+---
+ 0.	| NameOffset (bitstart=0,nbits=31)
+ 0.	| NameIsString (bitstart=31,nbits=1)
+ 0	| Name
+ 0	| Id
+ 4	| OffsetToData
+ 4.	| OffsetToDirectory (bitstart=0,nbits=31)
+ 4.	| DataIsDirectory (bitstart=31,nbits=1)
+	+---
+
+class _IMAGE_RESOURCE_DATA_ENTRY	size(16):
+	+---
+ 0	| OffsetToData
+ 4	| Size
+ 8	| CodePage
+12	| Reserved
+	+---
+
+class _TAPE_GET_DRIVE_PARAMETERS	size(32):
+	+---
+ 0	| ECC
+ 1	| Compression
+ 2	| DataPadding
+ 3	| ReportSetmarks
+ 4	| DefaultBlockSize
+ 8	| MaximumBlockSize
+12	| MinimumBlockSize
+16	| MaximumPartitionCount
+20	| FeaturesLow
+24	| FeaturesHigh
+28	| EOTWarningZoneSize
+	+---
+
+class _TAPE_GET_MEDIA_PARAMETERS	size(32):
+	+---
+ 0	| _LARGE_INTEGER Capacity
+ 8	| _LARGE_INTEGER Remaining
+16	| BlockSize
+20	| PartitionCount
+24	| WriteProtected
+  	| <alignment member> (size=7)
+	+---
+
+class _TAPE_SET_MEDIA_PARAMETERS	size(4):
+	+---
+ 0	| BlockSize
+	+---
+
+class _DEVICE_MEDIA_INFO::<unnamed-tag>::<unnamed-tag>	size(32):
+	+---
+ 0	| _LARGE_INTEGER Cylinders
+ 8	| _STORAGE_MEDIA_TYPE MediaType
+12	| TracksPerCylinder
+16	| SectorsPerTrack
+20	| BytesPerSector
+24	| NumberMediaSides
+28	| MediaCharacteristics
+	+---
+
+class _DEVICE_MEDIA_INFO::<unnamed-tag>::<unnamed-tag>	size(32):
+	+---
+ 0	| _LARGE_INTEGER Cylinders
+ 8	| _STORAGE_MEDIA_TYPE MediaType
+12	| TracksPerCylinder
+16	| SectorsPerTrack
+20	| BytesPerSector
+24	| NumberMediaSides
+28	| MediaCharacteristics
+	+---
+
+class _DEVICE_MEDIA_INFO::<unnamed-tag>::<unnamed-tag>::<unnamed-tag>::<unnamed-tag>	size(2):
+	+---
+ 0	| MediumType
+ 1	| DensityCode
+	+---
+
+class _DEVICE_MEDIA_INFO::<unnamed-tag>::<unnamed-tag>::<unnamed-tag>	size(2):
+	+---
+ 0	| <unnamed-type-ScsiInformation> ScsiInformation
+	+---
+
+class _DEVICE_MEDIA_INFO::<unnamed-tag>::<unnamed-tag>	size(20):
+	+---
+ 0	| _STORAGE_MEDIA_TYPE MediaType
+ 4	| MediaCharacteristics
+ 8	| CurrentBlockSize
+12	| _STORAGE_BUS_TYPE BusType
+16	| <unnamed-type-BusSpecificData> BusSpecificData
+  	| <alignment member> (size=2)
+	+---
+
+class _DEVICE_MEDIA_INFO::<unnamed-tag>	size(32):
+	+---
+ 0	| <unnamed-type-DiskInfo> DiskInfo
+ 0	| <unnamed-type-RemovableDiskInfo> RemovableDiskInfo
+ 0	| <unnamed-type-TapeInfo> TapeInfo
+	+---
+
+class _DEVICE_MEDIA_INFO	size(32):
+	+---
+ 0	| <unnamed-type-DeviceSpecific> DeviceSpecific
+	+---
+
+class _GET_MEDIA_TYPES	size(40):
+	+---
+ 0	| DeviceType
+ 4	| MediaInfoCount
+ 8	| MediaInfo
+	+---
+
+class _STORAGE_PROPERTY_QUERY	size(12):
+	+---
+ 0	| _STORAGE_PROPERTY_ID PropertyId
+ 4	| _STORAGE_QUERY_TYPE QueryType
+ 8	| AdditionalParameters
+  	| <alignment member> (size=3)
+	+---
+
+class _STORAGE_DESCRIPTOR_HEADER	size(8):
+	+---
+ 0	| Version
+ 4	| Size
+	+---
+
+class _STORAGE_ADAPTER_DESCRIPTOR	size(32):
+	+---
+ 0	| Version
+ 4	| Size
+ 8	| MaximumTransferLength
+12	| MaximumPhysicalPages
+16	| AlignmentMask
+20	| AdapterUsesPio
+21	| AdapterScansDown
+22	| CommandQueueing
+23	| AcceleratedTransfer
+24	| BusType
+  	| <alignment member> (size=1)
+26	| BusMajorVersion
+28	| BusMinorVersion
+  	| <alignment member> (size=2)
+	+---
+
+class _DISK_GEOMETRY	size(24):
+	+---
+ 0	| _LARGE_INTEGER Cylinders
+ 8	| _MEDIA_TYPE MediaType
+12	| TracksPerCylinder
+16	| SectorsPerTrack
+20	| BytesPerSector
+	+---
+
+class _DISK_INT13_INFO	size(16):
+	+---
+ 0	| DriveSelect
+  	| <alignment member> (size=2)
+ 4	| MaxCylinders
+ 8	| SectorsPerTrack
+10	| MaxHeads
+12	| NumberDrives
+  	| <alignment member> (size=2)
+	+---
+
+class _DISK_EX_INT13_INFO	size(32):
+	+---
+ 0	| ExBufferSize
+ 2	| ExFlags
+ 4	| ExCylinders
+ 8	| ExHeads
+12	| ExSectorsPerTrack
+16	| ExSectorsPerDrive
+24	| ExSectorSize
+26	| ExReserved
+  	| <alignment member> (size=4)
+	+---
+
+class _DISK_DETECTION_INFO::<unnamed-tag>::<unnamed-tag>	size(48):
+	+---
+ 0	| _DISK_INT13_INFO Int13
+16	| _DISK_EX_INT13_INFO ExInt13
+	+---
+
+class _DISK_DETECTION_INFO::<unnamed-tag>	size(48):
+	+---
+ 0	| _DISK_INT13_INFO Int13
+16	| _DISK_EX_INT13_INFO ExInt13
+	+---
+
+class _DISK_DETECTION_INFO	size(56):
+	+---
+ 0	| SizeOfDetectInfo
+ 4	| _DETECTION_TYPE DetectionType
+ 8	| _DISK_INT13_INFO Int13
+24	| _DISK_EX_INT13_INFO ExInt13
+	+---
+
+class _DISK_PARTITION_INFO::<unnamed-tag>::<unnamed-tag>	size(8):
+	+---
+ 0	| Signature
+ 4	| CheckSum
+	+---
+
+class _DISK_PARTITION_INFO::<unnamed-tag>::<unnamed-tag>	size(16):
+	+---
+ 0	| _GUID DiskId
+	+---
+
+class _DISK_PARTITION_INFO::<unnamed-tag>	size(16):
+	+---
+ 0	| <unnamed-type-Mbr> Mbr
+ 0	| <unnamed-type-Gpt> Gpt
+	+---
+
+class _DISK_PARTITION_INFO	size(24):
+	+---
+ 0	| SizeOfPartitionInfo
+ 4	| _PARTITION_STYLE PartitionStyle
+ 8	| <unnamed-type-Mbr> Mbr
+ 8	| <unnamed-type-Gpt> Gpt
+	+---
+
+class _DISK_GEOMETRY_EX	size(40):
+	+---
+ 0	| _DISK_GEOMETRY Geometry
+24	| _LARGE_INTEGER DiskSize
+32	| Data
+  	| <alignment member> (size=7)
+	+---
+
+class _TRACK_DATA	size(8):
+	+---
+ 0	| Reserved
+ 1.	| Control (bitstart=0,nbits=4)
+ 1.	| Adr (bitstart=4,nbits=4)
+ 2	| TrackNumber
+ 3	| Reserved1
+ 4	| Address
+	+---
+
+class _CDROM_TOC	size(804):
+	+---
+ 0	| Length
+ 2	| FirstTrack
+ 3	| LastTrack
+ 4	| TrackData
+	+---
+
+class _CDROM_TOC_FULL_TOC_DATA_BLOCK	size(11):
+	+---
+ 0	| SessionNumber
+ 1.	| Control (bitstart=0,nbits=4)
+ 1.	| Adr (bitstart=4,nbits=4)
+ 2	| Reserved1
+ 3	| Point
+ 4	| MsfExtra
+ 7	| Zero
+ 8	| Msf
+	+---
+
+class _CDROM_TOC_FULL_TOC_DATA	size(4):
+	+---
+ 0	| Length
+ 2	| FirstCompleteSession
+ 3	| LastCompleteSession
+ 4	| Descriptors
+	+---
+
+class _CDROM_TOC_PMA_DATA	size(4):
+	+---
+ 0	| Length
+ 2	| Reserved1
+ 3	| Reserved2
+ 4	| Descriptors
+	+---
+
+class _CDROM_TOC_ATIP_DATA_BLOCK	size(24):
+	+---
+ 0.	| CdrwReferenceSpeed (bitstart=0,nbits=3)
+ 0.	| Reserved3 (bitstart=3,nbits=1)
+ 0.	| WritePower (bitstart=4,nbits=3)
+ 0.	| True1 (bitstart=7,nbits=1)
+ 1.	| Reserved4 (bitstart=0,nbits=6)
+ 1.	| UnrestrictedUse (bitstart=6,nbits=1)
+ 1.	| Reserved5 (bitstart=7,nbits=1)
+ 2.	| A3Valid (bitstart=0,nbits=1)
+ 2.	| A2Valid (bitstart=1,nbits=1)
+ 2.	| A1Valid (bitstart=2,nbits=1)
+ 2.	| DiscSubType (bitstart=3,nbits=3)
+ 2.	| IsCdrw (bitstart=6,nbits=1)
+ 2.	| True2 (bitstart=7,nbits=1)
+ 3	| Reserved7
+ 4	| LeadInMsf
+ 7	| Reserved8
+ 8	| LeadOutMsf
+11	| Reserved9
+12	| A1Values
+15	| Reserved10
+16	| A2Values
+19	| Reserved11
+20	| A3Values
+23	| Reserved12
+	+---
+
+class _CDROM_TOC_ATIP_DATA	size(4):
+	+---
+ 0	| Length
+ 2	| Reserved1
+ 3	| Reserved2
+ 4	| Descriptors
+	+---
+
+class _CDROM_TOC_CD_TEXT_DATA_BLOCK::<unnamed-tag>	size(12):
+	+---
+ 0	| Text
+	+---
+
+class _CDROM_TOC_CD_TEXT_DATA_BLOCK	size(18):
+	+---
+ 0	| PackType
+ 1.	| TrackNumber (bitstart=0,nbits=7)
+ 1.	| ExtensionFlag (bitstart=7,nbits=1)
+ 2	| SequenceNumber
+ 3.	| CharacterPosition (bitstart=0,nbits=4)
+ 3.	| BlockNumber (bitstart=4,nbits=3)
+ 3.	| Unicode (bitstart=7,nbits=1)
+ 4	| Text
+16	| CRC
+	+---
+
+class _CDROM_TOC_CD_TEXT_DATA	size(4):
+	+---
+ 0	| Length
+ 2	| Reserved1
+ 3	| Reserved2
+ 4	| Descriptors
+	+---
+
+class _DVD_DESCRIPTOR_HEADER	size(4):
+	+---
+ 0	| Length
+ 2	| Reserved
+ 4	| Data
+	+---
+
+class _DVD_LAYER_DESCRIPTOR	size(17):
+	+---
+ 0.	| BookVersion (bitstart=0,nbits=4)
+ 0.	| BookType (bitstart=4,nbits=4)
+ 1.	| MinimumRate (bitstart=0,nbits=4)
+ 1.	| DiskSize (bitstart=4,nbits=4)
+ 2.	| LayerType (bitstart=0,nbits=4)
+ 2.	| TrackPath (bitstart=4,nbits=1)
+ 2.	| NumberOfLayers (bitstart=5,nbits=2)
+ 2.	| Reserved1 (bitstart=7,nbits=1)
+ 3.	| TrackDensity (bitstart=0,nbits=4)
+ 3.	| LinearDensity (bitstart=4,nbits=4)
+ 4	| StartingDataSector
+ 8	| EndDataSector
+12	| EndLayerZeroSector
+16.	| Reserved5 (bitstart=0,nbits=7)
+16.	| BCAFlag (bitstart=7,nbits=1)
+	+---
+
+class _DVD_FULL_LAYER_DESCRIPTOR	size(2048):
+	+---
+ 0	| _DVD_LAYER_DESCRIPTOR commonHeader
+17	| MediaSpecific
+	+---
+
+class _DVD_COPYRIGHT_DESCRIPTOR	size(4):
+	+---
+ 0	| CopyrightProtectionType
+ 1	| RegionManagementInformation
+ 2	| Reserved
+	+---
+
+class _DVD_DISK_KEY_DESCRIPTOR	size(2048):
+	+---
+ 0	| DiskKeyData
+	+---
+
+class _DVD_BCA_DESCRIPTOR	size(1):
+	+---
+ 0	| BCAInformation
+	+---
+
+class _DVD_MANUFACTURER_DESCRIPTOR	size(2048):
+	+---
+ 0	| ManufacturingInformation
+	+---
+
+class _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR::<unnamed-tag>::<unnamed-tag>	size(1):
+	+---
+ 0.	| CopyProtectionMode (bitstart=0,nbits=4)
+ 0.	| ContentGenerationManagementSystem (bitstart=4,nbits=2)
+ 0.	| CopyProtectedSector (bitstart=6,nbits=1)
+ 0.	| CopyProtectedMaterial (bitstart=7,nbits=1)
+	+---
+
+class _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR::<unnamed-tag>::<unnamed-tag>	size(1):
+	+---
+ 0.	| Reserved0001 (bitstart=0,nbits=4)
+ 0.	| ContentGenerationManagementSystem (bitstart=4,nbits=2)
+ 0.	| Reserved0002 (bitstart=6,nbits=1)
+ 0.	| CopyProtectedMaterial (bitstart=7,nbits=1)
+	+---
+
+class _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR::<unnamed-tag>::<unnamed-tag>	size(1):
+	+---
+ 0	| Reserved0003
+	+---
+
+class _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR::<unnamed-tag>::<unnamed-tag>	size(1):
+	+---
+ 0.	| Reserved0004 (bitstart=0,nbits=2)
+ 0.	| ADP_TY (bitstart=2,nbits=2)
+ 0.	| Reserved0005 (bitstart=4,nbits=4)
+	+---
+
+class _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR::<unnamed-tag>	size(1):
+	+---
+ 0	| <unnamed-type-Dvdrom> Dvdrom
+ 0	| <unnamed-type-DvdRecordable_Version1> DvdRecordable_Version1
+ 0	| <unnamed-type-Dvdram> Dvdram
+ 0	| <unnamed-type-DvdRecordable> DvdRecordable
+ 0	| CPR_MAI
+	+---
+
+class _DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR	size(4):
+	+---
+ 0	| <unnamed-type-Dvdrom> Dvdrom
+ 0	| <unnamed-type-DvdRecordable_Version1> DvdRecordable_Version1
+ 0	| <unnamed-type-Dvdram> Dvdram
+ 0	| <unnamed-type-DvdRecordable> DvdRecordable
+ 0	| CPR_MAI
+ 1	| Reserved0
+	+---
+
+class _DVD_RAM_MEDIUM_STATUS	size(4):
+	+---
+ 0.	| Reserved0 (bitstart=0,nbits=1)
+ 0.	| PersistentWriteProtect (bitstart=1,nbits=1)
+ 0.	| CartridgeWriteProtect (bitstart=2,nbits=1)
+ 0.	| MediaSpecificWriteInhibit (bitstart=3,nbits=1)
+ 0.	| Reserved1 (bitstart=4,nbits=2)
+ 0.	| CartridgeNotSealed (bitstart=6,nbits=1)
+ 0.	| MediaInCartridge (bitstart=7,nbits=1)
+ 1	| DiscTypeIdentification
+ 2	| Reserved2
+ 3	| MediaSpecificWriteInhibitInformation
+	+---
+
+class _DVD_RAM_SPARE_AREA_INFORMATION	size(12):
+	+---
+ 0	| FreePrimarySpareSectors
+ 4	| FreeSupplementalSpareSectors
+ 8	| AllocatedSupplementalSpareSectors
+	+---
+
+class _DVD_RAM_RECORDING_TYPE	size(4):
+	+---
+ 0.	| Reserved0 (bitstart=0,nbits=4)
+ 0.	| RealTimeData (bitstart=4,nbits=1)
+ 0.	| Reserved1 (bitstart=5,nbits=3)
+ 1	| Reserved2
+	+---
+
+class _DVD_RECORDING_MANAGEMENT_AREA_DATA	size(4):
+	+---
+ 0	| LastRecordedRMASectorNumber
+ 4	| RMDBytes
+	+---
+
+class _DVD_PRERECORDED_INFORMATION	size(64):
+	+---
+ 0	| FieldID_1
+ 1	| DiscApplicationCode
+ 2	| DiscPhysicalCode
+ 3	| LastAddressOfDataRecordableArea
+ 6.	| ExtensionCode (bitstart=0,nbits=4)
+ 6.	| PartVers1on (bitstart=4,nbits=4)
+ 7	| Reserved0
+ 8	| FieldID_2
+ 9	| OpcSuggestedCode
+10	| WavelengthCode
+11	| WriteStrategyCode
+15	| Reserved2
+16	| FieldID_3
+17	| ManufacturerId_3
+23	| Reserved3
+24	| FieldID_4
+25	| ManufacturerId_4
+31	| Reserved4
+32	| FieldID_5
+33	| ManufacturerId_5
+39	| Reserved5
+40	| Reserved99
+	+---
+
+class _DVD_UNIQUE_DISC_IDENTIFIER	size(18):
+	+---
+ 0	| Reserved0
+ 2	| RandomNumber
+ 4	| Year
+ 8	| Month
+10	| Day
+12	| Hour
+14	| Minute
+16	| Second
+	+---
+
+class _DVD_DUAL_LAYER_RECORDING_INFORMATION	size(8):
+	+---
+ 0.	| Reserved0 (bitstart=0,nbits=7)
+ 0.	| Layer0SectorsImmutable (bitstart=7,nbits=1)
+ 1	| Reserved1
+ 4	| Layer0Sectors
+	+---
+
+class _DVD_DUAL_LAYER_MIDDLE_ZONE_START_ADDRESS	size(8):
+	+---
+ 0.	| Reserved0 (bitstart=0,nbits=7)
+ 0.	| InitStatus (bitstart=7,nbits=1)
+ 1	| Reserved1
+ 4	| ShiftedMiddleAreaStartAddress
+	+---
+
+class _DVD_DUAL_LAYER_JUMP_INTERVAL_SIZE	size(8):
+	+---
+ 0	| Reserved1
+ 4	| JumpIntervalSize
+	+---
+
+class _DVD_DUAL_LAYER_MANUAL_LAYER_JUMP	size(8):
+	+---
+ 0	| Reserved1
+ 4	| ManualJumpLayerAddress
+	+---
+
+class _DVD_DUAL_LAYER_REMAPPING_INFORMATION	size(8):
+	+---
+ 0	| Reserved1
+ 4	| RemappingAddress
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_HEADER::<unnamed-tag>::<unnamed-tag>	size(4):
+	+---
+ 0	| ReservedDoNotUse_UseAsByteInstead_0
+ 3.	| RecordingWithinTheUserDataArea (bitstart=0,nbits=1)
+ 3.	| ReadingDiscControlBlocks (bitstart=1,nbits=1)
+ 3.	| FormattingTheMedium (bitstart=2,nbits=1)
+ 3.	| ModificationOfThisDiscControlBlock (bitstart=3,nbits=1)
+ 3.	| ReservedDoNotUse_UseAsByteInstead_1 (bitstart=4,nbits=4)
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_HEADER::<unnamed-tag>	size(4):
+	+---
+ 0	| ReservedDoNotUse_UseAsByteInstead_0
+ 3.	| RecordingWithinTheUserDataArea (bitstart=0,nbits=1)
+ 3.	| ReadingDiscControlBlocks (bitstart=1,nbits=1)
+ 3.	| FormattingTheMedium (bitstart=2,nbits=1)
+ 3.	| ModificationOfThisDiscControlBlock (bitstart=3,nbits=1)
+ 3.	| ReservedDoNotUse_UseAsByteInstead_1 (bitstart=4,nbits=4)
+ 0	| AsByte
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_HEADER	size(40):
+	+---
+ 0	| ContentDescriptor
+ 4	| <unnamed-type-ProhibitedActions> ProhibitedActions
+ 8	| VendorId
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT::<unnamed-tag>::<unnamed-tag>	size(4):
+	+---
+ 0	| ReservedDoNotUse_UseAsByteInstead_0
+ 3.	| WriteProtectStatus (bitstart=0,nbits=2)
+ 3.	| ReservedDoNotUse_UseAsByteInstead_1 (bitstart=2,nbits=5)
+ 3.	| UpdateRequiresPassword (bitstart=7,nbits=1)
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT::<unnamed-tag>	size(4):
+	+---
+ 0	| ReservedDoNotUse_UseAsByteInstead_0
+ 3.	| WriteProtectStatus (bitstart=0,nbits=2)
+ 3.	| ReservedDoNotUse_UseAsByteInstead_1 (bitstart=2,nbits=5)
+ 3.	| UpdateRequiresPassword (bitstart=7,nbits=1)
+ 0	| AsByte
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT	size(32768):
+	+---
+ 0	| _DVD_DISC_CONTROL_BLOCK_HEADER header
+40	| UpdateCount
+44	| <unnamed-type-WriteProtectActions> WriteProtectActions
+48	| Reserved0
+64	| UpdatePassword
+96	| Reserved1
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_SESSION_ITEM	size(16):
+	+---
+ 0	| AsByte
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_SESSION	size(32768):
+	+---
+ 0	| _DVD_DISC_CONTROL_BLOCK_HEADER header
+40	| SessionNumber
+42	| Reserved0
+64	| DiscID
+96	| Reserved1
+128	| SessionItem
+8192	| Reserved2
+	+---
+
+class _DVD_DISC_CONTROL_BLOCK_LIST	size(44):
+	+---
+ 0	| _DVD_DISC_CONTROL_BLOCK_HEADER header
+40	| Reserved0
+41	| ReadabldDCBs
+42	| Reserved1
+43	| WritableDCBs
+44	| Dcbs
+	+---
+
+class _DVD_WRITE_PROTECTION_STATUS	size(4):
+	+---
+ 0.	| SoftwareWriteProtectUntilPowerdown (bitstart=0,nbits=1)
+ 0.	| MediaPersistentWriteProtect (bitstart=1,nbits=1)
+ 0.	| CartridgeWriteProtect (bitstart=2,nbits=1)
+ 0.	| MediaSpecificWriteProtect (bitstart=3,nbits=1)
+ 0.	| Reserved0 (bitstart=4,nbits=4)
+ 1	| Reserved1
+	+---
+
+class _DVD_LIST_OF_RECOGNIZED_FORMAT_LAYERS_TYPE_CODE	size(2):
+	+---
+ 0	| TypeCodeOfFormatLayer
+	+---
+
+class _DVD_STRUCTURE_LIST_ENTRY	size(4):
+	+---
+ 0	| FormatCode
+ 1.	| Reserved0 (bitstart=0,nbits=6)
+ 1.	| Readable (bitstart=6,nbits=1)
+ 1.	| Sendable (bitstart=7,nbits=1)
+ 2	| FormatLength
+	+---
+
+class _DVD_REGION	size(4):
+	+---
+ 0	| CopySystem
+ 1	| RegionData
+ 2	| SystemRegion
+ 3	| ResetCount
+	+---
+
+class _GET_CONFIGURATION_HEADER	size(8):
+	+---
+ 0	| DataLength
+ 4	| Reserved
+ 6	| CurrentProfile
+ 8	| Data
+	+---
+
+class _FEATURE_HEADER	size(4):
+	+---
+ 0	| FeatureCode
+ 2.	| Current (bitstart=0,nbits=1)
+ 2.	| Persistent (bitstart=1,nbits=1)
+ 2.	| Version (bitstart=2,nbits=4)
+ 2.	| Reserved0 (bitstart=6,nbits=2)
+ 3	| AdditionalLength
+	+---
+
+class _FEATURE_DATA_PROFILE_LIST_EX	size(4):
+	+---
+ 0	| ProfileNumber
+ 2.	| Current (bitstart=0,nbits=1)
+ 2.	| Reserved1 (bitstart=1,nbits=7)
+ 3	| Reserved2
+	+---
+
+class _FEATURE_DATA_PROFILE_LIST	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Profiles
+	+---
+
+class _FEATURE_DATA_CORE	size(12):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| PhysicalInterface
+ 8.	| DeviceBusyEvent (bitstart=0,nbits=1)
+ 8.	| INQUIRY2 (bitstart=1,nbits=1)
+ 8.	| Reserved1 (bitstart=2,nbits=6)
+ 9	| Reserved2
+	+---
+
+class _FEATURE_DATA_MORPHING	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Asynchronous (bitstart=0,nbits=1)
+ 4.	| OCEvent (bitstart=1,nbits=1)
+ 4.	| Reserved01 (bitstart=2,nbits=6)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_DATA_REMOVABLE_MEDIUM	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Lockable (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=1)
+ 4.	| DefaultToPrevent (bitstart=2,nbits=1)
+ 4.	| Eject (bitstart=3,nbits=1)
+ 4.	| Reserved2 (bitstart=4,nbits=1)
+ 4.	| LoadingMechanism (bitstart=5,nbits=3)
+ 5	| Reserved3
+	+---
+
+class _FEATURE_DATA_WRITE_PROTECT	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| SupportsSWPPBit (bitstart=0,nbits=1)
+ 4.	| SupportsPersistentWriteProtect (bitstart=1,nbits=1)
+ 4.	| WriteInhibitDCB (bitstart=2,nbits=1)
+ 4.	| DiscWriteProtectPAC (bitstart=3,nbits=1)
+ 4.	| Reserved01 (bitstart=4,nbits=4)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_DATA_RANDOM_READABLE	size(12):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| LogicalBlockSize
+ 8	| Blocking
+10.	| ErrorRecoveryPagePresent (bitstart=0,nbits=1)
+10.	| Reserved1 (bitstart=1,nbits=7)
+11	| Reserved2
+	+---
+
+class _FEATURE_DATA_MULTI_READ	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+	+---
+
+class _FEATURE_DATA_CD_READ	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| CDText (bitstart=0,nbits=1)
+ 4.	| C2ErrorData (bitstart=1,nbits=1)
+ 4.	| Reserved01 (bitstart=2,nbits=5)
+ 4.	| DigitalAudioPlay (bitstart=7,nbits=1)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_DATA_DVD_READ	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Multi110 (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5	| Reserved2
+ 6.	| DualDashR (bitstart=0,nbits=1)
+ 6.	| Reserved3 (bitstart=1,nbits=7)
+ 7	| Reserved4
+	+---
+
+class _FEATURE_DATA_RANDOM_WRITABLE	size(16):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| LastLBA
+ 8	| LogicalBlockSize
+12	| Blocking
+14.	| ErrorRecoveryPagePresent (bitstart=0,nbits=1)
+14.	| Reserved1 (bitstart=1,nbits=7)
+15	| Reserved2
+	+---
+
+class _FEATURE_DATA_INCREMENTAL_STREAMING_WRITABLE	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| DataTypeSupported
+ 6.	| BufferUnderrunFree (bitstart=0,nbits=1)
+ 6.	| AddressModeReservation (bitstart=1,nbits=1)
+ 6.	| TrackRessourceInformation (bitstart=2,nbits=1)
+ 6.	| Reserved01 (bitstart=3,nbits=5)
+ 7	| NumberOfLinkSizes
+ 8	| LinkSize
+	+---
+
+class _FEATURE_DATA_SECTOR_ERASABLE	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+	+---
+
+class _FEATURE_DATA_FORMATTABLE	size(12):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| FullCertification (bitstart=0,nbits=1)
+ 4.	| QuickCertification (bitstart=1,nbits=1)
+ 4.	| SpareAreaExpansion (bitstart=2,nbits=1)
+ 4.	| RENoSpareAllocated (bitstart=3,nbits=1)
+ 4.	| Reserved1 (bitstart=4,nbits=4)
+ 5	| Reserved2
+ 8.	| RRandomWritable (bitstart=0,nbits=1)
+ 8.	| Reserved3 (bitstart=1,nbits=7)
+ 9	| Reserved4
+	+---
+
+class _FEATURE_DATA_DEFECT_MANAGEMENT	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Reserved1 (bitstart=0,nbits=7)
+ 4.	| SupplimentalSpareArea (bitstart=7,nbits=1)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_DATA_WRITE_ONCE	size(12):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| LogicalBlockSize
+ 8	| Blocking
+10.	| ErrorRecoveryPagePresent (bitstart=0,nbits=1)
+10.	| Reserved1 (bitstart=1,nbits=7)
+11	| Reserved2
+	+---
+
+class _FEATURE_DATA_RESTRICTED_OVERWRITE	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+	+---
+
+class _FEATURE_DATA_CDRW_CAV_WRITE	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Reserved1
+	+---
+
+class _FEATURE_DATA_MRW	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Write (bitstart=0,nbits=1)
+ 4.	| DvdPlusRead (bitstart=1,nbits=1)
+ 4.	| DvdPlusWrite (bitstart=2,nbits=1)
+ 4.	| Reserved01 (bitstart=3,nbits=5)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_ENHANCED_DEFECT_REPORTING	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| DRTDMSupported (bitstart=0,nbits=1)
+ 4.	| Reserved0 (bitstart=1,nbits=7)
+ 5	| NumberOfDBICacheZones
+ 6	| NumberOfEntries
+	+---
+
+class _FEATURE_DATA_DVD_PLUS_RW	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Write (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5.	| CloseOnly (bitstart=0,nbits=1)
+ 5.	| QuickStart (bitstart=1,nbits=1)
+ 5.	| Reserved02 (bitstart=2,nbits=6)
+ 6	| Reserved03
+	+---
+
+class _FEATURE_DATA_DVD_PLUS_R	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Write (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_DATA_DVD_RW_RESTRICTED_OVERWRITE	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Blank (bitstart=0,nbits=1)
+ 4.	| Intermediate (bitstart=1,nbits=1)
+ 4.	| DefectStatusDataRead (bitstart=2,nbits=1)
+ 4.	| DefectStatusDataGenerate (bitstart=3,nbits=1)
+ 4.	| Reserved0 (bitstart=4,nbits=4)
+ 5	| Reserved1
+	+---
+
+class _FEATURE_DATA_CD_TRACK_AT_ONCE	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| RWSubchannelsRecordable (bitstart=0,nbits=1)
+ 4.	| CdRewritable (bitstart=1,nbits=1)
+ 4.	| TestWriteOk (bitstart=2,nbits=1)
+ 4.	| RWSubchannelPackedOk (bitstart=3,nbits=1)
+ 4.	| RWSubchannelRawOk (bitstart=4,nbits=1)
+ 4.	| Reserved1 (bitstart=5,nbits=1)
+ 4.	| BufferUnderrunFree (bitstart=6,nbits=1)
+ 4.	| Reserved3 (bitstart=7,nbits=1)
+ 5	| Reserved2
+ 6	| DataTypeSupported
+	+---
+
+class _FEATURE_DATA_CD_MASTERING	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| RWSubchannelsRecordable (bitstart=0,nbits=1)
+ 4.	| CdRewritable (bitstart=1,nbits=1)
+ 4.	| TestWriteOk (bitstart=2,nbits=1)
+ 4.	| RawRecordingOk (bitstart=3,nbits=1)
+ 4.	| RawMultiSessionOk (bitstart=4,nbits=1)
+ 4.	| SessionAtOnceOk (bitstart=5,nbits=1)
+ 4.	| BufferUnderrunFree (bitstart=6,nbits=1)
+ 4.	| Reserved1 (bitstart=7,nbits=1)
+ 5	| MaximumCueSheetLength
+	+---
+
+class _FEATURE_DATA_DVD_RECORDABLE_WRITE	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Reserved1 (bitstart=0,nbits=1)
+ 4.	| DVD_RW (bitstart=1,nbits=1)
+ 4.	| TestWrite (bitstart=2,nbits=1)
+ 4.	| RDualLayer (bitstart=3,nbits=1)
+ 4.	| Reserved02 (bitstart=4,nbits=2)
+ 4.	| BufferUnderrunFree (bitstart=6,nbits=1)
+ 4.	| Reserved3 (bitstart=7,nbits=1)
+ 5	| Reserved4
+	+---
+
+class _FEATURE_DATA_LAYER_JUMP_RECORDING	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Reserved0
+ 7	| NumberOfLinkSizes
+ 8	| LinkSizes
+	+---
+
+class _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT::<unnamed-tag>	size(1):
+	+---
+ 0.	| Subtype0 (bitstart=0,nbits=1)
+ 0.	| Subtype1 (bitstart=1,nbits=1)
+ 0.	| Subtype2 (bitstart=2,nbits=1)
+ 0.	| Subtype3 (bitstart=3,nbits=1)
+ 0.	| Subtype4 (bitstart=4,nbits=1)
+ 0.	| Subtype5 (bitstart=5,nbits=1)
+ 0.	| Subtype6 (bitstart=6,nbits=1)
+ 0.	| Subtype7 (bitstart=7,nbits=1)
+	+---
+
+class _FEATURE_CD_RW_MEDIA_WRITE_SUPPORT	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Reserved1
+ 5	| <unnamed-type-CDRWMediaSubtypeSupport> CDRWMediaSubtypeSupport
+ 6	| Reserved2
+	+---
+
+class _FEATURE_BD_R_PSEUDO_OVERWRITE	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Reserved
+	+---
+
+class _FEATURE_DATA_DVD_PLUS_RW_DUAL_LAYER	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Write (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5.	| CloseOnly (bitstart=0,nbits=1)
+ 5.	| QuickStart (bitstart=1,nbits=1)
+ 5.	| Reserved2 (bitstart=2,nbits=6)
+ 6	| Reserved3
+	+---
+
+class _FEATURE_DATA_DVD_PLUS_R_DUAL_LAYER	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Write (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5	| Reserved2
+	+---
+
+class _BD_CLASS_SUPPORT_BITMAP	size(2):
+	+---
+ 0.	| Version8 (bitstart=0,nbits=1)
+ 0.	| Version9 (bitstart=1,nbits=1)
+ 0.	| Version10 (bitstart=2,nbits=1)
+ 0.	| Version11 (bitstart=3,nbits=1)
+ 0.	| Version12 (bitstart=4,nbits=1)
+ 0.	| Version13 (bitstart=5,nbits=1)
+ 0.	| Version14 (bitstart=6,nbits=1)
+ 0.	| Version15 (bitstart=7,nbits=1)
+ 1.	| Version0 (bitstart=0,nbits=1)
+ 1.	| Version1 (bitstart=1,nbits=1)
+ 1.	| Version2 (bitstart=2,nbits=1)
+ 1.	| Version3 (bitstart=3,nbits=1)
+ 1.	| Version4 (bitstart=4,nbits=1)
+ 1.	| Version5 (bitstart=5,nbits=1)
+ 1.	| Version6 (bitstart=6,nbits=1)
+ 1.	| Version7 (bitstart=7,nbits=1)
+	+---
+
+class _FEATURE_BD_READ	size(32):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Reserved
+ 8	| _BD_CLASS_SUPPORT_BITMAP Class0BitmapBDREReadSupport
+10	| _BD_CLASS_SUPPORT_BITMAP Class1BitmapBDREReadSupport
+12	| _BD_CLASS_SUPPORT_BITMAP Class2BitmapBDREReadSupport
+14	| _BD_CLASS_SUPPORT_BITMAP Class3BitmapBDREReadSupport
+16	| _BD_CLASS_SUPPORT_BITMAP Class0BitmapBDRReadSupport
+18	| _BD_CLASS_SUPPORT_BITMAP Class1BitmapBDRReadSupport
+20	| _BD_CLASS_SUPPORT_BITMAP Class2BitmapBDRReadSupport
+22	| _BD_CLASS_SUPPORT_BITMAP Class3BitmapBDRReadSupport
+24	| _BD_CLASS_SUPPORT_BITMAP Class0BitmapBDROMReadSupport
+26	| _BD_CLASS_SUPPORT_BITMAP Class1BitmapBDROMReadSupport
+28	| _BD_CLASS_SUPPORT_BITMAP Class2BitmapBDROMReadSupport
+30	| _BD_CLASS_SUPPORT_BITMAP Class3BitmapBDROMReadSupport
+	+---
+
+class _FEATURE_BD_WRITE	size(24):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| SupportsVerifyNotRequired (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5	| Reserved2
+ 8	| _BD_CLASS_SUPPORT_BITMAP Class0BitmapBDREWriteSupport
+10	| _BD_CLASS_SUPPORT_BITMAP Class1BitmapBDREWriteSupport
+12	| _BD_CLASS_SUPPORT_BITMAP Class2BitmapBDREWriteSupport
+14	| _BD_CLASS_SUPPORT_BITMAP Class3BitmapBDREWriteSupport
+16	| _BD_CLASS_SUPPORT_BITMAP Class0BitmapBDRWriteSupport
+18	| _BD_CLASS_SUPPORT_BITMAP Class1BitmapBDRWriteSupport
+20	| _BD_CLASS_SUPPORT_BITMAP Class2BitmapBDRWriteSupport
+22	| _BD_CLASS_SUPPORT_BITMAP Class3BitmapBDRWriteSupport
+	+---
+
+class _FEATURE_TSR	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+	+---
+
+class _FEATURE_DATA_HDDVD_READ	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Recordable (bitstart=0,nbits=1)
+ 4.	| Reserved0 (bitstart=1,nbits=7)
+ 5	| Reserved1
+ 6.	| Rewritable (bitstart=0,nbits=1)
+ 6.	| Reserved2 (bitstart=1,nbits=7)
+ 7	| Reserved3
+	+---
+
+class _FEATURE_DATA_HDDVD_WRITE	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Recordable (bitstart=0,nbits=1)
+ 4.	| Reserved0 (bitstart=1,nbits=7)
+ 5	| Reserved1
+ 6.	| Rewritable (bitstart=0,nbits=1)
+ 6.	| Reserved2 (bitstart=1,nbits=7)
+ 7	| Reserved3
+	+---
+
+class _FEATURE_HYBRID_DISC	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| ResetImmunity (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_DATA_POWER_MANAGEMENT	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+	+---
+
+class _FEATURE_DATA_SMART	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| FaultFailureReportingPagePresent (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5	| Reserved02
+	+---
+
+class _FEATURE_DATA_EMBEDDED_CHANGER	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Reserved1 (bitstart=0,nbits=2)
+ 4.	| SupportsDiscPresent (bitstart=2,nbits=1)
+ 4.	| Reserved2 (bitstart=3,nbits=1)
+ 4.	| SideChangeCapable (bitstart=4,nbits=1)
+ 4.	| Reserved3 (bitstart=5,nbits=3)
+ 5	| Reserved4
+ 7.	| HighestSlotNumber (bitstart=0,nbits=5)
+ 7.	| Reserved (bitstart=5,nbits=3)
+	+---
+
+class _FEATURE_DATA_CD_AUDIO_ANALOG_PLAY	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| SeperateVolume (bitstart=0,nbits=1)
+ 4.	| SeperateChannelMute (bitstart=1,nbits=1)
+ 4.	| ScanSupported (bitstart=2,nbits=1)
+ 4.	| Reserved1 (bitstart=3,nbits=5)
+ 5	| Reserved2
+ 6	| NumerOfVolumeLevels
+	+---
+
+class _FEATURE_DATA_MICROCODE_UPDATE	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| M5 (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_DATA_TIMEOUT	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| Group3 (bitstart=0,nbits=1)
+ 4.	| Reserved1 (bitstart=1,nbits=7)
+ 5	| Reserved2
+ 6	| UnitLength
+	+---
+
+class _FEATURE_DATA_DVD_CSS	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Reserved1
+ 7	| CssVersion
+	+---
+
+class _FEATURE_DATA_REAL_TIME_STREAMING	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| StreamRecording (bitstart=0,nbits=1)
+ 4.	| WriteSpeedInGetPerf (bitstart=1,nbits=1)
+ 4.	| WriteSpeedInMP2A (bitstart=2,nbits=1)
+ 4.	| SetCDSpeed (bitstart=3,nbits=1)
+ 4.	| ReadBufferCapacityBlock (bitstart=4,nbits=1)
+ 4.	| Reserved1 (bitstart=5,nbits=3)
+ 5	| Reserved2
+	+---
+
+class _FEATURE_DATA_LOGICAL_UNIT_SERIAL_NUMBER	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| SerialNumber
+	+---
+
+class _FEATURE_MEDIA_SERIAL_NUMBER	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+	+---
+
+class _FEATURE_DATA_DISC_CONTROL_BLOCKS	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Data
+	+---
+
+class _FEATURE_DATA_DVD_CPRM	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Reserved0
+ 7	| CPRMVersion
+	+---
+
+class _FEATURE_DATA_FIRMWARE_DATE	size(20):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Year
+ 8	| Month
+10	| Day
+12	| Hour
+14	| Minute
+16	| Seconds
+18	| Reserved
+	+---
+
+class _FEATURE_DATA_AACS	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4.	| BindingNonceGeneration (bitstart=0,nbits=1)
+ 4.	| Reserved0 (bitstart=1,nbits=7)
+ 5	| BindingNonceBlockCount
+ 6.	| NumberOfAGIDs (bitstart=0,nbits=4)
+ 6.	| Reserved1 (bitstart=4,nbits=4)
+ 7	| AACSVersion
+	+---
+
+class _FEATURE_VCPS	size(8):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Reserved
+	+---
+
+class _FEATURE_DATA_RESERVED	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| Data
+	+---
+
+class _FEATURE_DATA_VENDOR_SPECIFIC	size(4):
+	+---
+ 0	| _FEATURE_HEADER Header
+ 4	| VendorSpecificData
+	+---
+
+class _SCSI_PASS_THROUGH_DIRECT	size(44):
+	+---
+ 0	| Length
+ 2	| ScsiStatus
+ 3	| PathId
+ 4	| TargetId
+ 5	| Lun
+ 6	| CdbLength
+ 7	| SenseInfoLength
+ 8	| DataIn
+  	| <alignment member> (size=3)
+12	| DataTransferLength
+16	| TimeOutValue
+20	| DataBuffer
+24	| SenseInfoOffset
+28	| Cdb
+	+---
+
+class _SCSI_ADDRESS	size(8):
+	+---
+ 0	| Length
+ 4	| PortNumber
+ 5	| PathId
+ 6	| TargetId
+ 7	| Lun
+	+---
+
+class _CDB::_CDB6GENERIC	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| CommandUniqueBits (bitstart=1,nbits=4)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| CommandUniqueBytes
+ 5.	| Link (bitstart=0,nbits=1)
+ 5.	| Flag (bitstart=1,nbits=1)
+ 5.	| Reserved (bitstart=2,nbits=4)
+ 5.	| VendorUnique (bitstart=6,nbits=2)
+	+---
+
+class _CDB::_CDB6READWRITE	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| LogicalBlockMsb1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| LogicalBlockMsb0
+ 3	| LogicalBlockLsb
+ 4	| TransferBlocks
+ 5	| Control
+	+---
+
+class _CDB::_CDB6INQUIRY	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| PageCode
+ 3	| IReserved
+ 4	| AllocationLength
+ 5	| Control
+	+---
+
+class _CDB::_CDB6INQUIRY3	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| EnableVitalProductData (bitstart=0,nbits=1)
+ 1.	| CommandSupportData (bitstart=1,nbits=1)
+ 1.	| Reserved1 (bitstart=2,nbits=6)
+ 2	| PageCode
+ 3	| Reserved2
+ 4	| AllocationLength
+ 5	| Control
+	+---
+
+class _CDB::_CDB6VERIFY	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Fixed (bitstart=0,nbits=1)
+ 1.	| ByteCompare (bitstart=1,nbits=1)
+ 1.	| Immediate (bitstart=2,nbits=1)
+ 1.	| Reserved (bitstart=3,nbits=2)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| VerificationLength
+ 5	| Control
+	+---
+
+class _CDB::_CDB6FORMAT	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| FormatControl (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| FReserved1
+ 3	| InterleaveMsb
+ 4	| InterleaveLsb
+ 5	| FReserved2
+	+---
+
+class _CDB::_CDB10	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| RelativeAddress (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=2)
+ 1.	| ForceUnitAccess (bitstart=3,nbits=1)
+ 1.	| DisablePageOut (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| LogicalBlockByte0
+ 3	| LogicalBlockByte1
+ 4	| LogicalBlockByte2
+ 5	| LogicalBlockByte3
+ 6	| Reserved2
+ 7	| TransferBlocksMsb
+ 8	| TransferBlocksLsb
+ 9	| Control
+	+---
+
+class _CDB::_CDB12	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| RelativeAddress (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=2)
+ 1.	| ForceUnitAccess (bitstart=3,nbits=1)
+ 1.	| DisablePageOut (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| LogicalBlock
+ 6	| TransferLength
+10	| Reserved2
+11	| Control
+	+---
+
+class _CDB::_CDB16	size(16):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=3)
+ 1.	| ForceUnitAccess (bitstart=3,nbits=1)
+ 1.	| DisablePageOut (bitstart=4,nbits=1)
+ 1.	| Protection (bitstart=5,nbits=3)
+ 2	| LogicalBlock
+10	| TransferLength
+14	| Reserved2
+15	| Control
+	+---
+
+class _CDB::_PAUSE_RESUME	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 8	| Action
+ 9	| Control
+	+---
+
+class _CDB::_READ_TOC	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved0 (bitstart=0,nbits=1)
+ 1.	| Msf (bitstart=1,nbits=1)
+ 1.	| Reserved1 (bitstart=2,nbits=3)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2.	| Format2 (bitstart=0,nbits=4)
+ 2.	| Reserved2 (bitstart=4,nbits=4)
+ 3	| Reserved3
+ 6	| StartingTrack
+ 7	| AllocationLength
+ 9.	| Control (bitstart=0,nbits=6)
+ 9.	| Format (bitstart=6,nbits=2)
+	+---
+
+class _CDB::_READ_DISK_INFORMATION	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_READ_TRACK_INFORMATION	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Track (bitstart=0,nbits=2)
+ 1.	| Reserved4 (bitstart=2,nbits=3)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| BlockAddress
+ 6	| Reserved3
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_RESERVE_TRACK_RZONE	size(10):
+	+---
+ 0	| OperationCode
+ 1	| Reserved1
+ 5	| ReservationSize
+ 9	| Control
+	+---
+
+class _CDB::_SEND_OPC_INFORMATION	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| DoOpc (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=7)
+ 2.	| Exclude0 (bitstart=0,nbits=1)
+ 2.	| Exclude1 (bitstart=1,nbits=1)
+ 2.	| Reserved2 (bitstart=2,nbits=6)
+ 3	| Reserved3
+ 7	| ParameterListLength
+ 9	| Reserved4
+	+---
+
+class _CDB::_REPAIR_TRACK	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=7)
+ 2	| Reserved2
+ 4	| TrackNumber
+ 6	| Reserved3
+ 9	| Control
+	+---
+
+class _CDB::_CLOSE_TRACK	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=7)
+ 2.	| Track (bitstart=0,nbits=1)
+ 2.	| Session (bitstart=1,nbits=1)
+ 2.	| Reserved2 (bitstart=2,nbits=6)
+ 3	| Reserved3
+ 4	| TrackNumber
+ 6	| Reserved4
+ 9	| Control
+	+---
+
+class _CDB::_READ_BUFFER_CAPACITY	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| BlockInfo (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=7)
+ 2	| Reserved2
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_SEND_CUE_SHEET	size(10):
+	+---
+ 0	| OperationCode
+ 1	| Reserved
+ 6	| CueSheetSize
+ 9	| Control
+	+---
+
+class _CDB::_READ_HEADER	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=1)
+ 1.	| Msf (bitstart=1,nbits=1)
+ 1.	| Reserved2 (bitstart=2,nbits=3)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| LogicalBlockAddress
+ 6	| Reserved3
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_PLAY_AUDIO	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| StartingBlockAddress
+ 6	| Reserved2
+ 7	| PlayLength
+ 9	| Control
+	+---
+
+class _CDB::_PLAY_AUDIO_MSF	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 3	| StartingM
+ 4	| StartingS
+ 5	| StartingF
+ 6	| EndingM
+ 7	| EndingS
+ 8	| EndingF
+ 9	| Control
+	+---
+
+class _CDB::_BLANK_MEDIA	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| BlankType (bitstart=0,nbits=3)
+ 1.	| Reserved1 (bitstart=3,nbits=1)
+ 1.	| Immediate (bitstart=4,nbits=1)
+ 1.	| Reserved2 (bitstart=5,nbits=3)
+ 2	| AddressOrTrack
+ 6	| Reserved3
+11	| Control
+	+---
+
+class _CDB::_PLAY_CD	size(4):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=1)
+ 1.	| CMSF (bitstart=1,nbits=1)
+ 1.	| ExpectedSectorType (bitstart=2,nbits=3)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2.	| Audio (bitstart=0,nbits=1)
+ 2.	| Composite (bitstart=1,nbits=1)
+ 2.	| Port1 (bitstart=2,nbits=1)
+ 2.	| Port2 (bitstart=3,nbits=1)
+ 2.	| Reserved2 (bitstart=4,nbits=3)
+ 2.	| Speed (bitstart=7,nbits=1)
+ 3	| Control
+	+---
+
+class _CDB::_SCAN_CD	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| RelativeAddress (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=3)
+ 1.	| Direct (bitstart=4,nbits=1)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| StartingAddress
+ 6	| Reserved2
+ 9.	| Reserved3 (bitstart=0,nbits=6)
+ 9.	| Type (bitstart=6,nbits=2)
+10	| Reserved4
+11	| Control
+	+---
+
+class _CDB::_STOP_PLAY_SCAN	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 9	| Control
+	+---
+
+class _CDB::_SUBCHANNEL	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved0 (bitstart=0,nbits=1)
+ 1.	| Msf (bitstart=1,nbits=1)
+ 1.	| Reserved1 (bitstart=2,nbits=3)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2.	| Reserved2 (bitstart=0,nbits=6)
+ 2.	| SubQ (bitstart=6,nbits=1)
+ 2.	| Reserved3 (bitstart=7,nbits=1)
+ 3	| Format
+ 4	| Reserved4
+ 6	| TrackNumber
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_READ_CD	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| RelativeAddress (bitstart=0,nbits=1)
+ 1.	| Reserved0 (bitstart=1,nbits=1)
+ 1.	| ExpectedSectorType (bitstart=2,nbits=3)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| StartingLBA
+ 6	| TransferBlocks
+ 9.	| Reserved2 (bitstart=0,nbits=1)
+ 9.	| ErrorFlags (bitstart=1,nbits=2)
+ 9.	| IncludeEDC (bitstart=3,nbits=1)
+ 9.	| IncludeUserData (bitstart=4,nbits=1)
+ 9.	| HeaderCode (bitstart=5,nbits=2)
+ 9.	| IncludeSyncData (bitstart=7,nbits=1)
+10.	| SubChannelSelection (bitstart=0,nbits=3)
+10.	| Reserved3 (bitstart=3,nbits=5)
+11	| Control
+	+---
+
+class _CDB::_READ_CD_MSF	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| RelativeAddress (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=1)
+ 1.	| ExpectedSectorType (bitstart=2,nbits=3)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 3	| StartingM
+ 4	| StartingS
+ 5	| StartingF
+ 6	| EndingM
+ 7	| EndingS
+ 8	| EndingF
+ 9.	| Reserved4 (bitstart=0,nbits=1)
+ 9.	| ErrorFlags (bitstart=1,nbits=2)
+ 9.	| IncludeEDC (bitstart=3,nbits=1)
+ 9.	| IncludeUserData (bitstart=4,nbits=1)
+ 9.	| HeaderCode (bitstart=5,nbits=2)
+ 9.	| IncludeSyncData (bitstart=7,nbits=1)
+10.	| SubChannelSelection (bitstart=0,nbits=3)
+10.	| Reserved5 (bitstart=3,nbits=5)
+11	| Control
+	+---
+
+class _CDB::_PLXTR_READ_CDDA	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved0 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| LogicalBlockByte0
+ 3	| LogicalBlockByte1
+ 4	| LogicalBlockByte2
+ 5	| LogicalBlockByte3
+ 6	| TransferBlockByte0
+ 7	| TransferBlockByte1
+ 8	| TransferBlockByte2
+ 9	| TransferBlockByte3
+10	| SubCode
+11	| Control
+	+---
+
+class _CDB::_NEC_READ_CDDA	size(10):
+	+---
+ 0	| OperationCode
+ 1	| Reserved0
+ 2	| LogicalBlockByte0
+ 3	| LogicalBlockByte1
+ 4	| LogicalBlockByte2
+ 5	| LogicalBlockByte3
+ 6	| Reserved1
+ 7	| TransferBlockByte0
+ 8	| TransferBlockByte1
+ 9	| Control
+	+---
+
+class _CDB::_MODE_SENSE	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=3)
+ 1.	| Dbd (bitstart=3,nbits=1)
+ 1.	| Reserved2 (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2.	| PageCode (bitstart=0,nbits=6)
+ 2.	| Pc (bitstart=6,nbits=2)
+ 3	| Reserved3
+ 4	| AllocationLength
+ 5	| Control
+	+---
+
+class _CDB::_MODE_SENSE10	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=3)
+ 1.	| Dbd (bitstart=3,nbits=1)
+ 1.	| Reserved2 (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2.	| PageCode (bitstart=0,nbits=6)
+ 2.	| Pc (bitstart=6,nbits=2)
+ 3	| Reserved3
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_MODE_SELECT	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| SPBit (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=3)
+ 1.	| PFBit (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 4	| ParameterListLength
+ 5	| Control
+	+---
+
+class _CDB::_MODE_SELECT10	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| SPBit (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=3)
+ 1.	| PFBit (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 7	| ParameterListLength
+ 9	| Control
+	+---
+
+class _CDB::_LOCATE	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| CPBit (bitstart=1,nbits=1)
+ 1.	| BTBit (bitstart=2,nbits=1)
+ 1.	| Reserved1 (bitstart=3,nbits=2)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| Reserved3
+ 3	| LogicalBlockAddress
+ 7	| Reserved4
+ 8	| Partition
+ 9	| Control
+	+---
+
+class _CDB::_LOGSENSE	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| SPBit (bitstart=0,nbits=1)
+ 1.	| PPCBit (bitstart=1,nbits=1)
+ 1.	| Reserved1 (bitstart=2,nbits=3)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2.	| PageCode (bitstart=0,nbits=6)
+ 2.	| PCBit (bitstart=6,nbits=2)
+ 3	| Reserved2
+ 4	| Reserved3
+ 5	| ParameterPointer
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_LOGSELECT	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| SPBit (bitstart=0,nbits=1)
+ 1.	| PCRBit (bitstart=1,nbits=1)
+ 1.	| Reserved1 (bitstart=2,nbits=3)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2.	| Reserved (bitstart=0,nbits=6)
+ 2.	| PCBit (bitstart=6,nbits=2)
+ 3	| Reserved2
+ 7	| ParameterListLength
+ 9	| Control
+	+---
+
+class _CDB::_PRINT	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| TransferLength
+ 5	| Control
+	+---
+
+class _CDB::_SEEK	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| LogicalBlockAddress
+ 6	| Reserved2
+ 9	| Control
+	+---
+
+class _CDB::_ERASE	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Long (bitstart=0,nbits=1)
+ 1.	| Immediate (bitstart=1,nbits=1)
+ 1.	| Reserved1 (bitstart=2,nbits=3)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 5	| Control
+	+---
+
+class _CDB::_START_STOP	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=4)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 4.	| Start (bitstart=0,nbits=1)
+ 4.	| LoadEject (bitstart=1,nbits=1)
+ 4.	| Reserved3 (bitstart=2,nbits=6)
+ 5	| Control
+	+---
+
+class _CDB::_MEDIA_REMOVAL	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 4.	| Prevent (bitstart=0,nbits=1)
+ 4.	| Persistant (bitstart=1,nbits=1)
+ 4.	| Reserved3 (bitstart=2,nbits=6)
+ 5	| Control
+	+---
+
+class _CDB::_SEEK_BLOCK	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=7)
+ 2	| BlockAddress
+ 5.	| Link (bitstart=0,nbits=1)
+ 5.	| Flag (bitstart=1,nbits=1)
+ 5.	| Reserved2 (bitstart=2,nbits=4)
+ 5.	| VendorUnique (bitstart=6,nbits=2)
+	+---
+
+class _CDB::_REQUEST_BLOCK_ADDRESS	size(6):
+	+---
+ 0	| OperationCode
+ 1	| Reserved1
+ 4	| AllocationLength
+ 5.	| Link (bitstart=0,nbits=1)
+ 5.	| Flag (bitstart=1,nbits=1)
+ 5.	| Reserved2 (bitstart=2,nbits=4)
+ 5.	| VendorUnique (bitstart=6,nbits=2)
+	+---
+
+class _CDB::_PARTITION	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| Sel (bitstart=1,nbits=1)
+ 1.	| PartitionSelect (bitstart=2,nbits=6)
+ 2	| Reserved1
+ 5	| Control
+	+---
+
+class _CDB::_WRITE_TAPE_MARKS	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| WriteSetMarks (bitstart=1,nbits=1)
+ 1.	| Reserved (bitstart=2,nbits=3)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| TransferLength
+ 5	| Control
+	+---
+
+class _CDB::_SPACE_TAPE_MARKS::<unnamed-tag>::<unnamed-tag>	size(1):
+	+---
+ 0.	| Link (bitstart=0,nbits=1)
+ 0.	| Flag (bitstart=1,nbits=1)
+ 0.	| Reserved (bitstart=2,nbits=4)
+ 0.	| VendorUnique (bitstart=6,nbits=2)
+	+---
+
+class _CDB::_SPACE_TAPE_MARKS::<unnamed-tag>	size(1):
+	+---
+ 0	| value
+ 0	| <unnamed-type-Fields> Fields
+	+---
+
+class _CDB::_SPACE_TAPE_MARKS	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Code (bitstart=0,nbits=3)
+ 1.	| Reserved (bitstart=3,nbits=2)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| NumMarksMSB
+ 3	| NumMarks
+ 4	| NumMarksLSB
+ 5	| <unnamed-type-Byte6> Byte6
+	+---
+
+class _CDB::_READ_POSITION	size(10):
+	+---
+ 0	| Operation
+ 1.	| BlockType (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=4)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 9	| Control
+	+---
+
+class _CDB::_CDB6READWRITETAPE	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| VendorSpecific (bitstart=0,nbits=5)
+ 1.	| Reserved (bitstart=5,nbits=3)
+ 2	| TransferLenMSB
+ 3	| TransferLen
+ 4	| TransferLenLSB
+ 5.	| Link (bitstart=0,nbits=1)
+ 5.	| Flag (bitstart=1,nbits=1)
+ 5.	| Reserved1 (bitstart=2,nbits=4)
+ 5.	| VendorUnique (bitstart=6,nbits=2)
+	+---
+
+class _CDB::_INIT_ELEMENT_STATUS	size(6):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNubmer (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 5.	| Reserved3 (bitstart=0,nbits=7)
+ 5.	| NoBarCode (bitstart=7,nbits=1)
+	+---
+
+class _CDB::_INITIALIZE_ELEMENT_RANGE	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Range (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=4)
+ 1.	| LogicalUnitNubmer (bitstart=5,nbits=3)
+ 2	| FirstElementAddress
+ 4	| Reserved2
+ 6	| NumberOfElements
+ 8	| Reserved3
+ 9.	| Reserved4 (bitstart=0,nbits=7)
+ 9.	| NoBarCode (bitstart=7,nbits=1)
+	+---
+
+class _CDB::_POSITION_TO_ELEMENT	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| TransportElementAddress
+ 4	| DestinationElementAddress
+ 6	| Reserved2
+ 8.	| Flip (bitstart=0,nbits=1)
+ 8.	| Reserved3 (bitstart=1,nbits=7)
+ 9	| Control
+	+---
+
+class _CDB::_MOVE_MEDIUM	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| TransportElementAddress
+ 4	| SourceElementAddress
+ 6	| DestinationElementAddress
+ 8	| Reserved2
+10.	| Flip (bitstart=0,nbits=1)
+10.	| Reserved3 (bitstart=1,nbits=7)
+11	| Control
+	+---
+
+class _CDB::_EXCHANGE_MEDIUM	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| TransportElementAddress
+ 4	| SourceElementAddress
+ 6	| Destination1ElementAddress
+ 8	| Destination2ElementAddress
+10.	| Flip1 (bitstart=0,nbits=1)
+10.	| Flip2 (bitstart=1,nbits=1)
+10.	| Reserved3 (bitstart=2,nbits=6)
+11	| Control
+	+---
+
+class _CDB::_READ_ELEMENT_STATUS	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| ElementType (bitstart=0,nbits=4)
+ 1.	| VolTag (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| StartingElementAddress
+ 4	| NumberOfElements
+ 6	| Reserved1
+ 7	| AllocationLength
+10	| Reserved2
+11	| Control
+	+---
+
+class _CDB::_SEND_VOLUME_TAG	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| ElementType (bitstart=0,nbits=4)
+ 1.	| Reserved1 (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| StartingElementAddress
+ 4	| Reserved2
+ 5.	| ActionCode (bitstart=0,nbits=5)
+ 5.	| Reserved3 (bitstart=5,nbits=3)
+ 6	| Reserved4
+ 8	| ParameterListLength
+10	| Reserved5
+11	| Control
+	+---
+
+class _CDB::_REQUEST_VOLUME_ELEMENT_ADDRESS	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| ElementType (bitstart=0,nbits=4)
+ 1.	| VolTag (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| StartingElementAddress
+ 4	| NumberElements
+ 6	| Reserved1
+ 7	| AllocationLength
+10	| Reserved2
+11	| Control
+	+---
+
+class _CDB::_LOAD_UNLOAD	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=4)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 4.	| Start (bitstart=0,nbits=1)
+ 4.	| LoadEject (bitstart=1,nbits=1)
+ 4.	| Reserved3 (bitstart=2,nbits=6)
+ 5	| Reserved4
+ 8	| Slot
+ 9	| Reserved5
+	+---
+
+class _CDB::_MECH_STATUS	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved1
+ 8	| AllocationLength
+10	| Reserved2
+11	| Control
+	+---
+
+class _CDB::_SYNCHRONIZE_CACHE10	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| RelAddr (bitstart=0,nbits=1)
+ 1.	| Immediate (bitstart=1,nbits=1)
+ 1.	| Reserved (bitstart=2,nbits=3)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| LogicalBlockAddress
+ 6	| Reserved2
+ 7	| BlockCount
+ 9	| Control
+	+---
+
+class _CDB::_GET_EVENT_STATUS_NOTIFICATION	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Immediate (bitstart=0,nbits=1)
+ 1.	| Reserved (bitstart=1,nbits=4)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 4	| NotificationClassRequest
+ 5	| Reserved3
+ 7	| EventListLength
+ 9	| Control
+	+---
+
+class _CDB::_GET_PERFORMANCE	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Except (bitstart=0,nbits=2)
+ 1.	| Write (bitstart=2,nbits=1)
+ 1.	| Tolerance (bitstart=3,nbits=2)
+ 1.	| Reserved0 (bitstart=5,nbits=3)
+ 2	| StartingLBA
+ 6	| Reserved1
+ 8	| MaximumNumberOfDescriptors
+10	| Type
+11	| Control
+	+---
+
+class _CDB::_READ_DVD_STRUCTURE	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| RMDBlockNumber
+ 6	| LayerNumber
+ 7	| Format
+ 8	| AllocationLength
+10.	| Reserved3 (bitstart=0,nbits=6)
+10.	| AGID (bitstart=6,nbits=2)
+11	| Control
+	+---
+
+class _CDB::_SET_STREAMING	size(12):
+	+---
+ 0	| OperationCode
+ 1	| Reserved
+ 9	| ParameterListLength
+11	| Control
+	+---
+
+class _CDB::_SEND_DVD_STRUCTURE	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 7	| Format
+ 8	| ParameterListLength
+10	| Reserved3
+11	| Control
+	+---
+
+class _CDB::_SEND_KEY	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 8	| ParameterListLength
+10.	| KeyFormat (bitstart=0,nbits=6)
+10.	| AGID (bitstart=6,nbits=2)
+11	| Control
+	+---
+
+class _CDB::_REPORT_KEY	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| LogicalBlockAddress
+ 6	| Reserved2
+ 8	| AllocationLength
+10.	| KeyFormat (bitstart=0,nbits=6)
+10.	| AGID (bitstart=6,nbits=2)
+11	| Control
+	+---
+
+class _CDB::_SET_READ_AHEAD	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| TriggerLBA
+ 6	| ReadAheadLBA
+10	| Reserved2
+11	| Control
+	+---
+
+class _CDB::_READ_FORMATTED_CAPACITIES	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=5)
+ 1.	| Lun (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_REPORT_LUNS	size(12):
+	+---
+ 0	| OperationCode
+ 1	| Reserved1
+ 6	| AllocationLength
+10	| Reserved2
+11	| Control
+	+---
+
+class _CDB::_PERSISTENT_RESERVE_IN	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| ServiceAction (bitstart=0,nbits=5)
+ 1.	| Reserved1 (bitstart=5,nbits=3)
+ 2	| Reserved2
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_PERSISTENT_RESERVE_OUT	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| ServiceAction (bitstart=0,nbits=5)
+ 1.	| Reserved1 (bitstart=5,nbits=3)
+ 2.	| Type (bitstart=0,nbits=4)
+ 2.	| Scope (bitstart=4,nbits=4)
+ 3	| Reserved2
+ 7	| ParameterListLength
+ 9	| Control
+	+---
+
+class _CDB::_GET_CONFIGURATION	size(10):
+	+---
+ 0	| OperationCode
+ 1.	| RequestType (bitstart=0,nbits=2)
+ 1.	| Reserved1 (bitstart=2,nbits=6)
+ 2	| StartingFeature
+ 4	| Reserved2
+ 7	| AllocationLength
+ 9	| Control
+	+---
+
+class _CDB::_SET_CD_SPEED::<unnamed-tag>::<unnamed-tag>	size(1):
+	+---
+ 0.	| RotationControl (bitstart=0,nbits=2)
+ 0.	| Reserved3 (bitstart=2,nbits=6)
+	+---
+
+class _CDB::_SET_CD_SPEED::<unnamed-tag>	size(1):
+	+---
+ 0	| Reserved1
+ 0.	| RotationControl (bitstart=0,nbits=2)
+ 0.	| Reserved3 (bitstart=2,nbits=6)
+	+---
+
+class _CDB::_SET_CD_SPEED	size(12):
+	+---
+ 0	| OperationCode
+ 1	| Reserved1
+ 1.	| RotationControl (bitstart=0,nbits=2)
+ 1.	| Reserved3 (bitstart=2,nbits=6)
+ 2	| ReadSpeed
+ 4	| WriteSpeed
+ 6	| Reserved2
+11	| Control
+	+---
+
+class _CDB::_READ12	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| RelativeAddress (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=2)
+ 1.	| ForceUnitAccess (bitstart=3,nbits=1)
+ 1.	| DisablePageOut (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| LogicalBlock
+ 6	| TransferLength
+10.	| Reserved2 (bitstart=0,nbits=7)
+10.	| Streaming (bitstart=7,nbits=1)
+11	| Control
+	+---
+
+class _CDB::_WRITE12	size(12):
+	+---
+ 0	| OperationCode
+ 1.	| RelativeAddress (bitstart=0,nbits=1)
+ 1.	| Reserved1 (bitstart=1,nbits=1)
+ 1.	| EBP (bitstart=2,nbits=1)
+ 1.	| ForceUnitAccess (bitstart=3,nbits=1)
+ 1.	| DisablePageOut (bitstart=4,nbits=1)
+ 1.	| LogicalUnitNumber (bitstart=5,nbits=3)
+ 2	| LogicalBlock
+ 6	| TransferLength
+10.	| Reserved2 (bitstart=0,nbits=7)
+10.	| Streaming (bitstart=7,nbits=1)
+11	| Control
+	+---
+
+class _CDB::_READ16	size(16):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=3)
+ 1.	| ForceUnitAccess (bitstart=3,nbits=1)
+ 1.	| DisablePageOut (bitstart=4,nbits=1)
+ 1.	| ReadProtect (bitstart=5,nbits=3)
+ 2	| LogicalBlock
+10	| TransferLength
+14.	| Reserved2 (bitstart=0,nbits=7)
+14.	| Streaming (bitstart=7,nbits=1)
+15	| Control
+	+---
+
+class _CDB::_WRITE16	size(16):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=3)
+ 1.	| ForceUnitAccess (bitstart=3,nbits=1)
+ 1.	| DisablePageOut (bitstart=4,nbits=1)
+ 1.	| WriteProtect (bitstart=5,nbits=3)
+ 2	| LogicalBlock
+10	| TransferLength
+14.	| Reserved2 (bitstart=0,nbits=7)
+14.	| Streaming (bitstart=7,nbits=1)
+15	| Control
+	+---
+
+class _CDB::_VERIFY16	size(16):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=1)
+ 1.	| ByteCheck (bitstart=1,nbits=1)
+ 1.	| BlockVerify (bitstart=2,nbits=1)
+ 1.	| Reserved2 (bitstart=3,nbits=1)
+ 1.	| DisablePageOut (bitstart=4,nbits=1)
+ 1.	| VerifyProtect (bitstart=5,nbits=3)
+ 2	| LogicalBlock
+10	| VerificationLength
+14.	| Reserved3 (bitstart=0,nbits=7)
+14.	| Streaming (bitstart=7,nbits=1)
+15	| Control
+	+---
+
+class _CDB::_SYNCHRONIZE_CACHE16	size(16):
+	+---
+ 0	| OperationCode
+ 1.	| Reserved1 (bitstart=0,nbits=1)
+ 1.	| Immediate (bitstart=1,nbits=1)
+ 1.	| Reserved2 (bitstart=2,nbits=6)
+ 2	| LogicalBlock
+10	| BlockCount
+14	| Reserved3
+15	| Control
+	+---
+
+class _CDB::_READ_CAPACITY16	size(16):
+	+---
+ 0	| OperationCode
+ 1.	| ServiceAction (bitstart=0,nbits=5)
+ 1.	| Reserved1 (bitstart=5,nbits=3)
+ 2	| LogicalBlock
+10	| BlockCount
+14.	| PMI (bitstart=0,nbits=1)
+14.	| Reserved2 (bitstart=1,nbits=7)
+15	| Control
+	+---
+
+class _CDB	size(16):
+	+---
+ 0	| _CDB6GENERIC CDB6GENERIC
+ 0	| _CDB6READWRITE CDB6READWRITE
+ 0	| _CDB6INQUIRY CDB6INQUIRY
+ 0	| _CDB6INQUIRY3 CDB6INQUIRY3
+ 0	| _CDB6VERIFY CDB6VERIFY
+ 0	| _CDB6FORMAT CDB6FORMAT
+ 0	| _CDB10 CDB10
+ 0	| _CDB12 CDB12
+ 0	| _CDB16 CDB16
+ 0	| _PAUSE_RESUME PAUSE_RESUME
+ 0	| _READ_TOC READ_TOC
+ 0	| _READ_DISK_INFORMATION READ_DISK_INFORMATION
+ 0	| _READ_DISK_INFORMATION READ_DISC_INFORMATION
+ 0	| _READ_TRACK_INFORMATION READ_TRACK_INFORMATION
+ 0	| _RESERVE_TRACK_RZONE RESERVE_TRACK_RZONE
+ 0	| _SEND_OPC_INFORMATION SEND_OPC_INFORMATION
+ 0	| _REPAIR_TRACK REPAIR_TRACK
+ 0	| _CLOSE_TRACK CLOSE_TRACK
+ 0	| _READ_BUFFER_CAPACITY READ_BUFFER_CAPACITY
+ 0	| _SEND_CUE_SHEET SEND_CUE_SHEET
+ 0	| _READ_HEADER READ_HEADER
+ 0	| _PLAY_AUDIO PLAY_AUDIO
+ 0	| _PLAY_AUDIO_MSF PLAY_AUDIO_MSF
+ 0	| _BLANK_MEDIA BLANK_MEDIA
+ 0	| _PLAY_CD PLAY_CD
+ 0	| _SCAN_CD SCAN_CD
+ 0	| _STOP_PLAY_SCAN STOP_PLAY_SCAN
+ 0	| _SUBCHANNEL SUBCHANNEL
+ 0	| _READ_CD READ_CD
+ 0	| _READ_CD_MSF READ_CD_MSF
+ 0	| _PLXTR_READ_CDDA PLXTR_READ_CDDA
+ 0	| _NEC_READ_CDDA NEC_READ_CDDA
+ 0	| _MODE_SENSE MODE_SENSE
+ 0	| _MODE_SENSE10 MODE_SENSE10
+ 0	| _MODE_SELECT MODE_SELECT
+ 0	| _MODE_SELECT10 MODE_SELECT10
+ 0	| _LOCATE LOCATE
+ 0	| _LOGSENSE LOGSENSE
+ 0	| _LOGSELECT LOGSELECT
+ 0	| _PRINT PRINT
+ 0	| _SEEK SEEK
+ 0	| _ERASE ERASE
+ 0	| _START_STOP START_STOP
+ 0	| _MEDIA_REMOVAL MEDIA_REMOVAL
+ 0	| _SEEK_BLOCK SEEK_BLOCK
+ 0	| _REQUEST_BLOCK_ADDRESS REQUEST_BLOCK_ADDRESS
+ 0	| _PARTITION PARTITION
+ 0	| _WRITE_TAPE_MARKS WRITE_TAPE_MARKS
+ 0	| _SPACE_TAPE_MARKS SPACE_TAPE_MARKS
+ 0	| _READ_POSITION READ_POSITION
+ 0	| _CDB6READWRITETAPE CDB6READWRITETAPE
+ 0	| _INIT_ELEMENT_STATUS INIT_ELEMENT_STATUS
+ 0	| _INITIALIZE_ELEMENT_RANGE INITIALIZE_ELEMENT_RANGE
+ 0	| _POSITION_TO_ELEMENT POSITION_TO_ELEMENT
+ 0	| _MOVE_MEDIUM MOVE_MEDIUM
+ 0	| _EXCHANGE_MEDIUM EXCHANGE_MEDIUM
+ 0	| _READ_ELEMENT_STATUS READ_ELEMENT_STATUS
+ 0	| _SEND_VOLUME_TAG SEND_VOLUME_TAG
+ 0	| _REQUEST_VOLUME_ELEMENT_ADDRESS REQUEST_VOLUME_ELEMENT_ADDRESS
+ 0	| _LOAD_UNLOAD LOAD_UNLOAD
+ 0	| _MECH_STATUS MECH_STATUS
+ 0	| _SYNCHRONIZE_CACHE10 SYNCHRONIZE_CACHE10
+ 0	| _GET_EVENT_STATUS_NOTIFICATION GET_EVENT_STATUS_NOTIFICATION
+ 0	| _GET_PERFORMANCE GET_PERFORMANCE
+ 0	| _READ_DVD_STRUCTURE READ_DVD_STRUCTURE
+ 0	| _SET_STREAMING SET_STREAMING
+ 0	| _SEND_DVD_STRUCTURE SEND_DVD_STRUCTURE
+ 0	| _SEND_KEY SEND_KEY
+ 0	| _REPORT_KEY REPORT_KEY
+ 0	| _SET_READ_AHEAD SET_READ_AHEAD
+ 0	| _READ_FORMATTED_CAPACITIES READ_FORMATTED_CAPACITIES
+ 0	| _REPORT_LUNS REPORT_LUNS
+ 0	| _PERSISTENT_RESERVE_IN PERSISTENT_RESERVE_IN
+ 0	| _PERSISTENT_RESERVE_OUT PERSISTENT_RESERVE_OUT
+ 0	| _GET_CONFIGURATION GET_CONFIGURATION
+ 0	| _SET_CD_SPEED SET_CD_SPEED
+ 0	| _READ12 READ12
+ 0	| _WRITE12 WRITE12
+ 0	| _READ16 READ16
+ 0	| _WRITE16 WRITE16
+ 0	| _VERIFY16 VERIFY16
+ 0	| _SYNCHRONIZE_CACHE16 SYNCHRONIZE_CACHE16
+ 0	| _READ_CAPACITY16 READ_CAPACITY16
+ 0	| AsUlong
+ 0	| AsByte
+	+---
+
+class _DISC_INFORMATION	size(42):
+	+---
+ 0	| Length
+ 2.	| DiscStatus (bitstart=0,nbits=2)
+ 2.	| LastSessionStatus (bitstart=2,nbits=2)
+ 2.	| Erasable (bitstart=4,nbits=1)
+ 2.	| Reserved1 (bitstart=5,nbits=3)
+ 3	| FirstTrackNumber
+ 4	| NumberOfSessionsLsb
+ 5	| LastSessionFirstTrackLsb
+ 6	| LastSessionLastTrackLsb
+ 7.	| MrwStatus (bitstart=0,nbits=2)
+ 7.	| MrwDirtyBit (bitstart=2,nbits=1)
+ 7.	| Reserved2 (bitstart=3,nbits=2)
+ 7.	| URU (bitstart=5,nbits=1)
+ 7.	| DBC_V (bitstart=6,nbits=1)
+ 7.	| DID_V (bitstart=7,nbits=1)
+ 8	| DiscType
+ 9	| NumberOfSessionsMsb
+10	| LastSessionFirstTrackMsb
+11	| LastSessionLastTrackMsb
+12	| DiskIdentification
+16	| LastSessionLeadIn
+20	| LastPossibleLeadOutStartTime
+24	| DiskBarCode
+32	| Reserved4
+33	| NumberOPCEntries
+34	| OPCTable
+	+---
+
+class _PERFORMANCE_DESCRIPTOR	size(28):
+	+---
+ 0.	| RandomAccess (bitstart=0,nbits=1)
+ 0.	| Exact (bitstart=1,nbits=1)
+ 0.	| RestoreDefaults (bitstart=2,nbits=1)
+ 0.	| WriteRotationControl (bitstart=3,nbits=2)
+ 0.	| Reserved1 (bitstart=5,nbits=3)
+ 1	| Reserved
+ 4	| StartLba
+ 8	| EndLba
+12	| ReadSize
+16	| ReadTime
+20	| WriteSize
+24	| WriteTime
+	+---
+
+class _INQUIRYDATA::<unnamed-tag>::<unnamed-tag>	size(1):
+	+---
+ 0.	| ANSIVersion (bitstart=0,nbits=3)
+ 0.	| ECMAVersion (bitstart=3,nbits=3)
+ 0.	| ISOVersion (bitstart=6,nbits=2)
+	+---
+
+class _INQUIRYDATA::<unnamed-tag>	size(1):
+	+---
+ 0	| Versions
+ 0.	| ANSIVersion (bitstart=0,nbits=3)
+ 0.	| ECMAVersion (bitstart=3,nbits=3)
+ 0.	| ISOVersion (bitstart=6,nbits=2)
+	+---
+
+class _INQUIRYDATA	size(96):
+	+---
+ 0.	| DeviceType (bitstart=0,nbits=5)
+ 0.	| DeviceTypeQualifier (bitstart=5,nbits=3)
+ 1.	| DeviceTypeModifier (bitstart=0,nbits=7)
+ 1.	| RemovableMedia (bitstart=7,nbits=1)
+ 2	| Versions
+ 2.	| ANSIVersion (bitstart=0,nbits=3)
+ 2.	| ECMAVersion (bitstart=3,nbits=3)
+ 2.	| ISOVersion (bitstart=6,nbits=2)
+ 3.	| ResponseDataFormat (bitstart=0,nbits=4)
+ 3.	| HiSupport (bitstart=4,nbits=1)
+ 3.	| NormACA (bitstart=5,nbits=1)
+ 3.	| TerminateTask (bitstart=6,nbits=1)
+ 3.	| AERC (bitstart=7,nbits=1)
+ 4	| AdditionalLength
+ 5	| Reserved
+ 6.	| Addr16 (bitstart=0,nbits=1)
+ 6.	| Addr32 (bitstart=1,nbits=1)
+ 6.	| AckReqQ (bitstart=2,nbits=1)
+ 6.	| MediumChanger (bitstart=3,nbits=1)
+ 6.	| MultiPort (bitstart=4,nbits=1)
+ 6.	| ReservedBit2 (bitstart=5,nbits=1)
+ 6.	| EnclosureServices (bitstart=6,nbits=1)
+ 6.	| ReservedBit3 (bitstart=7,nbits=1)
+ 7.	| SoftReset (bitstart=0,nbits=1)
+ 7.	| CommandQueue (bitstart=1,nbits=1)
+ 7.	| TransferDisable (bitstart=2,nbits=1)
+ 7.	| LinkedCommands (bitstart=3,nbits=1)
+ 7.	| Synchronous (bitstart=4,nbits=1)
+ 7.	| Wide16Bit (bitstart=5,nbits=1)
+ 7.	| Wide32Bit (bitstart=6,nbits=1)
+ 7.	| RelativeAddressing (bitstart=7,nbits=1)
+ 8	| VendorId
+16	| ProductId
+32	| ProductRevisionLevel
+36	| VendorSpecific
+56	| Reserved3
+	+---
+
+class _SENSE_DATA	size(18):
+	+---
+ 0.	| ErrorCode (bitstart=0,nbits=7)
+ 0.	| Valid (bitstart=7,nbits=1)
+ 1	| SegmentNumber
+ 2.	| SenseKey (bitstart=0,nbits=4)
+ 2.	| Reserved (bitstart=4,nbits=1)
+ 2.	| IncorrectLength (bitstart=5,nbits=1)
+ 2.	| EndOfMedia (bitstart=6,nbits=1)
+ 2.	| FileMark (bitstart=7,nbits=1)
+ 3	| Information
+ 7	| AdditionalSenseLength
+ 8	| CommandSpecificInformation
+12	| AdditionalSenseCode
+13	| AdditionalSenseCodeQualifier
+14	| FieldReplaceableUnitCode
+15	| SenseKeySpecific
+	+---
+
+class _READ_BUFFER_CAPACITY_DATA	size(12):
+	+---
+ 0	| DataLength
+ 2	| Reserved1
+ 3.	| BlockDataReturned (bitstart=0,nbits=1)
+ 3.	| Reserved4 (bitstart=1,nbits=7)
+ 4	| TotalBufferSize
+ 8	| AvailableBufferSize
+	+---
+
+class _MODE_PARAMETER_HEADER	size(4):
+	+---
+ 0	| ModeDataLength
+ 1	| MediumType
+ 2	| DeviceSpecificParameter
+ 3	| BlockDescriptorLength
+	+---
+
+class _MODE_PARAMETER_HEADER10	size(8):
+	+---
+ 0	| ModeDataLength
+ 2	| MediumType
+ 3	| DeviceSpecificParameter
+ 4	| Reserved
+ 6	| BlockDescriptorLength
+	+---
+
+class _MODE_DISCONNECT_PAGE	size(16):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PageSavable (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2	| BufferFullRatio
+ 3	| BufferEmptyRatio
+ 4	| BusInactivityLimit
+ 6	| BusDisconnectTime
+ 8	| BusConnectTime
+10	| MaximumBurstSize
+12.	| DataTransferDisconnect (bitstart=0,nbits=2)
+13	| Reserved2
+	+---
+
+class _MODE_CACHING_PAGE	size(12):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PageSavable (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2.	| ReadDisableCache (bitstart=0,nbits=1)
+ 2.	| MultiplicationFactor (bitstart=1,nbits=1)
+ 2.	| WriteCacheEnable (bitstart=2,nbits=1)
+ 2.	| Reserved2 (bitstart=3,nbits=5)
+ 3.	| WriteRetensionPriority (bitstart=0,nbits=4)
+ 3.	| ReadRetensionPriority (bitstart=4,nbits=4)
+ 4	| DisablePrefetchTransfer
+ 6	| MinimumPrefetch
+ 8	| MaximumPrefetch
+10	| MaximumPrefetchCeiling
+	+---
+
+class _MODE_CDROM_WRITE_PARAMETERS_PAGE2	size(52):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PageSavable (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2.	| WriteType (bitstart=0,nbits=4)
+ 2.	| TestWrite (bitstart=4,nbits=1)
+ 2.	| LinkSizeValid (bitstart=5,nbits=1)
+ 2.	| BufferUnderrunFreeEnabled (bitstart=6,nbits=1)
+ 2.	| Reserved2 (bitstart=7,nbits=1)
+ 3.	| TrackMode (bitstart=0,nbits=4)
+ 3.	| Copy (bitstart=4,nbits=1)
+ 3.	| FixedPacket (bitstart=5,nbits=1)
+ 3.	| MultiSession (bitstart=6,nbits=2)
+ 4.	| DataBlockType (bitstart=0,nbits=4)
+ 4.	| Reserved3 (bitstart=4,nbits=4)
+ 5	| LinkSize
+ 6	| Reserved4
+ 7.	| HostApplicationCode (bitstart=0,nbits=6)
+ 7.	| Reserved5 (bitstart=6,nbits=2)
+ 8	| SessionFormat
+ 9	| Reserved6
+10	| PacketSize
+14	| AudioPauseLength
+16	| MediaCatalogNumber
+32	| ISRC
+48	| SubHeaderData
+	+---
+
+class _MODE_CDROM_WRITE_PARAMETERS_PAGE	size(51):
+	+---
+ 0	| PageLength
+ 1.	| WriteType (bitstart=0,nbits=4)
+ 1.	| TestWrite (bitstart=4,nbits=1)
+ 1.	| LinkSizeValid (bitstart=5,nbits=1)
+ 1.	| BufferUnderrunFreeEnabled (bitstart=6,nbits=1)
+ 1.	| Reserved2 (bitstart=7,nbits=1)
+ 2.	| TrackMode (bitstart=0,nbits=4)
+ 2.	| Copy (bitstart=4,nbits=1)
+ 2.	| FixedPacket (bitstart=5,nbits=1)
+ 2.	| MultiSession (bitstart=6,nbits=2)
+ 3.	| DataBlockType (bitstart=0,nbits=4)
+ 3.	| Reserved3 (bitstart=4,nbits=4)
+ 4	| LinkSize
+ 5	| Reserved4
+ 6.	| HostApplicationCode (bitstart=0,nbits=6)
+ 6.	| Reserved5 (bitstart=6,nbits=2)
+ 7	| SessionFormat
+ 8	| Reserved6
+ 9	| PacketSize
+13	| AudioPauseLength
+15.	| Reserved7 (bitstart=0,nbits=7)
+15.	| MediaCatalogNumberValid (bitstart=7,nbits=1)
+16	| MediaCatalogNumber
+29	| MediaCatalogNumberZero
+30	| MediaCatalogNumberAFrame
+31.	| Reserved8 (bitstart=0,nbits=7)
+31.	| ISRCValid (bitstart=7,nbits=1)
+32	| ISRCCountry
+34	| ISRCOwner
+37	| ISRCRecordingYear
+39	| ISRCSerialNumber
+44	| ISRCZero
+45	| ISRCAFrame
+46	| ISRCReserved
+47	| SubHeaderData
+	+---
+
+class _MODE_MRW_PAGE	size(8):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PageSavable (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2	| Reserved1
+ 3.	| LbaSpace (bitstart=0,nbits=1)
+ 3.	| Reserved2 (bitstart=1,nbits=7)
+ 4	| Reserved3
+	+---
+
+class _MODE_RIGID_GEOMETRY_PAGE	size(24):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PageSavable (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2	| NumberOfCylinders
+ 5	| NumberOfHeads
+ 6	| StartWritePrecom
+ 9	| StartReducedCurrent
+12	| DriveStepRate
+14	| LandZoneCyclinder
+17.	| RotationalPositionLock (bitstart=0,nbits=2)
+17.	| Reserved2 (bitstart=2,nbits=6)
+18	| RotationOffset
+19	| Reserved3
+20	| RoataionRate
+22	| Reserved4
+	+---
+
+class _MODE_READ_WRITE_RECOVERY_PAGE	size(12):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved1 (bitstart=6,nbits=1)
+ 0.	| PSBit (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2.	| DCRBit (bitstart=0,nbits=1)
+ 2.	| DTEBit (bitstart=1,nbits=1)
+ 2.	| PERBit (bitstart=2,nbits=1)
+ 2.	| EERBit (bitstart=3,nbits=1)
+ 2.	| RCBit (bitstart=4,nbits=1)
+ 2.	| TBBit (bitstart=5,nbits=1)
+ 2.	| ARRE (bitstart=6,nbits=1)
+ 2.	| AWRE (bitstart=7,nbits=1)
+ 3	| ReadRetryCount
+ 4	| Reserved4
+ 8	| WriteRetryCount
+ 9	| Reserved5
+	+---
+
+class _POWER_CONDITION_PAGE	size(12):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PSBit (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2	| Reserved2
+ 3.	| Standby (bitstart=0,nbits=1)
+ 3.	| Idle (bitstart=1,nbits=1)
+ 3.	| Reserved3 (bitstart=2,nbits=6)
+ 4	| IdleTimer
+ 8	| StandbyTimer
+	+---
+
+class _CDAUDIO_CONTROL_PAGE	size(16):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PSBit (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2.	| Reserved2 (bitstart=0,nbits=1)
+ 2.	| StopOnTrackCrossing (bitstart=1,nbits=1)
+ 2.	| Immediate (bitstart=2,nbits=1)
+ 2.	| Reserved3 (bitstart=3,nbits=5)
+ 3	| Reserved4
+ 6	| Obsolete
+ 8	| CDDAOutputPorts
+	+---
+
+class _CDVD_FEATURE_SET_PAGE	size(24):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PSBit (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2	| CDAudio
+ 4	| EmbeddedChanger
+ 6	| PacketSMART
+ 8	| PersistantPrevent
+10	| EventStatusNotification
+12	| DigitalOutput
+14	| CDSequentialRecordable
+16	| DVDSequentialRecordable
+18	| RandomRecordable
+20	| KeyExchange
+22	| Reserved2
+	+---
+
+class _CDVD_INACTIVITY_TIMEOUT_PAGE	size(10):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PSBit (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2	| Reserved2
+ 4.	| SWPP (bitstart=0,nbits=1)
+ 4.	| DISP (bitstart=1,nbits=1)
+ 4.	| Reserved3 (bitstart=2,nbits=6)
+ 5	| Reserved4
+ 6	| GroupOneMinimumTimeout
+ 8	| GroupTwoMinimumTimeout
+	+---
+
+class _CDVD_CAPABILITIES_PAGE::<unnamed-tag>	size(2):
+	+---
+ 0	| ReadSpeedMaximum
+ 0	| ObsoleteReserved
+	+---
+
+class _CDVD_CAPABILITIES_PAGE::<unnamed-tag>	size(2):
+	+---
+ 0	| ReadSpeedCurrent
+ 0	| ObsoleteReserved2
+	+---
+
+class _CDVD_CAPABILITIES_PAGE::<unnamed-tag>	size(2):
+	+---
+ 0	| WriteSpeedMaximum
+ 0	| ObsoleteReserved4
+	+---
+
+class _CDVD_CAPABILITIES_PAGE::<unnamed-tag>	size(2):
+	+---
+ 0	| WriteSpeedCurrent
+ 0	| ObsoleteReserved11
+	+---
+
+class _CDVD_CAPABILITIES_PAGE::<unnamed-tag>	size(2):
+	+---
+ 0	| CopyManagementRevision
+ 0	| Reserved10
+	+---
+
+class _CDVD_CAPABILITIES_PAGE	size(24):
+	+---
+ 0.	| PageCode (bitstart=0,nbits=6)
+ 0.	| Reserved (bitstart=6,nbits=1)
+ 0.	| PSBit (bitstart=7,nbits=1)
+ 1	| PageLength
+ 2.	| CDRRead (bitstart=0,nbits=1)
+ 2.	| CDERead (bitstart=1,nbits=1)
+ 2.	| Method2 (bitstart=2,nbits=1)
+ 2.	| DVDROMRead (bitstart=3,nbits=1)
+ 2.	| DVDRRead (bitstart=4,nbits=1)
+ 2.	| DVDRAMRead (bitstart=5,nbits=1)
+ 2.	| Reserved2 (bitstart=6,nbits=2)
+ 3.	| CDRWrite (bitstart=0,nbits=1)
+ 3.	| CDEWrite (bitstart=1,nbits=1)
+ 3.	| TestWrite (bitstart=2,nbits=1)
+ 3.	| Reserved3 (bitstart=3,nbits=1)
+ 3.	| DVDRWrite (bitstart=4,nbits=1)
+ 3.	| DVDRAMWrite (bitstart=5,nbits=1)
+ 3.	| Reserved4 (bitstart=6,nbits=2)
+ 4.	| AudioPlay (bitstart=0,nbits=1)
+ 4.	| Composite (bitstart=1,nbits=1)
+ 4.	| DigitalPortOne (bitstart=2,nbits=1)
+ 4.	| DigitalPortTwo (bitstart=3,nbits=1)
+ 4.	| Mode2Form1 (bitstart=4,nbits=1)
+ 4.	| Mode2Form2 (bitstart=5,nbits=1)
+ 4.	| MultiSession (bitstart=6,nbits=1)
+ 4.	| BufferUnderrunFree (bitstart=7,nbits=1)
+ 5.	| CDDA (bitstart=0,nbits=1)
+ 5.	| CDDAAccurate (bitstart=1,nbits=1)
+ 5.	| RWSupported (bitstart=2,nbits=1)
+ 5.	| RWDeinterleaved (bitstart=3,nbits=1)
+ 5.	| C2Pointers (bitstart=4,nbits=1)
+ 5.	| ISRC (bitstart=5,nbits=1)
+ 5.	| UPC (bitstart=6,nbits=1)
+ 5.	| ReadBarCodeCapable (bitstart=7,nbits=1)
+ 6.	| Lock (bitstart=0,nbits=1)
+ 6.	| LockState (bitstart=1,nbits=1)
+ 6.	| PreventJumper (bitstart=2,nbits=1)
+ 6.	| Eject (bitstart=3,nbits=1)
+ 6.	| Reserved6 (bitstart=4,nbits=1)
+ 6.	| LoadingMechanismType (bitstart=5,nbits=3)
+ 7.	| SeparateVolume (bitstart=0,nbits=1)
+ 7.	| SeperateChannelMute (bitstart=1,nbits=1)
+ 7.	| SupportsDiskPresent (bitstart=2,nbits=1)
+ 7.	| SWSlotSelection (bitstart=3,nbits=1)
+ 7.	| SideChangeCapable (bitstart=4,nbits=1)
+ 7.	| RWInLeadInReadable (bitstart=5,nbits=1)
+ 7.	| Reserved7 (bitstart=6,nbits=2)
+ 8	| ReadSpeedMaximum
+ 8	| ObsoleteReserved
+10	| NumberVolumeLevels
+12	| BufferSize
+14	| ReadSpeedCurrent
+14	| ObsoleteReserved2
+16	| ObsoleteReserved3
+17.	| Reserved8 (bitstart=0,nbits=1)
+17.	| BCK (bitstart=1,nbits=1)
+17.	| RCK (bitstart=2,nbits=1)
+17.	| LSBF (bitstart=3,nbits=1)
+17.	| Length (bitstart=4,nbits=2)
+17.	| Reserved9 (bitstart=6,nbits=2)
+18	| WriteSpeedMaximum
+18	| ObsoleteReserved4
+20	| WriteSpeedCurrent
+20	| ObsoleteReserved11
+22	| CopyManagementRevision
+22	| Reserved10
+	+---
+
+class _EIGHT_BYTE::<unnamed-tag>	size(8):
+	+---
+ 0	| Byte0
+ 1	| Byte1
+ 2	| Byte2
+ 3	| Byte3
+ 4	| Byte4
+ 5	| Byte5
+ 6	| Byte6
+ 7	| Byte7
+	+---
+
+class _EIGHT_BYTE	size(8):
+	+---
+ 0	| Byte0
+ 1	| Byte1
+ 2	| Byte2
+ 3	| Byte3
+ 4	| Byte4
+ 5	| Byte5
+ 6	| Byte6
+ 7	| Byte7
+ 0	| AsULongLong
+	+---
+
+class _FOUR_BYTE::<unnamed-tag>	size(4):
+	+---
+ 0	| Byte0
+ 1	| Byte1
+ 2	| Byte2
+ 3	| Byte3
+	+---
+
+class _FOUR_BYTE	size(4):
+	+---
+ 0	| Byte0
+ 1	| Byte1
+ 2	| Byte2
+ 3	| Byte3
+ 0	| AsULong
+	+---
+
+class _TWO_BYTE::<unnamed-tag>	size(2):
+	+---
+ 0	| Byte0
+ 1	| Byte1
+	+---
+
+class _TWO_BYTE	size(2):
+	+---
+ 0	| Byte0
+ 1	| Byte1
+ 0	| AsUShort
+	+---
+
+class SHA1Context	size(104):
+	+---
+ 0	| Intermediate_Hash
+20	| Length_High
+24	| Length_Low
+28	| Message_Block_Index
+30	| Message_Block
+  	| <alignment member> (size=2)
+96	| Computed
+100	| Corrupted
+	+---
+
+class SHA256Context	size(116):
+	+---
+ 0	| Intermediate_Hash
+32	| Length_High
+36	| Length_Low
+40	| Message_Block_Index
+42	| Message_Block
+  	| <alignment member> (size=2)
+108	| Computed
+112	| Corrupted
+	+---
+
+class SHA512Context	size(224):
+	+---
+ 0	| Intermediate_Hash
+64	| Length_High
+72	| Length_Low
+80	| Message_Block_Index
+82	| Message_Block
+  	| <alignment member> (size=2)
+212	| Computed
+216	| Corrupted
+  	| <alignment member> (size=4)
+	+---
+
+class _SCSI_PASS_THROUGH_DIRECT_WITH_BUFFER	size(62):
+	+---
+ 0	| _SCSI_PASS_THROUGH_DIRECT Sptd
+44	| _SENSE_DATA SenseData
+	+---
+
+class _CDFLAG::_READ_CD	size(32):
+	+---
+ 0	| _EXPECTED_SECTOR_TYPE EXPECTED_SECTOR_TYPE
+ 4	| PEXPECTED_SECTOR_TYPE
+ 8	| _ERROR_FLAGS ERROR_FLAGS
+12	| PERROR_FLAGS
+16	| _HEADER_CODE HEADER_CODE
+20	| PHEADER_CODE
+24	| _SUB_CHANNEL_SELECTION SUB_CHANNEL_SELECTION
+28	| PSUB_CHANNEL_SELECTION
+	+---
+
+class _CDFLAG::_PLXTR_READ_CDDA	size(8):
+	+---
+ 0	| _SUB_CHANNEL_SELECTION SUB_CHANNEL_SELECTION
+ 4	| PSUB_CHANNEL_SELECTION
+	+---
+
+class _CDFLAG	size(32):
+	+---
+ 0	| _READ_CD READ_CD
+ 0	| PREAD_CD
+ 0	| _PLXTR_READ_CDDA PLXTR_READ_CDDA
+ 0	| PPLXTR_READ_CDDA
+	+---
+
+class _LOG_FILE	size(52):
+	+---
+ 0	| fpDisc
+ 4	| fpVolDesc
+ 8	| fpDrive
+12	| fpMainInfo
+16	| fpMainError
+20	| fpSubInfo
+24	| fpSubIntention
+28	| fpSubReadable
+32	| fpSubError
+36	| fpC2Error
+40	| fpRawReadable
+44	| fpMdsReadable
+48	| fpCommandLine
+	+---
+
+class _EXT_ARG::_FILE	size(8200):
+	+---
+ 0	| readError
+4096	| readErrCnt
+4100	| c2Error
+8196	| c2ErrCnt
+	+---
+
+class _EXT_ARG	size(8368):
+	+---
+ 0	| byQuiet
+ 1	| byDatExpand
+ 2	| byAdd
+ 3	| byBe
+ 4	| byRaw
+ 5	| byPack
+ 6	| byD8
+ 7	| byC2
+ 8	| byC2New
+ 9	| byCmi
+10	| byFua
+11	| byPre
+12	| byMultiSession
+13	| byRawDump
+14	| byFix
+15	| byResume
+16	| byRange
+17	| byReverse
+18	| byToc
+19	| byFullToc
+20	| byTages
+21	| byScanProtectViaFile
+22	| byScanProtectViaSector
+23	| byScanAntiModStr
+24	| bySkipSubP
+25	| bySkipSubQ
+26	| bySkipSubRtoW
+27	| byLibCrypt
+28	| byIntentionalSub
+29	| by74Min
+30	| byVideoNow
+31	| byVideoNowColor
+32	| byVideoNowXp
+33	| byNoSkipSS
+34	| byAtari
+35	| byAnchorVolumeDescriptorPointer
+36	| byMicroSoftCabFile
+37	| byPadSector
+38	| byMultiSectorReading
+39	| byForceDescramble
+40	| nAllSectors
+44	| uiSecuritySector
+108	| nAudioCDOffsetNum
+112	| uiMaxRereadNum
+116	| uiReadingSpeedForC2
+120	| uiC2Offset
+124	| nC2RereadingType
+128	| nStartLBAForC2
+132	| nEndLBAForC2
+136	| uiCacheDelNum
+140	| dwTimeoutNum
+144	| uiSubAddionalNum
+148	| uiSkipSectors
+152	| uiSkipSectors2
+156	| uiPadNum
+160	| uiRetryCnt
+164	| uiTryReadingPregapCnt
+168	| _FILE FILE
+	+---
+
+class _DEVICE::_TRANSFER	size(12):
+	+---
+ 0	| uiBufLen
+ 4	| uiBufC2Offset
+ 8	| uiBufSubOffset
+	+---
+
+class _DEVICE::_FEATURE	size(8):
+	+---
+ 0	| byCanCDText
+ 1	| byC2ErrorData
+ 2	| byModePage2a
+ 3	| bySetCDSpeed
+ 4	| byReadBufCapa
+ 5	| reserved
+	+---
+
+class _DEVICE	size(132):
+	+---
+ 0	| hDevice
+ 4	| _SCSI_ADDRESS address
+12	| AlignmentMask
+16	| dwMaxTransferLength
+20	| szVendorId
+28	| szProductId
+44	| szProductRevisionLevel
+48	| szVendorSpecific
+68	| byPlxtrDrive
+69	| by0xF1Drive
+70	| byLoadingMechanism
+71	| byDriveLetter
+72	| bCanReadLeadout
+76	| wMaxReadSpeed
+78	| bySuccessReadToc
+79	| bySuccessReadTocFull
+80	| bySupportedPackMode
+81	| bySupportedScrambled
+82	| byDisabldSpeedRead
+83	| padding
+84	| _ERROR_FLAGS supportedC2Type
+88	| _SUB_CHANNEL_SELECTION sub
+92	| dwTimeOutValue
+96	| _DRIVE_DATA_ORDER driveOrder
+100	| nDriveSampleOffset
+104	| _TRANSFER TRANSFER
+116	| PTRANSFER
+120	| _FEATURE FEATURE
+128	| PFEATURE
+	+---
+
+class _DISC::_SCSI::_CDTEXT	size(16):
+	+---
+ 0	| pszTitle
+ 4	| pszPerformer
+ 8	| pszSongWriter
+12	| bExist
+	+---
+
+class _DISC::_SCSI	size(980):
+	+---
+ 0	| _CDROM_TOC toc
+804	| nAllLength
+808	| lp1stLBAListOnToc
+812	| lpLastLBAListOnToc
+816	| n1stLBAofDataTrk
+820	| nLastLBAofDataTrkOnToc
+824	| _TRACK_TYPE trkType
+828	| by1stDataTrkNum
+829	| byFormat
+830	| by1stMultiSessionTrkNum
+831	| padding
+832	| bMultiSession
+836	| lpSessionNumList
+840	| n1stLBAofLeadout
+844	| n1stLBAof2ndSession
+848	| CDTEXT
+976	| wCurrentMedia
+978	| padding2
+	+---
+
+class _DISC::_MAIN	size(60):
+	+---
+ 0	| nAdjustSectorNum
+ 4	| nCombinedOffset
+ 8	| uiMainDataSlideSize
+12	| nOffsetStart
+16	| nOffsetEnd
+20	| nFixStartLBA
+24	| nFixEndLBA
+28	| nFix1stLBAofLeadout
+32	| nFix1stLBAof2ndSession
+36	| lpModeList
+40	| lpAllSectorCrc32
+44	| lpAllLBAOfC2Error
+48	| nC2ErrorCnt
+52	| lp1stLBAListCanDescrambled
+56	| lpLastLBAListCanDescrambled
+	+---
+
+class _DISC::_SUB	size(188):
+	+---
+ 0	| nSubChannelOffset
+ 4	| n1stLBAForMCN
+28	| nRangeLBAForMCN
+52	| nPrevMCNSector
+56	| byDesync
+57	| byCatalog
+58	| szCatalog
+72	| byAdr6
+73	| szAdr6
+90	| byCtlOfLBA0
+91	| padding
+92	| n1stLBAForISRC
+116	| nRangeLBAForISRC
+140	| nPrevISRCSector
+144	| pszISRC
+148	| lp1stLBAListOnSub
+152	| lp1stLBAListOnSubSync
+156	| lpCtlList
+160	| lpEndCtlList
+164	| lpISRCList
+168	| lpRtoWList
+172	| nCorruptCrcH
+176	| nCorruptCrcL
+180	| n1stRmsfOfTrk
+184	| n1stPchannelOfTrk
+	+---
+
+class _DISC::_PROTECT::_ERROR_SECTOR	size(140):
+	+---
+ 0	| nExtentPos
+64	| nNextExtentPos
+68	| nSectorSize
+132	| nExtentPos2nd
+136	| nSectorSize2nd
+	+---
+
+class _DISC::_PROTECT	size(4528):
+	+---
+ 0	| byExist
+ 1	| byTmpForSafeDisc
+ 2	| byRestoreCounter
+ 3	| reserved
+ 4	| name
+4100	| name2
+4356	| _ERROR_SECTOR ERROR_SECTOR
+4496	| nPrevLBAOfPathTablePos
+4500	| nNextLBAOfLastVolDesc
+4504	| pExtentPosForExe
+4508	| pSectorSizeForExe
+4512	| pDataLenForExe
+4516	| pNameForExe
+4520	| pFullNameForExe
+4524	| nCntForExe
+	+---
+
+class _DISC::_DVD	size(228):
+	+---
+ 0	| ucBca
+ 1	| version
+ 2	| pad
+ 4	| _DISC_TYPE discType
+ 8	| _PROTECT_TYPE_DVD protect
+12	| fixNum
+16	| dwDVDStartPsn
+20	| dwXboxStartPsn
+24	| dwLayer0SectorLength
+28	| dwLayer1SectorLength
+32	| dwXboxLayer0SectorLength
+36	| dwXboxLayer1SectorLength
+40	| securitySectorRange
+224	| dwXboxSwapOfs
+	+---
+
+class _DISC::_BD	size(84):
+	+---
+ 0	| nLBAForParamSfo
+32	| nSectorSizeForParamSfo
+64	| nParamSfoCnt
+68	| nLBAForPs3DiscSfb
+72	| nSectorSizeForPs3DiscSfb
+76	| nLBAForPup
+80	| nSectorSizeForPup
+	+---
+
+class _DISC	size(6080):
+	+---
+ 0	| _SCSI SCSI
+980	| _MAIN MAIN
+1040	| _SUB SUB
+1228	| _PROTECT PROTECT
+5756	| _DVD DVD
+5984	| _BD BD
+6068	| lpCachedBuf
+6072	| uiCachedSectorNum
+6076	| dwBytesPerSector
+	+---
+
+class _VOLUME_DESCRIPTOR::_ISO_9660	size(16):
+	+---
+ 0	| uiLogicalBlkCoef
+ 4	| uiPathTblSize
+ 8	| uiPathTblPos
+12	| uiRootDataLen
+	+---
+
+class _VOLUME_DESCRIPTOR::_JOLIET	size(16):
+	+---
+ 0	| uiLogicalBlkCoef
+ 4	| uiPathTblSize
+ 8	| uiPathTblPos
+12	| uiRootDataLen
+	+---
+
+class _VOLUME_DESCRIPTOR	size(40):
+	+---
+ 0	| _ISO_9660 ISO_9660
+16	| _JOLIET JOLIET
+32	| bPathType
+36	| uiVolumeSpaceSize
+	+---
+
+class _PATH_TABLE_RECORD	size(272):
+	+---
+ 0	| uiDirNameLen
+ 4	| uiPosOfDir
+ 8	| uiNumOfUpperDir
+12	| szDirName
+268	| uiDirSize
+	+---
+
+class _UDF	size(40):
+	+---
+ 0	| uiPVDPos
+ 4	| uiPVDLen
+ 8	| uiFSDPos
+12	| uiFSDLen
+16	| uiLogicalVolumeIntegrityPos
+20	| uiLogicalVolumeIntegrityLen
+24	| uiPartitionPos
+28	| uiPartitionLen
+32	| uiFileEntryPos
+36	| uiFileEntryLen
+	+---
+
+class _DATA_IN_CD	size(12):
+	+---
+ 0	| current
+ 4	| next
+ 8	| nextNext
+	+---
+
+class _MAIN_HEADER	size(32):
+	+---
+ 0	| prev
+16	| current
+	+---
+
+class _SUBCODE	size(384):
+	+---
+ 0	| prev
+96	| current
+192	| next
+288	| nextNext
+	+---
+
+class _SUBCH_PER_SECTOR	size(12):
+	+---
+ 0	| byP
+ 1.	| byCtl (bitstart=0,nbits=4)
+ 1.	| byAdr (bitstart=4,nbits=4)
+ 2	| byTrackNum
+ 3	| byIndex
+ 4	| nRelativeTime
+ 8	| nAbsoluteTime
+	+---
+
+class _SUBCH	size(60):
+	+---
+ 0	| _SUBCH_PER_SECTOR prevPrev
+12	| _SUBCH_PER_SECTOR prev
+24	| _SUBCH_PER_SECTOR current
+36	| _SUBCH_PER_SECTOR next
+48	| _SUBCH_PER_SECTOR nextNext
+	+---
+
+class _DISC_PER_SECTOR	size(512):
+	+---
+ 0	| _DATA_IN_CD data
+12	| _MAIN_HEADER mainHeader
+44	| _SUBCODE subcode
+428	| _SUBCH subch
+488	| uiC2errorNum
+492	| byTrackNum
+493	| padding
+496	| bNextTrk
+500	| bLibCrypt
+504	| bSecuRom
+508	| bReturnCode
+	+---
+
+class _SUB_R_TO_W	size(24):
+	+---
+ 0	| command
+ 1	| instruction
+ 2	| parityQ
+ 4	| data
+20	| parityP
+	+---
+
+class _HASH_CHUNK	size(1404):
+	+---
+ 0	| crc32
+ 4	| MD5_CTX md5
+92	| SHA1Context sha
+196	| SHA256Context sha224
+312	| SHA256Context sha256
+428	| SHA512Context sha384
+652	| SHA512Context sha512
+876	| xxh3_64
+880	| xxh3_128
+884	| szFnameAndExt
+1396	| ui64FileSize
+	+---
+
+class _HASH	size(16):
+	+---
+ 0	| pHashChunk
+ 4	| uiIndex
+ 8	| uiCount
+12	| uiMax
+	+---
+
+class _MESSAGE_DIGEST_CHUNK	size(232):
+	+---
+ 0	| md5
+16	| sha
+36	| sha224
+64	| sha256
+96	| sha384
+144	| sha512
+208	| xxh3_64
+216	| XXH128_hash_t xxh3_128
+	+---
+
+class _MDS_HEADER	size(96):
+	+---
+ 0	| fileId
+16	| unknown1
+18	| mediaType
+20	| sessionNum
+22	| unknown2
+26	| lenOfBca
+28	| zero1
+36	| ofsToBca
+40	| zero2
+64	| ofsToDiscStructures
+68	| zero3
+80	| ofsTo1stSessionBlk
+84	| ofsToDpm
+88	| zero4
+	+---
+
+class _MDS_FOR_DVD_BLK	size(4104):
+	+---
+ 0	| bca
+ 4	| _DVD_COPYRIGHT_DESCRIPTOR copyright
+ 8	| _DVD_MANUFACTURER_DESCRIPTOR dmi
+2056	| _DVD_FULL_LAYER_DESCRIPTOR layer
+	+---
+
+class _MDS_SESSION_BLK	size(24):
+	+---
+ 0	| startSector
+ 4	| endSector
+ 8	| sessionNum
+10	| totalDataBlkNum
+11	| DataBlkNum
+12	| firstTrackNum
+14	| lastTrackNum
+16	| zero
+20	| ofsTo1stDataBlk
+	+---
+
+class _MDS_DATA_BLK	size(80):
+	+---
+ 0	| trackMode
+ 1	| numOfSubch
+ 2.	| Control (bitstart=0,nbits=4)
+ 2.	| Adr (bitstart=4,nbits=4)
+ 3	| Reserved1
+ 4	| Point
+ 5	| MsfExtra
+ 8	| Zero
+ 9	| Msf
+12	| ofsToIndexBlk
+16	| sectorSize
+18	| unknown1
+19	| zero2
+36	| trackStartSector
+40	| trackStartOffset
+48	| NumOfFname
+52	| OfsToFname
+56	| zero3
+	+---
+
+class _MDS_IDX_BLK	size(8):
+	+---
+ 0	| NumOfIdx0
+ 4	| NumOfIdx1
+	+---
+
+class _MDS_FNAME_BLK	size(28):
+	+---
+ 0	| ofsToFname
+ 4	| fnameFmt
+ 5	| zero4
+16	| fnameString
+	+---
+
+class _MDS_DPM_HEADER	size(4):
+	+---
+ 0	| dpmBlkTotalNum
+ 4	| ofsToDpmBlk
+	+---
+
+class _MDS_DPM_BLK	size(16):
+	+---
+ 0	| dpmBlkNum
+ 4	| unknown1
+ 8	| resolution
+12	| entry
+16	| readTime
+	+---
+
+class _FAT	size(12):
+	+---
+ 0	| SecPerClus
+ 1	| padding
+ 2	| RootEntCnt
+ 4	| RootDirStartSector
+ 8	| DataStartSector
+	+---
+
+class _EXFAT	size(12):
+	+---
+ 0	| ClusterHeapOffset
+ 4	| SectorsPerClusterShift
+ 8	| DirStartSector
+	+---
+
+class w2k_local::_sfo_header	size(20):
+	+---
+ 0	| magic
+ 4	| version
+ 8	| key_table_start
+12	| data_table_start
+16	| tables_entries
+	+---
+
+class w2k_local::_sfo_index_table_entry	size(16):
+	+---
+ 0	| key_offset
+ 2	| data_fmt
+ 4	| data_len
+ 8	| data_max_len
+12	| data_offset
+	+---
+
+class w2k_local::_Locale	size(4):
+	+---
+ 0	| Language_Code
+ 2	| Character_Set_Code
+ 3	| Reserved
+	+---
+
+class w2k_local::_TextChannel	size(40):
+	+---
+ 0	| Number_of_Text_Channels
+ 1	| Reserved6
+ 8	| locale
+	+---
+
+class w2k_local::_Master_TOC	size(296):
+	+---
+ 0	| Master_TOC_Signature
+ 8	| Major_Version
+ 9	| Minor_Version
+10	| Reserved1
+16	| Album_Set_Size
+18	| Album_Sequence_Number
+20	| Reserved2
+24	| Album_Catalog_Number
+40	| Album_Genre
+56	| Reserved3
+64	| TWOCH_TOC_1_Address
+68	| TWOCH_TOC_2_Address
+72	| MC_TOC_1_Address
+76	| MC_TOC_2_Address
+80.	| Disc_Flags_Reserved (bitstart=0,nbits=7)
+80.	| Disc_Flags_Hybrid (bitstart=7,nbits=1)
+81	| Reserved4
+84	| TWOCH_TOC_Len
+86	| MC_TOC_Len
+88	| Disc_Catalog_Number
+104	| Disc_Genre
+120	| Disc_Date_Y
+122	| Disc_Date_M
+123	| Disc_Date_D
+124	| Reserved5
+128	| _TextChannel Txt_Ch
+168	| Disc_WebLink_Info
+	+---
+
+class w2k_local::_Master_Text	size(64):
+	+---
+ 0	| Master_Text_Signature
+ 8	| Reserved1
+16	| Album_Title_Ptr
+18	| Album_Artist_Ptr
+20	| Album_Publisher_Ptr
+22	| Album_Copyright_Ptr
+24	| Album_Title_Phonetic_Ptr
+26	| Album_Artist_Phonetic_Ptr
+28	| Album_Publisher_Phonetic_Ptr
+30	| Album_Copyright_Phonetic_Ptr
+32	| Disc_Title_Ptr
+34	| Disc_Artist_Ptr
+36	| Disc_Publisher_Ptr
+38	| Disc_Copyright_Ptr
+40	| Disc_Title_Phonetic_Ptr
+42	| Disc_Artist_Phonetic_Ptr
+44	| Disc_Publisher_Phonetic_Ptr
+46	| Disc_Copyright_Phonetic_Ptr
+48	| Reserved2
+	+---
+
+class w2k_local::_Area_TOC	size(2048):
+	+---
+ 0	| Area_TOC_Signature
+ 8	| Major_Version
+ 9	| Minor_Version
+10	| Area_TOC_Length
+12	| Reserved1
+16	| Max_Byte_Rate
+20	| FS_Code
+21.	| Frame_Format (bitstart=0,nbits=4)
+21.	| Reserved2 (bitstart=4,nbits=4)
+22	| Reserved3
+32	| Number_of_Channels
+33.	| Loudspeaker_Config (bitstart=0,nbits=5)
+33.	| Extra_Setting (bitstart=5,nbits=3)
+34	| Max_Available_Channels
+35.	| Reserved4 (bitstart=0,nbits=3)
+35.	| AMF1 (bitstart=3,nbits=1)
+35.	| AMF2 (bitstart=4,nbits=1)
+35.	| AMF3 (bitstart=5,nbits=1)
+35.	| AMF4 (bitstart=6,nbits=1)
+35.	| Reserved5 (bitstart=7,nbits=1)
+36	| Reserved6
+48.	| Track_Attribute (bitstart=0,nbits=4)
+48.	| Reserved7 (bitstart=4,nbits=4)
+49	| Reserved8
+64	| m
+65	| s
+66	| f
+67	| Reserved9
+68	| Track_Offset
+69	| Number_of_Track
+70	| First_Bonus_Track_Number
+71	| Reserved10
+72	| Track_Area_Start_Address
+76	| Track_Area_End_Address
+80	| _TextChannel Txt_Ch
+120	| Reserved11
+128	| Track_Text_Ptr
+130	| Index_List_Ptr
+132	| Access_List_Ptr
+134	| Track_WebLink_List_Ptr
+136	| Track_List_3_Ptr
+138	| Set_Of_Playlists_Ptr
+140	| Reserved12
+144	| Area_Text
+	+---
+
+class w2k_local::_Track_List_1	size(2048):
+	+---
+ 0	| Track_List_1_Signature
+ 8	| Track_Start_Address
+1028	| Track_Length
+	+---
+
+class w2k_local::_Track_Start_Time	size(4):
+	+---
+ 0	| m
+ 1	| s
+ 2	| f
+ 3	| Track_Mode
+	+---
+
+class w2k_local::_Track_Time_Length	size(4):
+	+---
+ 0	| m
+ 1	| s
+ 2	| f
+ 3	| Track_Flags
+	+---
+
+class w2k_local::_Track_List_2	size(2048):
+	+---
+ 0	| Track_List_2_Signature
+ 8	| Start_Time
+1028	| Time_Length
+	+---
+
+class w2k_local::_Main_Acc_List	size(5):
+	+---
+ 0	| Access_Flags
+ 2	| Entrys
+	+---
+
+class w2k_local::_Detailed_Access	size(27):
+	+---
+ 0	| Sub_Entrys
+	+---
+
+class w2k_local::_Access_List	size(65535):
+	+---
+ 0	| Access_List_Signature
+ 8	| N_Entries
+10	| Main_Step_Size
+11	| Reserved
+16	| mAList
+32766	| Reserved2
+32768	| dAccess
+65519	| Reserved3
+	+---
+
+class w2k_local::_Track_Text	size(4088):
+	+---
+ 0	| Track_Text_Signature
+ 8	| Track_Text_Item_Ptr
+	+---

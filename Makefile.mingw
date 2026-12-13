@@ -3,13 +3,16 @@
 #
 #   make -f Makefile.mingw          -> build/DiscImageCreator.exe
 #   make -f Makefile.mingw check    -> imports checked against Windows 2000 SP4
+#   make -f Makefile.mingw check    also runs build/layout_rt.exe
 #   make -f Makefile.mingw test     -> w2k/xmllite_shim.cpp against the real
-#                                      XmlLite (runs .exe files: Windows or WSL)
+#                                      XmlLite, w2k_strftime against the UCRT
+#                                      (runs .exe files: Windows or WSL)
 #   make -f Makefile.mingw clean
 #
 # The source list is the one of the Windows build in
 # DiscImageCreator/DiscImageCreator.vcxproj (not DiscImageCreator/makefile,
-# which is the Linux build), plus w2k/ (XmlLite and GetThreadId built in)
+# which is the Linux build), plus w2k/ (XmlLite, GetThreadId and the other
+# Windows 2000 replacements built in, layout checks)
 # and zlib from third_party/zlib.
 
 CROSS   ?= i686-w64-mingw32-
@@ -26,8 +29,13 @@ EXE   := $(BUILD)/DiscImageCreator.exe
 # No UNICODE/_UNICODE: the ANSI build, like the official Release_ANSI one
 # (without _MBCS: see README.w2k.md). __USE_MINGW_ANSI_STDIO: printf and
 # friends from MinGW (C99: %zu, %lld), not from the msvcrt.dll of Windows 2000.
+# __MINGW_USE_VC2005_COMPAT: time_t of 64 bits as in the official build (MinGW
+# makes it 32 bits for msvcrt.dll); DiscImageCreator prints time_t with %llu
+# and keeps 32-bit times past 2038 in it. time(), gmtime() and localtime()
+# become _time64, _gmtime64 and _localtime64, which Windows 2000 has.
 DEFS   := -DDIC_W2K -DWIN32 -DNDEBUG -D_CONSOLE -D_CRT_SECURE_NO_WARNINGS \
-          -D_WIN32_WINNT=0x0500 -DWINVER=0x0500 -D__USE_MINGW_ANSI_STDIO=1
+          -D_WIN32_WINNT=0x0500 -DWINVER=0x0500 -D__USE_MINGW_ANSI_STDIO=1 \
+          -D__MINGW_USE_VC2005_COMPAT
 OPT    := -O2
 STATIC := -static -s -static-libgcc -static-libstdc++
 # mingw/include: header shims, see README.w2k.md
@@ -59,7 +67,11 @@ CXX_PCH := \
 
 # Ours, not in the vcxproj (see README.w2k.md)
 W2K_CXX := w2k/xmllite_shim.cpp
-W2K_C   := w2k/getthreadid.c
+W2K_C   := w2k/getthreadid.c w2k/w2k_compat.c
+# Structure layout of the official build, checked at compile time; it adds
+# nothing to the .exe but stops the build if a layout differs from MSVC's
+# (w2k/layout/README.txt)
+LAYOUT_OBJ := $(OBJ)/w2k/layout_check.o
 
 C_SRCS := \
   _external/abgx360.c _external/aes.c _external/crc16ccitt.c _external/crc32.c \
@@ -87,8 +99,19 @@ OBJS := $(CXX_PCH:%.cpp=$(OBJ)/dic/%.o) \
 .PHONY: all check test clean
 all: $(EXE)
 
-$(EXE): $(OBJS)
-	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+$(EXE): $(OBJS) $(LAYOUT_OBJ)
+	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LDLIBS)
+
+# stdafx.h and struct.h as DiscImageCreator's own sources see them
+$(LAYOUT_OBJ): w2k/layout_check.cpp $(GEN)/buildDateTime.h
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $(PCHFLAGS) -c -o $@ $<
+
+# The bit-fields that cannot be read at compile time (structures with a union)
+LAYOUT_RT := $(BUILD)/layout_rt.exe
+$(LAYOUT_RT): w2k/layout_rt.cpp w2k/layout_check_rt.inc $(GEN)/buildDateTime.h
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $(PCHFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
 
 $(CXX_PCH:%.cpp=$(OBJ)/dic/%.o): $(OBJ)/dic/%.o: $(SRC)/%.cpp $(GEN)/buildDateTime.h
 	@mkdir -p $(dir $@)
@@ -116,8 +139,9 @@ $(GEN)/buildDateTime.h:
 	printf '#pragma once\n\n#define BUILD_DATE "%s"\n#define BUILD_TIME "%s"\n' \
 	  "$$(date +%Y%m%d)" "$$(date +%H%M%S)" > $@
 
-check: $(EXE)
+check: $(EXE) $(LAYOUT_RT)
 	sh tools/check_imports.sh $(EXE)
+	./$(LAYOUT_RT)
 
 # The same calls through the real XmlLite and through the shim must give the
 # same .dat and the same nodes (w2k/test/xmllite_test.cpp).
@@ -146,12 +170,18 @@ $(XT)/dat_test_real.exe: $(OBJ)/test/dat_test.o $(LIB_OBJS)
 	@mkdir -p $(dir $@)
 	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS) -lxmllite
 
+# w2k_strftime against the UCRT's output (w2k/test/strftime_test.c)
+$(XT)/strftime_test.exe: w2k/test/strftime_test.c w2k/w2k_compat.c w2k/w2k_compat.h
+	@mkdir -p $(dir $@)
+	$(CC) $(DEFS) -O2 -Iw2k -static -s -o $@ w2k/test/strftime_test.c w2k/w2k_compat.c
+
 test: $(XT)/xmllite_test_real.exe $(XT)/xmllite_test_shim.exe \
-      $(XT)/dat_test_real.exe $(XT)/dat_test_shim.exe
+      $(XT)/dat_test_real.exe $(XT)/dat_test_shim.exe $(XT)/strftime_test.exe
 	sh w2k/test/xmllite_compare.sh $(XT)
 	sh w2k/test/dat_compare.sh $(XT)
+	./$(XT)/strftime_test.exe
 
--include $(OBJS:.o=.d) $(OBJ)/test/dat_test.d
+-include $(OBJS:.o=.d) $(LAYOUT_OBJ:.o=.d) $(OBJ)/test/dat_test.d
 
 clean:
 	rm -rf $(BUILD)
