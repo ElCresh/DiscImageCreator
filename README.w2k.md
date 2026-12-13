@@ -132,6 +132,28 @@ Windows 2000, w2k1` (change `w2k1` when the build changes).
 `tools/w2k-sp4-exports.txt`, the exports by name of the DLLs of a plain
 Windows 2000 Professional SP4 install (no Update Rollup 1, no hotfixes).
 
+## Tested systems
+
+Run on 2026-12-13, build `w2k1` (`/v` prints `RetroArchiver build for
+Windows 2000, w2k1` after the usual version line):
+
+| System | Result |
+| --- | --- |
+| Windows 2000 Professional SP4, plain (Hyper-V VM) | starts; `/v` exit 0; `ls D:` exit 1 with `NOT_READY - MEDIUM NOT PRESENT` (virtual DVD, empty); no arguments with stdin from NUL exits 1 in under a second |
+| Windows 2000 SP4 with hotfixes (ThinkPad 380Z, internal CD-ROM) | the same; the drive letter D: opens, no disc in it, so `_drive.txt` is empty and nothing is known yet about lead-in, scrambled reading or C2 |
+| Windows XP SP3 (Hyper-V VM), official 20260101 build | same exit codes and same messages for the same commands |
+
+Details checked:
+
+- Accented path: `cd D: "C:\Prova è (1999)\CD01.bin" 16` creates the
+  folder with the right ANSI character (U+00E8) and the same nine files as
+  the official build on XP (same names apart from the build stamp in
+  `CD01_<build>.txt`, same sizes, same contents).
+- `StartTime` / `EndTime` come out as `2026-12-13T18:47:03+0100`: ISO date
+  and time, `%z` as `+hhmm`, as with the UCRT.
+- Not tried yet: a real disc. Reading needs a physical drive; the virtual
+  drives of Hyper-V fail as with the official build.
+
 ## Licenses
 
 DiscImageCreator is under the Apache License 2.0 (`LICENSE`); the files
