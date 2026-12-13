@@ -39,7 +39,7 @@ DEFS   := -DDIC_W2K -DWIN32 -DNDEBUG -D_CONSOLE -D_CRT_SECURE_NO_WARNINGS \
 OPT    := -O2
 STATIC := -static -s -static-libgcc -static-libstdc++
 # mingw/include: header shims, see README.w2k.md
-INC    := -I$(SRC) -I$(SRC)/_external -I$(GEN) -Iw2k -Imingw/include \
+INC    := -I$(SRC) -I$(SRC)/_external -Iw2k -Imingw/include \
           -Ithird_party/zlib
 WARN   := -Wno-unknown-pragmas
 # header dependencies, so a changed header rebuilds what uses it
@@ -103,17 +103,17 @@ $(EXE): $(OBJS) $(LAYOUT_OBJ)
 	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LDLIBS)
 
 # stdafx.h and struct.h as DiscImageCreator's own sources see them
-$(LAYOUT_OBJ): w2k/layout_check.cpp $(GEN)/buildDateTime.h
+$(LAYOUT_OBJ): w2k/layout_check.cpp w2k/buildDateTime.h
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $(PCHFLAGS) -c -o $@ $<
 
 # The bit-fields that cannot be read at compile time (structures with a union)
 LAYOUT_RT := $(BUILD)/layout_rt.exe
-$(LAYOUT_RT): w2k/layout_rt.cpp w2k/layout_check_rt.inc $(GEN)/buildDateTime.h
+$(LAYOUT_RT): w2k/layout_rt.cpp w2k/layout_check_rt.inc w2k/buildDateTime.h
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $(PCHFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
 
-$(CXX_PCH:%.cpp=$(OBJ)/dic/%.o): $(OBJ)/dic/%.o: $(SRC)/%.cpp $(GEN)/buildDateTime.h
+$(CXX_PCH:%.cpp=$(OBJ)/dic/%.o): $(OBJ)/dic/%.o: $(SRC)/%.cpp w2k/buildDateTime.h
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $(PCHFLAGS) -c -o $@ $<
 
@@ -132,12 +132,6 @@ $(OBJ)/w2k/%.o: w2k/%.c
 $(OBJ)/zlib/%.o: third_party/zlib/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(DEFS) $(OPT) -Ithird_party/zlib $(DEPS) -c -o $@ $<
-
-# What CreateBuildDateTime.bat writes in the Visual Studio build
-$(GEN)/buildDateTime.h:
-	@mkdir -p $(dir $@)
-	printf '#pragma once\n\n#define BUILD_DATE "%s"\n#define BUILD_TIME "%s"\n' \
-	  "$$(date +%Y%m%d)" "$$(date +%H%M%S)" > $@
 
 check: $(EXE) $(LAYOUT_RT)
 	sh tools/check_imports.sh $(EXE)
@@ -158,7 +152,7 @@ $(XT)/xmllite_test_shim.exe: w2k/test/xmllite_test.cpp w2k/xmllite_shim.cpp w2k/
 # the real xmllite.dll: the .dat files must be identical (w2k/test/dat_test.cpp).
 SHIM_OBJ := $(OBJ)/w2k/xmllite_shim.o
 LIB_OBJS := $(filter-out $(OBJ)/dic/DiscImageCreator.o $(SHIM_OBJ),$(OBJS))
-$(OBJ)/test/dat_test.o: w2k/test/dat_test.cpp $(GEN)/buildDateTime.h
+$(OBJ)/test/dat_test.o: w2k/test/dat_test.cpp w2k/buildDateTime.h
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $(PCHFLAGS) -c -o $@ $<
 

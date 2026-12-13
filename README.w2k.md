@@ -56,8 +56,10 @@ MinGW makes it 32 bits for `msvcrt.dll`, and DiscImageCreator prints
 times past 2038 in it (`GetTimeStamp`). `time`, `gmtime` and `localtime`
 become `_time64`, `_gmtime64` and `_localtime64`, which Windows 2000 has.
 
-`build/gen/buildDateTime.h` is written by the makefile, as
-`CreateBuildDateTime.bat` does in the Visual Studio build.
+`w2k/buildDateTime.h` is committed and fixed: `20260101T000001`, the date of
+the upstream release plus one second, so RetroArchiver reads it as the official
+20260101. `/v` prints one more line after it, `RetroArchiver build for
+Windows 2000, w2k1` (change `w2k1` when the build changes).
 
 ## What changes and why
 
