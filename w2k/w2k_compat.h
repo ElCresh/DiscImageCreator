@@ -25,6 +25,22 @@ int w2k_vsnprintf(char* out, size_t count, const char* format, va_list ap);
 int w2k_snwprintf(wchar_t* out, size_t count, const wchar_t* format, ...);
 int w2k_vsnwprintf(wchar_t* out, size_t count, const wchar_t* format, va_list ap);
 
+/* printf, fprintf, vprintf, vfprintf with the UCRT's %ls, %ws and %S
+   (w2k_printf.c): each wide character converted in the current locale, the
+   call stopped at the first that cannot be, precision and width in wide
+   characters. Formats without them go straight to MinGW's printf. */
+#include <stdio.h>
+int w2k_printf(const char* format, ...);
+int w2k_vprintf(const char* format, va_list ap);
+int w2k_fprintf(FILE* file, const char* format, ...);
+int w2k_vfprintf(FILE* file, const char* format, va_list ap);
+/* setlocale that also keeps the code page of those conversions, and UTF-8
+   for ".UTF8", which the msvcrt.dll of Windows 2000 refuses. */
+char* w2k_setlocale(int category, const char* locale);
+/* For w2k_vsnprintf: see w2k_printf.c */
+int w2k_format_has_wide(const char* format);
+int w2k_format_wide(char** out, int* len, const char* format, va_list ap);
+
 #ifdef __cplusplus
 }
 #endif

@@ -49,6 +49,53 @@ command with a count equal to its length. `w2k/test/snprintf_test.c`
 checks exact fit, truncation and short text, narrow and wide, against the
 UCRT where it is there. `fwprintf` still comes from `msvcrt.dll`.
 
+`printf`, `fprintf`, `vprintf` and `vfprintf` (so `_tprintf`, `_ftprintf`
+and every log of DiscImageCreator) go to `w2k_printf` and the others in
+`w2k/w2k_printf.c`, and `setlocale` to `w2k_setlocale`. A format without a
+wide string conversion goes straight to MinGW's printf, as before. A format
+with `%ls` (`%ws`, `%S`) is done piece by piece: every other conversion
+still by MinGW's printf, the wide strings as the UCRT of the official build
+writes them (measured against `ucrtbase.dll` on Windows 11):
+
+- each wide character is converted on its own in the current locale and
+  written at once; when one cannot be converted the **call stops**: what
+  it wrote stays, the rest of the format is lost, the result is -1
+  (`errno` `EILSEQ`). `_snprintf` keeps the text up to there, with a NUL
+  when there is room. MinGW's printf instead skipped the string and went
+  on. Seen on a real DVD: the Joliet volume descriptor's Abstract File
+  Identifier is read from an odd offset (`outputFileSystem.cpp`), its
+  spaces become U+2000, and the official `_volDesc.txt` has
+  `Abstract File Identifier: ` followed directly by the next line's text,
+  without the newline and the Bibliographic File Identifier;
+- precision and width count wide characters, not bytes;
+- `"C"` locale (the start): U+0000-U+00FF are that byte, anything else
+  fails. A code page locale (`setlocale(LC_ALL, "")`, `Italian_Italy.1252`):
+  `WideCharToMultiByte` without `WC_NO_BEST_FIT_CHARS`, failing only when
+  the default character is used (U+2000 becomes a space, U+0100 an `A`,
+  U+0080 fails in 1252). `".UTF8"`: UTF-8, a surrogate pair joined, a lone
+  low surrogate or a high one followed by anything else fails, a high one
+  at the end of the string or of the precision writes nothing;
+- a NULL string is `(null)`.
+
+DiscImageCreator calls `setlocale(LC_ALL, ".UTF8")` around the file names
+of exFAT directory entries (`OutputFsExFATDirectoryEntry0xc1`) and
+`setlocale(LC_ALL, "")` after them. The `msvcrt.dll` of Windows 2000 has
+no UTF-8 locale: `setlocale` fails and leaves the locale as it was.
+`w2k_setlocale` then keeps UTF-8 for the `%ls` conversions above, which
+are all DiscImageCreator prints in that window, so those lines match the
+official build. The rest of the C runtime stays in the previous locale
+during the window (the UCRT's `".UTF8"` is the user's locale with UTF-8,
+so its `LC_NUMERIC` and character classes are the user's); nothing in the
+window uses them. After `setlocale(LC_ALL, "")` both builds are in the
+user's ANSI locale, and both print `%.2f` with the locale's decimal
+separator (a comma in Italian). `w2k/test/printf_test.c` checks all of
+this against `ucrtbase.dll` where it is there (each case to a file and to
+`_snprintf`, in `"C"`, `""` and `".UTF8"`), and with fixed expectations
+everywhere, among them the exact bytes of the official `_volDesc.txt` for
+that Joliet descriptor; it passes on Windows 2000 SP4 too (41 fixed checks,
+no `ucrtbase.dll`). `%lc` is left to MinGW (DiscImageCreator does not use
+it; the UCRT skips an unconvertible `%lc` and goes on).
+
 The one floating-point format, `%.2f` of a WORD / 100
 (NominalRecordingSpeed of a DVD), gives the UCRT's text for all 65536
 values (also in that test). MinGW and the UCRT do round an exact binary
@@ -150,6 +197,9 @@ Windows 2000, w2k1` (change `w2k1` when the build changes).
 Windows 2000 Professional SP4 install (no Update Rollup 1, no hotfixes).
 
 ## Known differences in logs
+
+Fixed: `_volDesc.txt` of a Joliet disc had the Bibliographic File
+Identifier line that the official build loses (see the `%ls` notes above).
 
 - `[L:%d]` in `_mainInfo.txt`: where a log call spans several lines and
   `__LINE__` is one of its arguments on a later line, MSVC writes the line

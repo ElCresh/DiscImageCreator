@@ -194,6 +194,19 @@ static int ms_result(void* out, const void* full, int len, size_t count, size_t 
 
 int w2k_vsnprintf(char* out, size_t count, const char* format, va_list ap)
 {
+	if (w2k_format_has_wide(format)) {
+		/* %ls: converted as the UCRT does (w2k_printf.c); a character it
+		   cannot convert ends the text there and the result is -1 */
+		char* text;
+		int len;
+		int r = w2k_format_wide(&text, &len, format, ap);
+		if (r == -2) {
+			return -1;
+		}
+		int ret = ms_result(out, text, len, count, sizeof(char));
+		free(text);
+		return r < 0 ? -1 : ret;
+	}
 	va_list ap2;
 	va_copy(ap2, ap);
 	int len = __mingw_vsnprintf(NULL, 0, format, ap2);

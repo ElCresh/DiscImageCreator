@@ -5,7 +5,8 @@
 #   make -f Makefile.mingw check    -> imports checked against Windows 2000 SP4
 #   make -f Makefile.mingw check    also runs build/layout_rt.exe
 #   make -f Makefile.mingw test     -> w2k/xmllite_shim.cpp against the real
-#                                      XmlLite, w2k_strftime against the UCRT
+#                                      XmlLite, w2k_strftime, _snprintf and
+#                                      %ls in fprintf against the UCRT
 #                                      (runs .exe files: Windows or WSL)
 #   make -f Makefile.mingw clean
 #
@@ -67,7 +68,7 @@ CXX_PCH := \
 
 # Ours, not in the vcxproj (see README.w2k.md)
 W2K_CXX := w2k/xmllite_shim.cpp
-W2K_C   := w2k/getthreadid.c w2k/w2k_compat.c
+W2K_C   := w2k/getthreadid.c w2k/w2k_compat.c w2k/w2k_printf.c
 # Structure layout of the official build, checked at compile time; it adds
 # nothing to the .exe but stops the build if a layout differs from MSVC's
 # (w2k/layout/README.txt)
@@ -165,22 +166,28 @@ $(XT)/dat_test_real.exe: $(OBJ)/test/dat_test.o $(LIB_OBJS)
 	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS) -lxmllite
 
 # w2k_strftime against the UCRT's output (w2k/test/strftime_test.c)
-$(XT)/strftime_test.exe: w2k/test/strftime_test.c w2k/w2k_compat.c w2k/w2k_compat.h
+$(XT)/strftime_test.exe: w2k/test/strftime_test.c w2k/w2k_compat.c w2k/w2k_printf.c w2k/w2k_compat.h
 	@mkdir -p $(dir $@)
-	$(CC) $(DEFS) -O2 -Iw2k -static -s -o $@ w2k/test/strftime_test.c w2k/w2k_compat.c
+	$(CC) $(DEFS) -O2 -Iw2k -static -s -o $@ w2k/test/strftime_test.c w2k/w2k_compat.c w2k/w2k_printf.c
 
 # w2k_snprintf and the others: Microsoft's semantics (w2k/test/snprintf_test.c)
-$(XT)/snprintf_test.exe: w2k/test/snprintf_test.c w2k/w2k_compat.c w2k/w2k_compat.h
+$(XT)/snprintf_test.exe: w2k/test/snprintf_test.c w2k/w2k_compat.c w2k/w2k_printf.c w2k/w2k_compat.h
 	@mkdir -p $(dir $@)
-	$(CC) $(DEFS) -O2 -Iw2k -static -s -o $@ w2k/test/snprintf_test.c w2k/w2k_compat.c
+	$(CC) $(DEFS) -O2 -Iw2k -static -s -o $@ w2k/test/snprintf_test.c w2k/w2k_compat.c w2k/w2k_printf.c
+
+# w2k_fprintf and the others: %ls as the UCRT writes it (w2k/test/printf_test.c)
+$(XT)/printf_test.exe: w2k/test/printf_test.c w2k/w2k_compat.c w2k/w2k_printf.c w2k/w2k_compat.h
+	@mkdir -p $(dir $@)
+	$(CC) $(DEFS) -O2 -Iw2k -static -s -o $@ w2k/test/printf_test.c w2k/w2k_compat.c w2k/w2k_printf.c
 
 test: $(XT)/xmllite_test_real.exe $(XT)/xmllite_test_shim.exe \
       $(XT)/dat_test_real.exe $(XT)/dat_test_shim.exe $(XT)/strftime_test.exe \
-      $(XT)/snprintf_test.exe
+      $(XT)/snprintf_test.exe $(XT)/printf_test.exe
 	sh w2k/test/xmllite_compare.sh $(XT)
 	sh w2k/test/dat_compare.sh $(XT)
 	./$(XT)/strftime_test.exe
 	./$(XT)/snprintf_test.exe
+	cd $(XT) && ./printf_test.exe
 
 -include $(OBJS:.o=.d) $(LAYOUT_OBJ:.o=.d) $(OBJ)/test/dat_test.d
 

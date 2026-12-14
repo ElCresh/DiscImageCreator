@@ -84,5 +84,14 @@
 #define _snwprintf w2k_snwprintf
 #define _vsnprintf w2k_vsnprintf
 #define _vsnwprintf w2k_vsnwprintf
+// %ls in printf and fprintf (the logs) as the UCRT does it: a character the
+// locale cannot convert stops the call (the Joliet Abstract File Identifier,
+// read from an odd offset, is U+2000), see w2k/w2k_printf.c. setlocale for
+// the ".UTF8" that the msvcrt.dll of Windows 2000 lacks.
+#define printf w2k_printf
+#define vprintf w2k_vprintf
+#define fprintf w2k_fprintf
+#define vfprintf w2k_vfprintf
+#define setlocale w2k_setlocale
 #endif
 #pragma warning(pop)
