@@ -228,8 +228,35 @@ Details checked:
   machines have ANSI code page 1252 and OEM code page 850.
 - `StartTime` / `EndTime` come out as `2026-12-13T18:47:03+0100`: ISO date
   and time, `%z` as `+hhmm`, as with the UCRT.
-- Not tried yet: a real disc. Reading needs a physical drive; the virtual
-  drives of Hyper-V fail as with the official build.
+- Real discs: see "Reads compared with the official build" below.
+
+## Reads compared with the official build
+
+On 2026-12-14, on a Windows XP SP3 PC with a PLEXTOR PX-760A (firmware
+1.07, on a JMicron JMB368 PATA controller with Microsoft's `atapi.sys`),
+each disc read once with the official 20260101 build and once with this
+one, same commands (`tools/read_both.cmd`), compared with
+`tools/compare_reads.py`:
+
+| Disc | Command | Result |
+| --- | --- | --- |
+| TechNet CD (data, one track) | `cd D: ... 16` | every image file identical (`.bin`, `.img`, `.scm`, `.sub`, `.c2`, `.cue`, `.ccd`, `.toc`, `.dat`); the 13-digit MCN as in the official build |
+| TechNet DVD, double layer, PTP, 4,773,611,520 bytes | `dvd D: ... 8` | identical ISO (CRC32 da7af118), identical logs including `_volDesc.txt` (Joliet) |
+| Audio CD, 12 tracks | `cd D: ... 16` | every track `.bin`, `.img`, `.scm`, `.sub`, `.c2`, `.cue`, `.ccd`, `.dat` identical |
+
+What differs comes from the drive, not the build: every file listed here
+also differs between two reads with the same build. The TechNet CD and the
+audio CD were each read twice with both builds. The differences are the
+lead-in files, the pre-gap subchannel (`(Track 01)(-LBA).sub`),
+`_subError.txt`, the drive's `Idle` / `IdleTimer` in `_drive.txt`, and on
+the audio CD one `No MCN, ISRC sector` line of `_mainInfo.txt` and, once,
+the ISRC spacing in `_disc.txt` (`per 90` / `per 90, 180, 90`), both
+taken from the raw subchannel. The final `.sub` is identical every time.
+
+The DVD was read with both builds carrying the page-aligned buffer fix
+(saramibreak/DiscImageCreator#340): without it no DVD can be read on that
+controller, with either build. The official side was 20260101 with only
+that change, built with MSVC.
 
 ## Licenses
 
