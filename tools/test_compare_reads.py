@@ -126,6 +126,18 @@ class CompareReads(unittest.TestCase):
         self.assertIn("official: VendorId: ASUS", out)
         self.assertIn("w2k: VendorId: PLEXTOR", out)
 
+    def test_source_line_number_is_normalised(self):
+        put(self.off, "CD01_mainInfo.txt", b"uiPathTblPos: 18, byTransferLen: 1 [L:611]\r\n")
+        put(self.w2k, "CD01_mainInfo.txt", b"uiPathTblPos: 18, byTransferLen: 1 [L:610]\r\n")
+        rc, out = self.run_cmp()
+        self.assertEqual(rc, 0, out)
+
+    def test_difference_next_to_source_line_number_counts(self):
+        put(self.off, "CD01_mainInfo.txt", b"uiPathTblPos: 18, byTransferLen: 1 [L:611]\r\n")
+        put(self.w2k, "CD01_mainInfo.txt", b"uiPathTblPos: 19, byTransferLen: 1 [L:610]\r\n")
+        rc, out = self.run_cmp()
+        self.assertEqual(rc, 1)
+
     def test_missing_or_empty_folder_is_an_error(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
