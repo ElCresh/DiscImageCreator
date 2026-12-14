@@ -138,6 +138,22 @@ class CompareReads(unittest.TestCase):
         rc, out = self.run_cmp()
         self.assertEqual(rc, 1)
 
+    DAT = (b'<datafile>\r\n  <game name="%s">\r\n    <description>%s</description>\r\n'
+           b'    <rom name="CD01.bin" size="1" crc="%s" />\r\n  </game>\r\n</datafile>\r\n')
+
+    def test_dat_folder_name_is_normalised(self):
+        put(self.off, "CD01.dat", self.DAT % (b"official", b"official", b"aa"))
+        put(self.w2k, "CD01.dat", self.DAT % (b"w2k", b"w2k", b"aa"))
+        rc, out = self.run_cmp()
+        self.assertEqual(rc, 0, out)
+
+    def test_dat_hash_difference_counts(self):
+        put(self.off, "CD01.dat", self.DAT % (b"official", b"official", b"aa"))
+        put(self.w2k, "CD01.dat", self.DAT % (b"w2k", b"w2k", b"bb"))
+        rc, out = self.run_cmp()
+        self.assertEqual(rc, 1)
+        self.assertIn("differs: CD01.dat", out)
+
     def test_missing_or_empty_folder_is_an_error(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):

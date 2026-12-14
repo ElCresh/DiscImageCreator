@@ -7,8 +7,8 @@ Prints one line per file: "same", "differs", "only in official" or
 "only in w2k" (then the path). Exit code: 0 all the same, 1 any difference,
 2 bad arguments or a folder missing or empty (nothing proven).
 
-Every file is compared byte for byte (.bin .iso .img .sub .c2 .scm .dat .cue
-.ccd and everything else), except the .txt logs: these are compared after
+Every file is compared byte for byte (.bin .iso .img .sub .c2 .scm .cue
+.ccd and everything else), except the .txt logs and the .dat files (folder name only): these are compared after
 the NORMALISATION rules below. Anything a rule does not cover is a
 difference. Standard library only.
 """
@@ -28,6 +28,12 @@ NORMALISATION = [
     ("sub", rb"\[L:\d+\]", rb"[L:#]"),
     ("sub", rb"[A-Za-z]:\\(?:[^\s\"\\]*\\)*", rb"<dir>\\"),             # folder part of a path, file name kept
 ]
+# .dat: DIC writes the output folder's own name in <game name="..."> and
+# <description>...</description> (official xml.cpp uses the current folder);
+# here the two sides are folders with different names, in RetroArchiver they
+# would not be. Only those two places are replaced, by DAT_FOLDER; the rest of
+# the .dat is compared byte for byte (see normalise_dat).
+DAT_FOLDER = b"<folder>"
 # DIC's main log is named after the build stamp: CD01_20260101T233129.txt
 STAMPED_NAME = re.compile(r"_\d{8}T\d{6}(\.txt)$")
 
@@ -42,6 +48,13 @@ def normalise_log(data):
                 line = re.sub(r[1], r[2], line)
         out.append(line)
     return out
+
+
+def normalise_dat(data, folder):
+    f = re.escape(folder.encode("latin-1", "replace"))
+    data = re.sub(rb'(<game name=")' + f + rb'(")', rb"\g<1>" + DAT_FOLDER + rb"\g<2>", data)
+    return re.sub(rb"(<description>)" + f + rb"(</description>)",
+                  rb"\g<1>" + DAT_FOLDER + rb"\g<2>", data)
 
 
 def listing(root):
@@ -85,9 +98,11 @@ def first_difference(a, b):
             lb[len(la)] if len(lb) > len(la) else b"")
 
 
-def same_file(key, a, b):
+def same_file(key, a, b, folders):
     if key.lower().endswith(".txt"):
         return normalise_log(read(a)) == normalise_log(read(b))
+    if key.lower().endswith(".dat"):     # small files: read whole
+        return normalise_dat(read(a), folders[0]) == normalise_dat(read(b), folders[1])
     return same_bytes(a, b)
 
 
@@ -103,6 +118,7 @@ def main(argv):
     if not off and not w2k:
         print("both folders are empty: nothing compared", file=sys.stderr)
         return 2
+    folders = [os.path.basename(os.path.abspath(d)) for d in argv]
     bad = 0
     for key in sorted(set(off) | set(w2k)):
         if key in dup_off or key in dup_w2k:
@@ -114,7 +130,7 @@ def main(argv):
         elif key not in off:
             print("only in w2k: " + key)
             bad += 1
-        elif same_file(key, off[key], w2k[key]):
+        elif same_file(key, off[key], w2k[key], folders):
             print("same: " + key)
         else:
             print("differs: " + key)
