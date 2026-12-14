@@ -3,6 +3,19 @@ w2k branch, as asked by section 4(b) of the Apache License 2.0. Every change
 is inside #ifdef DIC_W2K / #ifndef DIC_W2K: without DIC_W2K the sources
 compile as upstream.
 
+One change is not inside DIC_W2K, because it is a fix for every build and
+is waiting to be merged upstream (branch fix/page-aligned-transfer-buffer,
+"Align SCSI pass-through buffers to the page size"):
+
+DiscImageCreator/execIoctl.cpp, DiscImageCreator/execScsiCmdforCD.cpp
+    After IOCTL_STORAGE_QUERY_PROPERTY, AlignmentMask is at least the page
+    size minus one, so the transfer buffers aligned with it start on a page;
+    ReadCDForRereadingSectorType2 gets its two buffers from
+    GetAlignedCallocatedBuffer. On XP with atapi.sys (MaximumTransferLength
+    0x20000) a 64-sector DVD read into a buffer that is not page-aligned
+    spans 33 pages and fails with error 87. Remove this entry when the fix
+    is in an upstream release.
+
 DiscImageCreator/stdafx.h
     ATL and xmllite.h are replaced by w2k/xmllite_shim.h (no XmlLite on
     Windows 2000, no ATL in MinGW); _declspec(align(n)) becomes
