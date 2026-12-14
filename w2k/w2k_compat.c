@@ -29,6 +29,10 @@
 
 /* ---- strtoll, strtoull ---- */
 
+/* digit_of, parse, strtoull and strtoll below are adapted from crt64.c of
+   RetroArchiver by its author, who licenses this copy under the Apache
+   License 2.0 like the rest of this repository. */
+
 static int digit_of(int ch)
 {
 	if (ch >= '0' && ch <= '9') return ch - '0';

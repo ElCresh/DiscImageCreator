@@ -258,8 +258,23 @@ The DVD was read with both builds carrying the page-aligned buffer fix
 controller, with either build. The official side was 20260101 with only
 that change, built with MSVC.
 
+## Download / Release
+
+Release **w2k1**: `DiscImageCreator_20260101-w2k1.zip`, built with
+`make -f Makefile.mingw dist` (which runs `check` and `test` first; same
+bytes every time). It holds `Release_ANSI_w2k/DiscImageCreator.exe` and, at
+the top, `LICENSE`, `NOTICE.w2k.txt`, `CHANGES.w2k.txt` and this file. The
+zip is not in the repository (`dist/` is ignored): it is attached to the
+release. Its SHA-256 is printed at the end of `make dist`.
+
+The release includes the page-aligned buffer fix
+(saramibreak/DiscImageCreator#340, `fix/page-aligned-transfer-buffer`),
+which upstream has not merged yet; without it no DVD could be read on the
+XP test machine's ATAPI controller (see Tests).
+
 ## Licenses
 
 DiscImageCreator is under the Apache License 2.0 (`LICENSE`); the files
-changed on this branch are listed in `CHANGES.w2k.txt`. zlib is under the
-zlib license (`third_party/zlib/LICENSE`).
+changed on this branch are listed in `CHANGES.w2k.txt`. What else is linked
+into the `.exe` (zlib, mbedtls, libunshield and the others, the GCC and
+mingw-w64 runtimes) and its license texts are in `NOTICE.w2k.txt`.

@@ -8,6 +8,8 @@
 #                                      XmlLite, w2k_strftime, _snprintf and
 #                                      %ls in fprintf against the UCRT
 #                                      (runs .exe files: Windows or WSL)
+#   make -f Makefile.mingw dist     -> dist/DiscImageCreator_20260101-w2k1.zip
+#                                      (after check and test, same bytes every time)
 #   make -f Makefile.mingw clean
 #
 # The source list is the one of the Windows build in
@@ -97,7 +99,7 @@ OBJS := $(CXX_PCH:%.cpp=$(OBJ)/dic/%.o) \
         $(C_SRCS:%.c=$(OBJ)/dic/%.o) \
         $(ZLIB_SRCS:%.c=$(OBJ)/zlib/%.o)
 
-.PHONY: all check test clean
+.PHONY: all check test dist clean
 all: $(EXE)
 
 $(EXE): $(OBJS) $(LAYOUT_OBJ)
@@ -188,6 +190,15 @@ test: $(XT)/xmllite_test_real.exe $(XT)/xmllite_test_shim.exe \
 	./$(XT)/strftime_test.exe
 	./$(XT)/snprintf_test.exe
 	cd $(XT) && ./printf_test.exe
+
+# Release zip: Release_ANSI_w2k/DiscImageCreator.exe plus LICENSE, NOTICE,
+# CHANGES and README at the top. Change DIST_VERSION with the build line of
+# DiscImageCreator.cpp (w2kN).
+DIST_VERSION := 20260101-w2k1
+DIST_ZIP := dist/DiscImageCreator_$(DIST_VERSION).zip
+dist: check test
+	@mkdir -p dist
+	python3 tools/make_dist.py $(DIST_ZIP) $(EXE)
 
 -include $(OBJS:.o=.d) $(LAYOUT_OBJ:.o=.d) $(OBJ)/test/dat_test.d
 
