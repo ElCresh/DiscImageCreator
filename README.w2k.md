@@ -32,11 +32,28 @@ byte-wise `str*` ones, so only single-byte ANSI code pages are handled
 right in file names and paths: 1252 and 850 (Western Europe) are fine,
 932, 936, 949 and 950 (Japanese, Chinese, Korean) are not supported.
 
-`__USE_MINGW_ANSI_STDIO=1` is defined, and `stdafx.h` sends `_snprintf` and
-`_snwprintf` to MinGW's implementations too: the `msvcrt.dll` of Windows
-2000 does not know the C99 formats (`%zu`, `%lld` and the like) that
-DiscImageCreator writes for the UCRT of the official build. `fwprintf`
-still comes from `msvcrt.dll`.
+`__USE_MINGW_ANSI_STDIO=1` is defined: the `msvcrt.dll` of Windows 2000
+does not know the C99 formats (`%zu`, `%lld`, `%hhx` and the like) that
+DiscImageCreator writes for the UCRT of the official build. `stdafx.h`
+sends `_snprintf`, `_snwprintf`, `_vsnprintf` and `_vsnwprintf` (and so
+`_sntprintf`) to `w2k_snprintf` and the others in `w2k/w2k_compat.c`: C99
+formats from MinGW's printf, but Microsoft's semantics. When the text
+fills the count exactly, Microsoft's `_snprintf` writes all of it and no
+NUL; C99's `snprintf` always ends with a NUL and drops the last character.
+DiscImageCreator counts on the exact fit: `SetMCNToString`,
+`SetISRCToString` and `SetAdr6ToString` (`set.cpp`) write the 13, 12 and
+16 characters of the MCN, ISRC and ADR 6 with a count of 13, 12 and 16
+(build `w2k1` lost the last MCN digit: `CATALOG=000000000000` against the
+official `0000000000000`), and `GetUnscCmd` (`get.cpp`) the unscrambler
+command with a count equal to its length. `w2k/test/snprintf_test.c`
+checks exact fit, truncation and short text, narrow and wide, against the
+UCRT where it is there. `fwprintf` still comes from `msvcrt.dll`.
+
+The one floating-point format, `%.2f` of a WORD / 100
+(NominalRecordingSpeed of a DVD), gives the UCRT's text for all 65536
+values (also in that test). MinGW and the UCRT do round an exact binary
+tie differently (`%.2f` of 1.125: `1.12` here, `1.13` in the UCRT), but
+no WORD / 100 is one.
 
 `strftime` feeds the `StartTime:` and `EndTime:` lines (`%FT%T%z`) and the
 time stamps of executables and file systems inside the logs (`%FT%T`, from
@@ -59,7 +76,7 @@ become `_time64`, `_gmtime64` and `_localtime64`, which Windows 2000 has.
 `w2k/buildDateTime.h` is committed and fixed: `20260101T000001`, the date of
 the upstream release plus one second, so RetroArchiver reads it as the official
 20260101. `/v` prints one more line after it, `RetroArchiver build for
-Windows 2000, w2k1` (change `w2k1` when the build changes).
+Windows 2000, w2k2` (change `w2k2` when the build changes).
 
 ## What changes and why
 
@@ -131,6 +148,15 @@ Windows 2000, w2k1` (change `w2k1` when the build changes).
 `tools/check_imports.sh` checks the imported functions against
 `tools/w2k-sp4-exports.txt`, the exports by name of the DLLs of a plain
 Windows 2000 Professional SP4 install (no Update Rollup 1, no hotfixes).
+
+## Known differences in logs
+
+- `[L:%d]` in `_mainInfo.txt`: where a log call spans several lines and
+  `__LINE__` is one of its arguments on a later line, MSVC writes the line
+  of the `__LINE__` token and GCC the line where the macro call starts
+  (`byTransferLen: 1 [L:611]` in the official build, `[L:610]` here, from
+  `execScsiCmdforFileSystem.cpp` 610-611; the same at 479, 511, 581 and
+  596). Only the number in the log differs; the sources are not changed.
 
 ## Tested systems
 

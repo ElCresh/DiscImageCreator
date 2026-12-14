@@ -169,11 +169,18 @@ $(XT)/strftime_test.exe: w2k/test/strftime_test.c w2k/w2k_compat.c w2k/w2k_compa
 	@mkdir -p $(dir $@)
 	$(CC) $(DEFS) -O2 -Iw2k -static -s -o $@ w2k/test/strftime_test.c w2k/w2k_compat.c
 
+# w2k_snprintf and the others: Microsoft's semantics (w2k/test/snprintf_test.c)
+$(XT)/snprintf_test.exe: w2k/test/snprintf_test.c w2k/w2k_compat.c w2k/w2k_compat.h
+	@mkdir -p $(dir $@)
+	$(CC) $(DEFS) -O2 -Iw2k -static -s -o $@ w2k/test/snprintf_test.c w2k/w2k_compat.c
+
 test: $(XT)/xmllite_test_real.exe $(XT)/xmllite_test_shim.exe \
-      $(XT)/dat_test_real.exe $(XT)/dat_test_shim.exe $(XT)/strftime_test.exe
+      $(XT)/dat_test_real.exe $(XT)/dat_test_shim.exe $(XT)/strftime_test.exe \
+      $(XT)/snprintf_test.exe
 	sh w2k/test/xmllite_compare.sh $(XT)
 	sh w2k/test/dat_compare.sh $(XT)
 	./$(XT)/strftime_test.exe
+	./$(XT)/snprintf_test.exe
 
 -include $(OBJS:.o=.d) $(LAYOUT_OBJ:.o=.d) $(OBJ)/test/dat_test.d
 

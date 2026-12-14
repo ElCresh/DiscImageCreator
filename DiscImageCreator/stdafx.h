@@ -70,15 +70,19 @@
 #define _declspec(x) DIC_W2K_DECLSPEC_##x
 #define DIC_W2K_DECLSPEC_align(n) __attribute__((aligned(n)))
 #define __wchar_t wchar_t
-// __USE_MINGW_ANSI_STDIO (Makefile.mingw) gives printf, fprintf and sprintf
-// the C99 formats (%zu, %llu) that the msvcrt.dll of Windows 2000 lacks, but
-// not these two: the same for them. Their return values are not used.
-#define _snprintf __mingw_snprintf
-#define _snwprintf __mingw_snwprintf
 // strftime with UCRT's %F, %T and %z, which the msvcrt.dll of Windows 2000
 // lacks or does otherwise (w2k/w2k_compat.c)
 #include "w2k_compat.h"
 #undef _tcsftime
 #define _tcsftime w2k_strftime
+// __USE_MINGW_ANSI_STDIO (Makefile.mingw) gives printf, fprintf and sprintf
+// the C99 formats (%zu, %llu) that the msvcrt.dll of Windows 2000 lacks.
+// _snprintf and the others get them from w2k_compat.c, which keeps
+// Microsoft's semantics: no NUL when the text fills the count (set.cpp
+// writes the 13 digits of an MCN with a count of 13).
+#define _snprintf w2k_snprintf
+#define _snwprintf w2k_snwprintf
+#define _vsnprintf w2k_vsnprintf
+#define _vsnwprintf w2k_vsnwprintf
 #endif
 #pragma warning(pop)

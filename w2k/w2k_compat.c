@@ -14,6 +14,8 @@
  *   imports; looked up at run time, and where it is missing the answer is
  *   the one it gives on any 32-bit Windows: not WOW64.
  * - w2k_strftime: see w2k_compat.h. stdafx.h sends _tcsftime here.
+ * - w2k_snprintf and the others: see w2k_compat.h. stdafx.h sends
+ *   _snprintf, _snwprintf, _vsnprintf and _vsnwprintf here.
  */
 #include <windows.h>
 #include <ctype.h>
@@ -171,5 +173,77 @@ size_t w2k_strftime(char* out, size_t size, const char* format, const struct tm*
 	fmt[n] = '\0';
 	ret = strftime(out, size, fmt, t);
 	free(fmt);
+	return ret;
+}
+
+/* ---- _snprintf and friends: Microsoft's semantics, C99 formats ---- */
+
+int __cdecl __mingw_vsnprintf(char*, size_t, const char*, va_list);
+int __cdecl __mingw_vsnwprintf(wchar_t*, size_t, const wchar_t*, va_list);
+
+/* Copies the first `len` characters of the formatted text (`full`, NUL
+   terminated) as Microsoft's _snprintf would leave them in `out`. */
+static int ms_result(void* out, const void* full, int len, size_t count, size_t unit)
+{
+	size_t n = (size_t)len < count ? (size_t)len + 1 : count;
+	if (n > 0) {
+		memcpy(out, full, n * unit);
+	}
+	return (size_t)len <= count ? len : -1;
+}
+
+int w2k_vsnprintf(char* out, size_t count, const char* format, va_list ap)
+{
+	va_list ap2;
+	va_copy(ap2, ap);
+	int len = __mingw_vsnprintf(NULL, 0, format, ap2);
+	va_end(ap2);
+	if (len < 0) {
+		return -1;
+	}
+	char* full = (char*)malloc((size_t)len + 1);
+	if (!full) {
+		return -1;
+	}
+	__mingw_vsnprintf(full, (size_t)len + 1, format, ap);
+	int ret = ms_result(out, full, len, count, sizeof(char));
+	free(full);
+	return ret;
+}
+
+int w2k_vsnwprintf(wchar_t* out, size_t count, const wchar_t* format, va_list ap)
+{
+	va_list ap2;
+	va_copy(ap2, ap);
+	int len = __mingw_vsnwprintf(NULL, 0, format, ap2);
+	va_end(ap2);
+	if (len < 0) {
+		return -1;
+	}
+	wchar_t* full = (wchar_t*)malloc(((size_t)len + 1) * sizeof(wchar_t));
+	if (!full) {
+		return -1;
+	}
+	__mingw_vsnwprintf(full, (size_t)len + 1, format, ap);
+	int ret = ms_result(out, full, len, count, sizeof(wchar_t));
+	free(full);
+	return ret;
+}
+
+int w2k_snprintf(char* out, size_t count, const char* format, ...)
+{
+	va_list ap;
+	va_start(ap, format);
+	int ret = w2k_vsnprintf(out, count, format, ap);
+	va_end(ap);
+	return ret;
+}
+
+int w2k_snwprintf(wchar_t* out, size_t count, const wchar_t* format, ...)
+{
+	va_list ap;
+	va_start(ap, format);
+	int ret = w2k_vsnwprintf(out, count, format, ap);
+	va_end(ap);
 	return ret;
 }
