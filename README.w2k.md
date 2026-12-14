@@ -76,7 +76,7 @@ become `_time64`, `_gmtime64` and `_localtime64`, which Windows 2000 has.
 `w2k/buildDateTime.h` is committed and fixed: `20260101T000001`, the date of
 the upstream release plus one second, so RetroArchiver reads it as the official
 20260101. `/v` prints one more line after it, `RetroArchiver build for
-Windows 2000, w2k2` (change `w2k2` when the build changes).
+Windows 2000, w2k1` (change `w2k1` when the build changes).
 
 ## What changes and why
 
