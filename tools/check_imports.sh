@@ -1,14 +1,17 @@
 #!/bin/sh
 # Check that the .exe files import only functions present in Windows 2000
-# SP4. A function missing there would make startup fail with "entry point
-# not found": better to find out here.
-# Adapted from RetroArchiver's tests/check_imports.sh (2000 list only);
-# tools/w2k-sp4-exports.txt comes from RetroArchiver's tests/w2k/ (exports by
-# name of the DLLs of a plain Windows 2000 Professional SP4 install).
+# SP4 and in Windows XP SP3. A function missing there would make startup
+# fail with "entry point not found": better to find out here.
+# Adapted from RetroArchiver's tests/check_imports.sh. tools/w2k-sp4-exports.txt
+# comes from RetroArchiver's tests/w2k/ (exports by name of the DLLs of a
+# plain Windows 2000 Professional SP4 install); tools/xp-sp3-exports.txt is
+# made by tools/make_xp_exports.sh from the DLLs of the XP SP3 test machine.
 export LC_ALL=C
 OBJDUMP=${OBJDUMP:-i686-w64-mingw32-objdump}
 LIST2K=${LIST2K:-$(dirname "$0")/w2k-sp4-exports.txt}
+LISTXP=${LISTXP:-$(dirname "$0")/xp-sp3-exports.txt}
 [ -f "$LIST2K" ] || { echo "  $LIST2K is missing"; exit 2; }
+[ -f "$LISTXP" ] || { echo "  $LISTXP is missing: see tools/make_xp_exports.sh"; exit 2; }
 [ $# -gt 0 ] || { echo "  usage: check_imports.sh EXE..."; exit 2; }
 fail=0
 tmp=$(mktemp)
@@ -29,13 +32,23 @@ for exe in "$@"; do
         echo "  $exe: no imported functions read (objdump missing or format changed?)"
         exit 2
     fi
+    ok=1
     missing=$(comm -23 "$tmp" "$LIST2K")
     if [ -n "$missing" ]; then
         echo "  $exe uses functions that Windows 2000 SP4 lacks:"
         echo "$missing" | sed 's/^/    /'
-        fail=1
+        ok=0
+    fi
+    missing=$(comm -23 "$tmp" "$LISTXP")
+    if [ -n "$missing" ]; then
+        echo "  $exe uses functions that Windows XP SP3 lacks:"
+        echo "$missing" | sed 's/^/    /'
+        ok=0
+    fi
+    if [ $ok = 1 ]; then
+        echo "  $exe: $(wc -l < "$tmp") imported functions, all present in Windows 2000 SP4 and XP SP3"
     else
-        echo "  $exe: $(wc -l < "$tmp") imported functions, all present in Windows 2000 SP4"
+        fail=1
     fi
 done
 exit $fail

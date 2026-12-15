@@ -1,14 +1,14 @@
 # Build the Windows code of DiscImageCreator with MinGW-w64, 32-bit and
-# fully static, for Windows 2000 SP4 (see README.w2k.md).
+# fully static, for Windows 2000 SP4 and later (see README.w2k.md).
 #
 #   make -f Makefile.mingw          -> build/DiscImageCreator.exe
-#   make -f Makefile.mingw check    -> imports checked against Windows 2000 SP4
+#   make -f Makefile.mingw check    -> imports checked against Windows 2000 SP4 and XP SP3
 #   make -f Makefile.mingw check    also runs build/layout_rt.exe
 #   make -f Makefile.mingw test     -> w2k/xmllite_shim.cpp against the real
 #                                      XmlLite, w2k_strftime, _snprintf and
 #                                      %ls in fprintf against the UCRT
 #                                      (runs .exe files: Windows or WSL)
-#   make -f Makefile.mingw dist     -> dist/DiscImageCreator_20260101-w2k1.zip
+#   make -f Makefile.mingw dist     -> dist/DiscImageCreator_20260101-w2k2.zip
 #                                      (after check and test, same bytes every time)
 #   make -f Makefile.mingw clean
 #
@@ -53,7 +53,9 @@ CFLAGS   := $(DEFS) $(OPT) $(INC) $(WARN) $(DEPS)
 # the .c files and w2k/ do not.
 CXXFLAGS := $(DEFS) $(OPT) $(INC) $(WARN) $(DEPS)
 PCHFLAGS := -include stdafx.h
-LDFLAGS  := $(STATIC)
+# No link time in the PE header (TimeDateStamp 0), so every build gives the
+# same bytes; nothing in Windows 2000 or later needs it.
+LDFLAGS  := $(STATIC) -Wl,--no-insert-timestamp
 LDLIBS   := -lsetupapi -lshlwapi -limagehlp -lole32
 
 # C++ sources of the vcxproj that force-include stdafx.h
@@ -110,11 +112,13 @@ $(LAYOUT_OBJ): w2k/layout_check.cpp w2k/buildDateTime.h
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) $(PCHFLAGS) -c -o $@ $<
 
-# The bit-fields that cannot be read at compile time (structures with a union)
+# The bit-fields that cannot be read at compile time (structures with a union).
+# stdafx.h sends printf to w2k_printf and _snprintf to w2k_snprintf: link them.
 LAYOUT_RT := $(BUILD)/layout_rt.exe
-$(LAYOUT_RT): w2k/layout_rt.cpp w2k/layout_check_rt.inc w2k/buildDateTime.h
+LAYOUT_RT_OBJS := $(OBJ)/w2k/w2k_compat.o $(OBJ)/w2k/w2k_printf.o
+$(LAYOUT_RT): w2k/layout_rt.cpp w2k/layout_check_rt.inc w2k/buildDateTime.h $(LAYOUT_RT_OBJS)
 	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) $(PCHFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
+	$(CXX) $(CXXFLAGS) $(PCHFLAGS) $(LDFLAGS) -o $@ $< $(LAYOUT_RT_OBJS) $(LDLIBS)
 
 $(CXX_PCH:%.cpp=$(OBJ)/dic/%.o): $(OBJ)/dic/%.o: $(SRC)/%.cpp w2k/buildDateTime.h
 	@mkdir -p $(dir $@)
@@ -194,7 +198,7 @@ test: $(XT)/xmllite_test_real.exe $(XT)/xmllite_test_shim.exe \
 # Release zip: Release_ANSI_w2k/DiscImageCreator.exe plus LICENSE, NOTICE,
 # CHANGES and README at the top. Change DIST_VERSION with the build line of
 # DiscImageCreator.cpp (w2kN).
-DIST_VERSION := 20260101-w2k1
+DIST_VERSION := 20260101-w2k2
 DIST_ZIP := dist/DiscImageCreator_$(DIST_VERSION).zip
 dist: check test
 	@mkdir -p dist
