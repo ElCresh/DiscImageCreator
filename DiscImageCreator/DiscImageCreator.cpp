@@ -2209,8 +2209,8 @@ int printSeveralInfo(LPTSTR pszDateTime, size_t dateTimeSize)
 	_sntprintf(pszDateTime, dateTimeSize, _T("%sT%s"), _T(BUILD_DATE), _T(BUILD_TIME));
 	OutputString("%s\n", pszDateTime);
 #ifdef DIC_W2K
-	// RetroArchiver looks for this line to tell our Windows 2000 build from the official one
-	OutputString("\tRetroArchiver build for Windows 2000, w2k1\n");
+	// RetroArchiver looks for this line to tell our build from the official one
+	OutputString("\tRetroArchiver build for Windows 2000 and later (MinGW, static), w2k2\n");
 #endif
 	return TRUE;
 }

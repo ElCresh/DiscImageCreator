@@ -23,7 +23,7 @@ NORMALISATION = [
     ("drop", rb"^StartTime: "),                                          # date and time of the run
     ("drop", rb"^EndTime: "),
     ("drop", rb"^\s*\d+ bit, \w+, \d{8}T\d{6}\s*$"),                     # AppVersion stamp line
-    ("drop", rb"^\s*RetroArchiver build for Windows 2000, w2k\d+\s*$"),  # our extra version line
+    ("drop", rb"^\s*RetroArchiver build for Windows 2000\b.*, w2k\d+\s*$"),  # our extra version line
     # DIC prints __LINE__ as [L:n]; MSVC and GCC differ for a multi-line macro call
     ("sub", rb"\[L:\d+\]", rb"[L:#]"),
     ("sub", rb"[A-Za-z]:\\(?:[^\s\"\\]*\\)*", rb"<dir>\\"),             # folder part of a path, file name kept

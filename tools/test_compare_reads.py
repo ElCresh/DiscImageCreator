@@ -22,7 +22,7 @@ LOG_OFFICIAL = (
 LOG_W2K = (
     b"AppVersion\r\n"
     b"\t32 bit, AnsiBuild, 20260101T000001\r\n"
-    b"\tRetroArchiver build for Windows 2000, w2k1\r\n"
+    b"\tRetroArchiver build for Windows 2000 and later (MinGW, static), w2k2\r\n"
     b"StartTime: 2026-12-13T21:02:10+0100\r\n"
     b"cd D: C:\\dic-compare\\win2k\\w2k\\CD01.bin 16 /c2 20 /q\r\n"
     b"No C2 errors\r\n"

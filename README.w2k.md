@@ -1,12 +1,17 @@
-# DiscImageCreator for Windows 2000 (w2k branch)
+# DiscImageCreator, MinGW static build (w2k branch)
 
 This branch builds [DiscImageCreator](https://github.com/saramibreak/DiscImageCreator)
-(tag `20260101`) so that it runs on **Windows 2000 SP4**. The official build
-needs `XmlLite.dll`, the Visual C++ 2015-2019 runtime and functions that
-Windows 2000 does not have; this one is compiled with MinGW-w64, 32-bit,
-fully static, with zlib and an XmlLite replacement inside the `.exe`.
+(tag `20260101`) so that it runs on **Windows 2000 SP4 and later** (XP,
+Vista, 7, 8, 10, 11). The official build needs `XmlLite.dll`, the Visual
+C++ 2015-2019 runtime and functions that Windows 2000 does not have; this
+one is compiled with MinGW-w64, 32-bit, fully static, with zlib and an
+XmlLite replacement inside the `.exe`: nothing to install next to it.
+RetroArchiver installs it on every Windows version.
 
-It is meant for Windows 2000 only. From Windows XP on, use the official build.
+It also carries two fixes sent upstream and not yet in an upstream release
+(see `CHANGES.w2k.txt`): page-aligned SCSI buffers
+(saramibreak/DiscImageCreator#340, merged) and the track copied to `.bin`
+a piece at a time (saramibreak/DiscImageCreator#341, open).
 
 ## Building
 
@@ -14,7 +19,7 @@ In a Linux shell (WSL works) with `i686-w64-mingw32-g++`:
 
 ```
 make -f Makefile.mingw          # build/DiscImageCreator.exe
-make -f Makefile.mingw check    # imported functions vs Windows 2000 SP4, layout
+make -f Makefile.mingw check    # imported functions vs Windows 2000 SP4 and XP SP3, layout
 make -f Makefile.mingw test     # the XmlLite replacement vs the real one, strftime
 make -f Makefile.mingw clean
 ```
@@ -120,10 +125,12 @@ MinGW makes it 32 bits for `msvcrt.dll`, and DiscImageCreator prints
 times past 2038 in it (`GetTimeStamp`). `time`, `gmtime` and `localtime`
 become `_time64`, `_gmtime64` and `_localtime64`, which Windows 2000 has.
 
-`w2k/buildDateTime.h` is committed and fixed: `20260101T000001`, the date of
-the upstream release plus one second, so RetroArchiver reads it as the official
-20260101. `/v` prints one more line after it, `RetroArchiver build for
-Windows 2000, w2k1` (change `w2k1` when the build changes).
+`w2k/buildDateTime.h` is committed and fixed: `20260101T000004` (w2k1 was
+`000001`), the date of the upstream release plus a few seconds, so
+RetroArchiver reads it as the official 20260101. `/v` prints one more line
+after it, `RetroArchiver build for Windows 2000 and later (MinGW, static),
+w2k2` (change `w2k2` and the stamp when the build changes; the line starts
+with `RetroArchiver build for` in every release).
 
 ## What changes and why
 
@@ -194,7 +201,9 @@ Windows 2000, w2k1` (change `w2k1` when the build changes).
 
 `tools/check_imports.sh` checks the imported functions against
 `tools/w2k-sp4-exports.txt`, the exports by name of the DLLs of a plain
-Windows 2000 Professional SP4 install (no Update Rollup 1, no hotfixes).
+Windows 2000 Professional SP4 install (no Update Rollup 1, no hotfixes), and
+`tools/xp-sp3-exports.txt`, the same for Windows XP SP3 (the DLLs this
+build imports, from the XP test machine).
 
 ## Known differences in logs
 
@@ -258,9 +267,16 @@ The DVD was read with both builds carrying the page-aligned buffer fix
 controller, with either build. The official side was 20260101 with only
 that change, built with MSVC.
 
+These reads were made with build `w2k1`; `w2k2` adds only the track copy
+of #341 (`output.cpp`), whose `.bin` files are byte for byte the same. On
+2026-12-15, on the same PC, the official 20260101 built with MSVC with both
+fixes (#340 and #341) wrote a 715 MB data CD to a network share (SMB, a NAS
+mapped as a drive letter) with `.bin` equal to `.img`; without #341 the same
+disc failed in `CreateBin` after the read.
+
 ## Download / Release
 
-Release **w2k1**: `DiscImageCreator_20260101-w2k1.zip`, built with
+Release **w2k2**: `DiscImageCreator_20260101-w2k2.zip`, built with
 `make -f Makefile.mingw dist` (which runs `check` and `test` first; same
 bytes every time). It holds `Release_ANSI_w2k/DiscImageCreator.exe` and, at
 the top, `LICENSE`, `NOTICE.w2k.txt`, `CHANGES.w2k.txt` and this file. The
@@ -268,9 +284,11 @@ zip is not in the repository (`dist/` is ignored): it is attached to the
 release. Its SHA-256 is printed at the end of `make dist`.
 
 The release includes the page-aligned buffer fix
-(saramibreak/DiscImageCreator#340, `fix/page-aligned-transfer-buffer`),
-which upstream has not merged yet; without it no DVD could be read on the
-XP test machine's ATAPI controller (see Tests).
+(saramibreak/DiscImageCreator#340, merged upstream, not yet released);
+without it no DVD could be read on the XP test machine's ATAPI controller.
+It also includes the chunked track copy (saramibreak/DiscImageCreator#341,
+`fix/chunked-track-copy`, open); without it a large CD written to a network
+share on XP fails after the read.
 
 ## Licenses
 
